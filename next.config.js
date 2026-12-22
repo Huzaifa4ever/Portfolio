@@ -5,10 +5,16 @@ const nextConfig = {
     // megabytes of it — and these two formats are what turn that into tens of
     // kilobytes on the wire. Next picks per request from the Accept header.
     formats: ["image/avif", "image/webp"],
-    // Optimised results are content-hashed by source, size and quality, so
-    // they can be cached hard. The default is 60 seconds, which throws the
-    // encode away and makes the server redo it constantly.
-    minimumCacheTTL: 31536000,
+    // The default is 60 seconds, which throws every encode away and makes the
+    // server redo the work constantly. A week is the compromise: long enough
+    // that the optimiser is not the bottleneck, short enough that replacing a
+    // file in public/ does not keep serving the old picture for a year.
+    //
+    // The cache key is the request path, not the file's contents, so swapping
+    // an image for a different one at the SAME path still serves the stale
+    // version until this expires. When you replace artwork, either give it a
+    // new filename or clear `.next/cache/images` before rebuilding.
+    minimumCacheTTL: 604800,
   },
 
   // Drops console.* from the production bundle, keeping errors and warnings.

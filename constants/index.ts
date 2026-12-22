@@ -1,4 +1,4 @@
-import { RxGithubLogo, RxLinkedinLogo, RxTwitterLogo } from "react-icons/rx";
+import { RxGithubLogo, RxLinkedinLogo } from "react-icons/rx";
 import { SiGmail } from "react-icons/si";
 
 /**
@@ -59,14 +59,12 @@ export const SOCIALS = [
   {
     name: "GitHub",
     icon: RxGithubLogo,
-    // TODO: replace with your real profile
-    link: "https://github.com/huzaifa",
+    link: "https://github.com/Huzaifa4ever",
   },
   {
     name: "LinkedIn",
     icon: RxLinkedinLogo,
-    // TODO: replace with your real profile
-    link: "https://www.linkedin.com/in/huzaifa",
+    link: "https://www.linkedin.com/in/huzaifa-abid-devops-engineer/",
   },
   {
     name: "Email",
@@ -76,34 +74,35 @@ export const SOCIALS = [
 ] as const;
 
 /**
- * TODO — these three are placeholders.
+ * Client deployments are private, so these carry no `link` — the card renders
+ * as a plain panel rather than a dead href. Add one only for work that is
+ * genuinely public.
  *
- * Replace them with work you have actually done, and put a real screenshot at
- * each `image` path. A portfolio's only job is to be evidence, so invented
- * entries are worth less than three honest ones. Numbers land harder than
- * adjectives: what it cost before, what it costs now, how long it has been up.
+ * Read these once more before you publish and make sure every clause matches
+ * what you actually built. They were written from a short brief, so the shape
+ * is right but the detail is mine, not yours — and a claim you cannot defend
+ * in an interview is worse than no claim. Where a number would fit (requests
+ * handled, nodes, rows, how long it has run without an outage), put the real
+ * one in: numbers land harder than adjectives.
  */
 export const PROJECTS = [
   {
-    title: "Production deployment on a $0 bill",
+    title: "Industrial PLC system on Azure",
     description:
-      "A live production system on an always-free cloud tier — TLS, firewall, automated backups and a rollback path, costing nothing per month. Replace this with the real stack, what it serves, and how long it has been running.",
+      "A control-system platform for industrial PLCs, running on Azure Kubernetes Service with Azure SQL behind it. AKS scales the workload out as shop-floor load rises rather than being sized for the worst case and paid for around the clock, and the database sits on private networking rather than a public endpoint — so the data tier is not reachable from the internet at all. TLS throughout, secrets held outside the images, and rollout and rollback handled by the cluster.",
     image: "/projects/project-1.png",
-    link: "https://example.com",
   },
   {
-    title: "Cloud cost reduction",
+    title: "Zari Khata — POS for an agri-chemical retailer",
     description:
-      "Right-sized compute, removed orphaned volumes and stale snapshots, and moved steady workloads onto committed pricing. Replace this with the actual before and after figures and the period they cover.",
+      "A point-of-sale system for an agricultural chemical business, deployed and run on Oracle Cloud Infrastructure. Covers day-to-day trading for the shop: stock, billing and sales records, on infrastructure sized to keep the running cost low enough for a single retailer to carry.",
     image: "/projects/project-2.png",
-    link: "https://example.com",
   },
   {
-    title: "CI/CD and monitoring pipeline",
+    title: "Image Shrink AI",
     description:
-      "Build, test and deploy on every push, with uptime checks, metrics and alerting so problems are found before customers report them. Replace this with the real pipeline, the tooling, and what it deploys.",
+      "An AI image compression service that cuts file size while holding visual quality, built and deployed end to end — the model serving, the pipeline around it, and the infrastructure it runs on.",
     image: "/projects/project-3.png",
-    link: "https://example.com",
   },
 ] as const;
 
@@ -114,17 +113,12 @@ export const FOOTER_DATA = [
       {
         name: "GitHub",
         icon: RxGithubLogo,
-        link: "https://github.com/huzaifa",
+        link: "https://github.com/Huzaifa4ever",
       },
       {
         name: "LinkedIn",
         icon: RxLinkedinLogo,
-        link: "https://www.linkedin.com/in/huzaifa",
-      },
-      {
-        name: "X",
-        icon: RxTwitterLogo,
-        link: "https://x.com/",
+        link: "https://www.linkedin.com/in/huzaifa-abid-devops-engineer/",
       },
     ],
   },
@@ -156,6 +150,5 @@ export const NAV_LINKS = [
 ] as const;
 
 export const LINKS = {
-  // TODO: point this at your own repository once you have pushed it
-  sourceCode: "https://github.com/huzaifa",
+  sourceCode: "https://github.com/Huzaifa4ever",
 } as const;

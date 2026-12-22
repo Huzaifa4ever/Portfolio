@@ -3,7 +3,7 @@
 My portfolio. I deploy applications to the cloud, cut what they cost to run,
 and keep them up.
 
-**Live:** _TODO — add your deployed URL_
+Client deployments are private, so there is no public demo link.
 
 ## Stack
 
@@ -38,8 +38,8 @@ and run on Node 20 but that combination is unsupported.)
 | `public/projects/` | Project screenshots |
 | `public/videos/` | Background videos |
 
-Search for `TODO` before deploying — the social links, project entries and
-canonical URL are placeholders.
+Project screenshots in `public/projects/` are generated placeholder cards.
+Swap them for real screenshots when you have ones you are allowed to show.
 
 ## Performance notes
 

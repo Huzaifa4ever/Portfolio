@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 /**
- * TODO: set `metadataBase` and the `openGraph.url` below to your real domain
- * once you have one — without it, social previews resolve image paths
- * relative to localhost and show nothing when the link is shared.
+ * If this site ever gets a public domain, add `metadataBase` here — without
+ * it, Open Graph image paths resolve against localhost and link previews come
+ * out blank when the URL is shared.
  */
 export const siteConfig: Metadata = {
   title: "Huzaifa Abid | DevOps & Cloud Engineer",
@@ -36,7 +36,7 @@ export const siteConfig: Metadata = {
   ] as Array<string>,
   authors: {
     name: "Huzaifa Abid",
-    url: "https://github.com/huzaifa",
+    url: "https://github.com/Huzaifa4ever",
   },
   creator: "Huzaifa Abid",
   openGraph: {
