@@ -1,0 +1,137 @@
+"use client";
+
+import Image from "next/image";
+
+/**
+ * The hero graphic: the tools I run production on, in orbit.
+ *
+ * This replaces the template's illustration, which showed React, TypeScript,
+ * CSS and Firebase — a frontend stack, and the wrong claim to put next to a
+ * DevOps headline. The rings are plain SVG circles and the tiles are absolutely
+ * positioned with a rotate/translate/counter-rotate transform, so each one
+ * sits on its own ring and still hangs level rather than tipping as it goes
+ * round.
+ *
+ * The rotation is CSS on the ring wrappers only, which the compositor can
+ * handle on its own thread; nothing here runs JavaScript per frame. The whole
+ * thing stops under `prefers-reduced-motion` (see globals.css).
+ */
+
+const RINGS = [
+  {
+    /** Radius as a percentage of the box. */
+    radius: 21,
+    duration: "48s",
+    direction: "normal",
+    tiles: [
+      { name: "Docker", src: "docker.png" },
+      { name: "Kubernetes", src: "kubernetes.png" },
+      { name: "Linux", src: "linux.png" },
+    ],
+  },
+  {
+    radius: 32,
+    duration: "68s",
+    direction: "reverse",
+    tiles: [
+      { name: "Amazon Web Services", src: "aws.png" },
+      { name: "Terraform", src: "terraform.png" },
+      { name: "GitHub Actions", src: "githubactions.png" },
+      { name: "Nginx", src: "nginx.png" },
+    ],
+  },
+  {
+    radius: 44,
+    duration: "92s",
+    direction: "normal",
+    tiles: [
+      { name: "Microsoft Azure", src: "azure.png" },
+      { name: "Prometheus", src: "prometheus.png" },
+      { name: "Grafana", src: "grafana.png" },
+      { name: "Ansible", src: "ansible.png" },
+      { name: "Cloudflare", src: "cloudflare.png" },
+      { name: "Oracle Cloud", src: "oracle.png" },
+    ],
+  },
+] as const;
+
+export const StackOrbit = () => {
+  return (
+    <div className="relative aspect-square w-full max-w-[560px] select-none">
+      {/* The glow the rings sit in. */}
+      <div
+        aria-hidden
+        className="absolute inset-[12%] rounded-full"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(124,58,237,0.26), rgba(88,28,135,0.1) 55%, transparent 78%)",
+        }}
+      />
+
+      <svg
+        aria-hidden
+        viewBox="0 0 100 100"
+        className="absolute inset-0 h-full w-full"
+      >
+        {RINGS.map((ring) => (
+          <circle
+            key={ring.radius}
+            cx="50"
+            cy="50"
+            r={ring.radius}
+            fill="none"
+            stroke="rgba(167,139,250,0.22)"
+            strokeWidth="0.15"
+          />
+        ))}
+      </svg>
+
+      {RINGS.map((ring) => (
+        <div
+          key={ring.radius}
+          className="orbit-ring absolute inset-0"
+          style={{
+            animationDuration: ring.duration,
+            animationDirection: ring.direction,
+          }}
+        >
+          {ring.tiles.map((tile, i) => {
+            // Percentages on `left`/`top` resolve against the container, which
+            // is what we want. A percentage inside `translate()` resolves
+            // against the element's own box instead — using it here puts every
+            // tile ~12px from the middle in a heap.
+            const theta = (i / ring.tiles.length) * 2 * Math.PI;
+            const left = 50 + ring.radius * Math.cos(theta);
+            const top = 50 + ring.radius * Math.sin(theta);
+            return (
+              <div
+                key={tile.name}
+                className="absolute"
+                style={{
+                  left: `${left}%`,
+                  top: `${top}%`,
+                  transform: "translate(-50%, -50%)",
+                }}
+              >
+                {/* Counter-rotates against the ring so the logo stays upright
+                    the whole way round instead of tumbling. */}
+                <div
+                  className="orbit-tile grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-[#0c0820]/90 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.9)] backdrop-blur-sm"
+                  style={{ animationDuration: ring.duration }}
+                >
+                  <Image
+                    src={`/skills/${tile.src}`}
+                    alt={tile.name}
+                    width={34}
+                    height={34}
+                    draggable={false}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+};
