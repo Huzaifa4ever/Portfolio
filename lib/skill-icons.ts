@@ -35,6 +35,7 @@ export const SKILL_ICON = {
   mysql: "mysql.2f1013d6.png",
   redis: "redis.e707b7c9.png",
   python: "python.05ec38cb.png",
+  nexus: "nexus.0f878bec.png",
 } as const;
 
 export type SkillIcon = keyof typeof SKILL_ICON;
