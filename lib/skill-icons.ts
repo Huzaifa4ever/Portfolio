@@ -39,9 +39,9 @@ export const SKILL_ICON = {
 } as const;
 
 export const PROJECT_IMAGE = {
-  project1: "/projects/project-1.bb5bbac9.png",
-  project2: "/projects/project-2.cf7a56a6.png",
-  project3: "/projects/project-3.9ef9cf8f.png",
+  project1: "/projects/project-1.86962ab6.png",
+  project2: "/projects/project-2.411fc25b.png",
+  project3: "/projects/project-3.a8cfc57d.png",
 } as const;
 
 export type SkillIcon = keyof typeof SKILL_ICON;
