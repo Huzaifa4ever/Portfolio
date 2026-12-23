@@ -50,29 +50,33 @@ export const Skills = () => {
     >
       <SkillText />
 
-      <div className="relative z-10 mt-12 w-full max-w-6xl px-6">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILL_GROUPS.map((group) => (
-            <div
-              key={group.label}
-              className="flex flex-col gap-5 rounded-2xl border border-violet-400/15 bg-[#0d0820]/70 p-5 backdrop-blur-sm transition-colors duration-200 hover:border-violet-400/40"
-            >
-              <div className="flex items-baseline gap-3">
-                <span
-                  aria-hidden
-                  className="h-[2px] w-6 shrink-0 rounded-full bg-gradient-to-r from-violet-500 to-cyan-400"
-                />
-                <h3 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-violet-100">
+      <div className="relative z-10 mt-14 w-full max-w-6xl px-6">
+        {/* survey grid, sitting under the panels rather than behind the page */}
+        <div
+          aria-hidden
+          className="console-grid pointer-events-none absolute inset-0 -z-10"
+        />
+
+        <div className="grid grid-cols-1 gap-px overflow-hidden sm:grid-cols-2 lg:grid-cols-3">
+          {SKILL_GROUPS.map((group, idx) => (
+            <div key={group.label} className="hud flex flex-col gap-4 p-6">
+              <div className="flex items-center gap-3">
+                {/* The index is what turns eleven panels into a numbered
+                    instrument rather than eleven unrelated boxes. */}
+                <span className="font-mono text-[11px] tabular-nums text-cyan-300/70">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-mono text-[11.5px] font-medium uppercase tracking-[0.18em] text-violet-50">
                   {group.label}
                 </h3>
-                {/* The count is the one number that makes a panel scannable
-                    before you have read a single logo. */}
-                <span className="ml-auto font-mono text-[11px] tabular-nums text-violet-300/50">
-                  {String(group.skills.length).padStart(2, "0")}
+                <span className="ml-auto font-mono text-[10.5px] tabular-nums text-violet-300/40">
+                  ×{group.skills.length}
                 </span>
               </div>
 
-              <div className="flex flex-row flex-wrap items-center gap-3">
+              <div className="hud-rule" aria-hidden />
+
+              <div className="flex flex-row flex-wrap items-center gap-2.5">
                 {group.skills.map((skill, i) => (
                   <SkillDataProvider
                     key={skill.skill_name}

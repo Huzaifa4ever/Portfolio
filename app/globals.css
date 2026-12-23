@@ -328,3 +328,91 @@ html {
   border-top-color: transparent;
   border-bottom-color: rgba(167, 139, 250, 0.3);
 }
+
+/* ── Stack console ────────────────────────────────────────────────────────
+   A bordered rounded card is the most generic panel on the web, so the stack
+   is framed as instrumentation instead: corner brackets rather than a closed
+   border, a monospace index, a hairline that lights along its length.
+
+   The brackets are two pseudo-elements carrying two borders each, which draws
+   four corners without four extra spans in the markup. */
+
+.hud {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(139, 92, 246, 0.07), rgba(8, 5, 22, 0.55));
+  transition: background 220ms ease, transform 220ms ease;
+}
+
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  transition: border-color 220ms ease, width 220ms ease, height 220ms ease;
+  pointer-events: none;
+}
+
+/* The colour goes in the shorthand. Declaring `border-color` above and a
+   bare `border-top: 1.5px solid` here resets it to currentcolor, which paints
+   the brackets black. */
+.hud::before {
+  top: 0;
+  left: 0;
+  border-top: 1.5px solid rgba(167, 139, 250, 0.45);
+  border-left: 1.5px solid rgba(167, 139, 250, 0.45);
+}
+
+.hud::after {
+  right: 0;
+  bottom: 0;
+  border-right: 1.5px solid rgba(167, 139, 250, 0.45);
+  border-bottom: 1.5px solid rgba(167, 139, 250, 0.45);
+}
+
+.hud:hover {
+  background:
+    linear-gradient(180deg, rgba(139, 92, 246, 0.14), rgba(10, 6, 28, 0.65));
+  transform: translateY(-2px);
+}
+
+.hud:hover::before,
+.hud:hover::after {
+  border-color: rgba(103, 232, 249, 0.9);
+  width: 20px;
+  height: 20px;
+}
+
+/* The rule under each header, lit from the left and fading out. */
+.hud-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(103, 232, 249, 0.75),
+    rgba(139, 92, 246, 0.35) 42%,
+    transparent
+  );
+}
+
+/* A faint survey grid behind the whole console, so the panels sit on a
+   surface rather than floating on the starfield. */
+.console-grid {
+  background-image:
+    linear-gradient(rgba(167, 139, 250, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, 0.055) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 45%, #000 35%, transparent 85%);
+  mask-image: radial-gradient(70% 60% at 50% 45%, #000 35%, transparent 85%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud,
+  .hud::before,
+  .hud::after {
+    transition: none;
+  }
+  .hud:hover {
+    transform: none;
+  }
+}
