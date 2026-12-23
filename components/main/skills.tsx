@@ -1,5 +1,4 @@
 import { LazyVideo } from "@/components/sub/lazy-video";
-import { SkillChip } from "@/components/sub/skill-chip";
 import { SkillDataProvider } from "@/components/sub/skill-data-provider";
 import { SkillText } from "@/components/sub/skill-text";
 
@@ -60,24 +59,16 @@ export const Skills = () => {
           </h3>
 
           <div className="flex flex-row justify-center flex-wrap gap-5 items-center">
-            {group.skills.map((skill, i) =>
-              skill.image ? (
-                <SkillDataProvider
-                  key={skill.skill_name}
-                  src={skill.image}
-                  name={skill.skill_name}
-                  width={skill.width}
-                  height={skill.height}
-                  index={i}
-                />
-              ) : (
-                <SkillChip
-                  key={skill.skill_name}
-                  name={skill.skill_name}
-                  index={i}
-                />
-              )
-            )}
+            {group.skills.map((skill, i) => (
+              <SkillDataProvider
+                key={skill.skill_name}
+                src={skill.image}
+                name={skill.skill_name}
+                width={skill.width}
+                height={skill.height}
+                index={i}
+              />
+            ))}
           </div>
         </div>
       ))}
