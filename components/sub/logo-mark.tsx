@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
  * The mark: three inclined shells around a lit core, on a graduated bezel.
  *
  * Inline SVG rather than an exported PNG, for three reasons: it animates, it
- * stays sharp at any size, and the whole thing is about a kilobyte — the flat
+ * stays sharp at any size, and the whole thing is about a kilobyte - the flat
  * logo it replaces was thirteen.
  *
  * Depth is carried by draw order and contrast, not by a 3D library. Each ring
@@ -115,7 +115,7 @@ export const LogoMark = ({ size = 48, className, style }: LogoMarkProps) => {
           <line x1="59.82" y1="24.55" x2="61.17" y2="24.18" stroke="#a78bfa" strokeOpacity="0.24" strokeWidth="0.6" strokeLinecap="round" />
       </g>
 
-      {/* far halves — painted before the core, so the core occludes them */}
+      {/* far halves - painted before the core, so the core occludes them */}
       <g transform="rotate(-18 32 32)">
             <path d="M 6.5,32 A 25.5,9.0 0 0 1 57.5,32" fill="none" stroke="#67e8f9"
                   strokeOpacity=".17" strokeWidth="1.5" strokeLinecap="round" />
@@ -148,7 +148,7 @@ export const LogoMark = ({ size = 48, className, style }: LogoMarkProps) => {
                  transform="rotate(-28 26.8 30.1)" />
       </g>
 
-      {/* near halves and their bodies — painted after, so they cross in front */}
+      {/* near halves and their bodies - painted after, so they cross in front */}
       <g transform="rotate(-18 32 32)">
             <path d="M 57.5,32 A 25.5,9.0 0 0 1 6.5,32" fill="none" stroke="url(#hz-r1)"
                   strokeWidth="2.9" strokeLinecap="round" />

@@ -19,8 +19,8 @@ export const Navbar = () => {
         >
           <LogoMark size={44} className="cursor-pointer select-none" />
           {/* Two-line lockup. The old single line used `md:selffont-bold`,
-              which is not a Tailwind class — `self` and `font-bold` had run
-              together — so the name had never actually rendered bold. */}
+              which is not a Tailwind class - `self` and `font-bold` had run
+              together - so the name had never actually rendered bold. */}
           <div className="hidden md:flex flex-col ml-3 leading-tight">
             <span className="text-[15px] font-semibold tracking-tight text-white">
               Huzaifa Abid

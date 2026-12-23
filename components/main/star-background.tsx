@@ -12,7 +12,7 @@ import type { Points as PointsType } from "three";
 
 export const StarBackground = (props: PointsInstancesProps) => {
   const ref = useRef<PointsType | null>(null);
-  // The length MUST be a multiple of 3 — it is read as a flat list of xyz
+  // The length MUST be a multiple of 3 - it is read as a flat list of xyz
   // triples. 5000 leaves a trailing partial point whose z is never written,
   // which maath fills with NaN; three then cannot compute a bounding sphere
   // and logs "Computed radius is NaN" on every load. 5001 = 1667 whole points.
@@ -50,7 +50,7 @@ export const StarBackground = (props: PointsInstancesProps) => {
 
 export const StarsCanvas = () => {
   // This canvas is fixed behind the whole site, so without this it keeps
-  // rendering at 60fps in a background tab for as long as the page is open —
+  // rendering at 60fps in a background tab for as long as the page is open -
   // burning GPU and battery to animate something nobody is looking at.
   const [active, setActive] = useState(true);
 

@@ -8,7 +8,7 @@ import { SKILL_ICON } from "@/lib/skill-icons";
  * The hero graphic: the tools I run production on, in orbit.
  *
  * This replaces the template's illustration, which showed React, TypeScript,
- * CSS and Firebase — a frontend stack, and the wrong claim to put next to a
+ * CSS and Firebase - a frontend stack, and the wrong claim to put next to a
  * DevOps headline. The rings are plain SVG circles and the tiles are absolutely
  * positioned with a rotate/translate/counter-rotate transform, so each one
  * sits on its own ring and still hangs level rather than tipping as it goes
@@ -102,7 +102,7 @@ export const StackOrbit = () => {
           {ring.tiles.map((tile, i) => {
             // Percentages on `left`/`top` resolve against the container, which
             // is what we want. A percentage inside `translate()` resolves
-            // against the element's own box instead — using it here puts every
+            // against the element's own box instead - using it here puts every
             // tile ~12px from the middle in a heap.
             const theta = (i / ring.tiles.length) * 2 * Math.PI;
             const left = 50 + ring.radius * Math.cos(theta);

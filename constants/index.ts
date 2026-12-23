@@ -6,9 +6,9 @@ import { SKILL_ICON } from "@/lib/skill-icons";
 /**
  * Everything personal about this site lives in this file.
  *
- * The skill rows are grouped the way the work actually divides up — where it
+ * The skill rows are grouped the way the work actually divides up - where it
  * runs, what it runs in, what builds and ships it, what watches it, and what
- * stores the data — rather than the frontend/backend split a product engineer
+ * stores the data - rather than the frontend/backend split a product engineer
  * would use.
  */
 
@@ -17,7 +17,7 @@ const ICON = { width: 70, height: 70 } as const;
 /**
  * Every mark is pre-normalised in public/skills: trimmed to its own ink, then
  * scaled so each carries roughly the same optical weight rather than the same
- * bounding box — a filled disc and an outlined glyph at identical box sizes do
+ * bounding box - a filled disc and an outlined glyph at identical box sizes do
  * not read as the same size. So one width/height here is right for all of them.
  */
 
@@ -113,13 +113,13 @@ export const SOCIALS = [
 ] as const;
 
 /**
- * Client deployments are private, so these carry no `link` — the card renders
+ * Client deployments are private, so these carry no `link` - the card renders
  * as a plain panel rather than a dead href. Add one only for work that is
  * genuinely public.
  *
  * Read these once more before you publish and make sure every clause matches
  * what you actually built. They were written from a short brief, so the shape
- * is right but the detail is mine, not yours — and a claim you cannot defend
+ * is right but the detail is mine, not yours - and a claim you cannot defend
  * in an interview is worse than no claim. Where a number would fit (requests
  * handled, nodes, rows, how long it has run without an outage), put the real
  * one in: numbers land harder than adjectives.
@@ -128,11 +128,11 @@ export const PROJECTS = [
   {
     title: "Industrial PLC system on Azure",
     description:
-      "A control-system platform for industrial PLCs, running on Azure Kubernetes Service with Azure SQL behind it. AKS scales the workload out as shop-floor load rises rather than being sized for the worst case and paid for around the clock, and the database sits on private networking rather than a public endpoint — so the data tier is not reachable from the internet at all. TLS throughout, secrets held outside the images, and rollout and rollback handled by the cluster.",
+      "A control-system platform for industrial PLCs, running on Azure Kubernetes Service with Azure SQL behind it. AKS scales the workload out as shop-floor load rises rather than being sized for the worst case and paid for around the clock, and the database sits on private networking rather than a public endpoint - so the data tier is not reachable from the internet at all. TLS throughout, secrets held outside the images, and rollout and rollback handled by the cluster.",
     image: "/projects/project-1.png",
   },
   {
-    title: "Zari Khata — POS for an agri-chemical retailer",
+    title: "Zari Khata - POS for an agri-chemical retailer",
     description:
       "A point-of-sale system for an agricultural chemical business, deployed and run on Oracle Cloud Infrastructure. Covers day-to-day trading for the shop: stock, billing and sales records, on infrastructure sized to keep the running cost low enough for a single retailer to carry.",
     image: "/projects/project-2.png",
@@ -140,7 +140,7 @@ export const PROJECTS = [
   {
     title: "Image Shrink AI",
     description:
-      "An AI image compression service that cuts file size while holding visual quality, built and deployed end to end — the model serving, the pipeline around it, and the infrastructure it runs on.",
+      "An AI image compression service that cuts file size while holding visual quality, built and deployed end to end - the model serving, the pipeline around it, and the infrastructure it runs on.",
     image: "/projects/project-3.png",
   },
 ] as const;
@@ -177,7 +177,7 @@ export const FOOTER_DATA = [
         icon: null,
         link: "mailto:huzaifa@21staic.ai",
       },
-      { name: "Remote — worldwide", icon: null, link: "#about-me" },
+      { name: "Remote - worldwide", icon: null, link: "#about-me" },
     ],
   },
 ] as const;

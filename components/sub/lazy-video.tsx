@@ -24,7 +24,7 @@ type LazyVideoProps = {
  * browser has nothing to fetch before then. Mounting the <video> with a src
  * and relying on `preload` does not work here: `preload="false"` is not a
  * valid value (the attribute takes "none" | "metadata" | "auto"), and an
- * invalid value is treated as "auto" — which is how two full-screen
+ * invalid value is treated as "auto" - which is how two full-screen
  * background videos end up downloading during first paint while sitting
  * several screens below the fold.
  *

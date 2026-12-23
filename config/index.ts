@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 /**
- * If this site ever gets a public domain, add `metadataBase` here — without
+ * If this site ever gets a public domain, add `metadataBase` here - without
  * it, Open Graph image paths resolve against localhost and link previews come
  * out blank when the URL is shared.
  */

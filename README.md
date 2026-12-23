@@ -1,4 +1,4 @@
-# Huzaifa Abid — DevOps & Cloud Engineer
+# Huzaifa Abid - DevOps & Cloud Engineer
 
 My portfolio. I deploy applications to the cloud, cut what they cost to run,
 and keep them up.
@@ -17,7 +17,7 @@ pnpm install
 pnpm dev     # http://localhost:3000
 ```
 
-For anything resembling real-world speed, use a production build — `next dev`
+For anything resembling real-world speed, use a production build - `next dev`
 compiles on demand and ships no optimisation:
 
 ```bash
@@ -47,7 +47,7 @@ A few things worth preserving if you change this code:
 
 - **Background videos are lazy** (`components/sub/lazy-video.tsx`). They are
   not rendered until their section is in view. Note that `preload="false"` is
-  **not** a valid HTML value — the attribute takes `none`/`metadata`/`auto`,
+  **not** a valid HTML value - the attribute takes `none`/`metadata`/`auto`,
   and anything else is treated as `auto`, which is how background videos end
   up downloading during first paint.
 - **The star field pauses in a hidden tab.** Without that it renders at 60fps
@@ -56,7 +56,7 @@ A few things worth preserving if you change this code:
   `next.config.js`. Source art that is larger than it renders is the single
   easiest way to make this page slow again.
 - Originals of every asset I re-encoded are in `.asset-backups/`, which sits
-  outside `public/` on purpose — anything inside `public/` gets deployed.
+  outside `public/` on purpose - anything inside `public/` gets deployed.
 
 ## Credits
 
@@ -66,4 +66,4 @@ stack and sections, the asset pipeline and the performance work are mine.
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT - see [LICENSE](./LICENSE).

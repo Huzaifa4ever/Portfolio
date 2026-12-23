@@ -127,7 +127,7 @@ html {
   --bh-w: 132vw;    /* phones: scale up, or the hole is a speck */
 
   /* The navbar is h-[65px], and the disk line is meant to sit right on its
-     bottom edge — so the drop IS the navbar height, written as such rather
+     bottom edge - so the drop IS the navbar height, written as such rather
      than as a magic number that drifts if the bar is ever resized. */
   --bh-nav: 65px;
   --bh-drop: var(--bh-nav);

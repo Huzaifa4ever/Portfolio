@@ -6,7 +6,7 @@ Run after changing anything in public/skills.
 Why this exists: Next's image optimiser keys its cache on the request path,
 and responses carry a week of max-age. An icon edited in place therefore keeps
 serving the old picture from the server cache and from every browser that has
-already fetched it — separately per width, so clearing one variant still
+already fetched it - separately per width, so clearing one variant still
 leaves the others stale. Hashing the filename makes a changed icon a new URL,
 which no cache can answer from an old entry.
 """
@@ -37,7 +37,7 @@ for name in WANTED:
 
 lines = [
     "/**",
-    " * Generated — do not edit by hand. Run scripts/hash-icons.py after",
+    " * Generated - do not edit by hand. Run scripts/hash-icons.py after",
     " * changing any file in public/skills.",
     " *",
     " * The filenames carry a hash of their own contents, so a changed icon is",

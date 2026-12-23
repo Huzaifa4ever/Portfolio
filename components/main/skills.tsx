@@ -29,17 +29,37 @@ import {
  * side by side, and cut the section's height by roughly two thirds.
  */
 const SKILL_GROUPS = [
-  { label: "Cloud", skills: CLOUD_SKILL },
-  { label: "CI/CD", skills: CICD_SKILL },
-  { label: "Containers", skills: CONTAINER_SKILL },
-  { label: "Infrastructure as code", skills: IAC_SKILL },
-  { label: "Security", skills: SECURITY_SKILL },
-  { label: "Monitoring", skills: MONITORING_SKILL },
-  { label: "Databases", skills: DATABASE_SKILL },
-  { label: "Languages", skills: LANGUAGE_SKILL },
-  { label: "Operating systems", skills: OS_SKILL },
-  { label: "Edge & CDN", skills: EDGE_SKILL },
-  { label: "Version control", skills: VCS_SKILL },
+  { label: "Cloud", note: "Where it runs", skills: CLOUD_SKILL },
+  { label: "CI/CD", note: "What builds and ships it", skills: CICD_SKILL },
+  { label: "Containers", note: "What it runs inside", skills: CONTAINER_SKILL },
+  {
+    label: "Infrastructure as code",
+    note: "How the estate is declared",
+    skills: IAC_SKILL,
+  },
+  {
+    label: "Security",
+    note: "What catches it before release",
+    skills: SECURITY_SKILL,
+  },
+  {
+    label: "Monitoring",
+    note: "What watches it in production",
+    skills: MONITORING_SKILL,
+  },
+  { label: "Databases", note: "Where the data sits", skills: DATABASE_SKILL },
+  {
+    label: "Languages",
+    note: "What the automation is written in",
+    skills: LANGUAGE_SKILL,
+  },
+  { label: "Operating systems", note: "What it runs on", skills: OS_SKILL },
+  { label: "Edge & CDN", note: "What sits in front of it", skills: EDGE_SKILL },
+  {
+    label: "Version control",
+    note: "Where the source lives",
+    skills: VCS_SKILL,
+  },
 ] as const;
 
 export const Skills = () => {
@@ -60,17 +80,27 @@ export const Skills = () => {
         <div className="grid grid-cols-1 gap-px overflow-hidden sm:grid-cols-2 lg:grid-cols-3">
           {SKILL_GROUPS.map((group, idx) => (
             <div key={group.label} className="hud flex flex-col gap-4 p-6">
-              <div className="flex items-center gap-3">
+              <div className="flex items-start gap-3">
                 {/* The index is what turns eleven panels into a numbered
                     instrument rather than eleven unrelated boxes. */}
-                <span className="font-mono text-[11px] tabular-nums text-cyan-300/70">
+                <span className="mt-[1px] font-mono text-[11px] tabular-nums text-cyan-300/70">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <h3 className="font-mono text-[11.5px] font-medium uppercase tracking-[0.18em] text-violet-50">
-                  {group.label}
-                </h3>
-                <span className="ml-auto font-mono text-[10.5px] tabular-nums text-violet-300/40">
-                  ×{group.skills.length}
+
+                <div className="flex min-w-0 flex-col gap-1">
+                  <h3 className="font-mono text-[11.5px] font-medium uppercase tracking-[0.18em] text-violet-50">
+                    {group.label}
+                  </h3>
+                  {/* The label names the group; this says what it is for. A
+                      reader who does not know Trivy from Terrascan still
+                      learns what the row does. */}
+                  <p className="text-[11.5px] leading-snug text-violet-200/55">
+                    {group.note}
+                  </p>
+                </div>
+
+                <span className="ml-auto shrink-0 font-mono text-[10.5px] tabular-nums text-violet-300/40">
+                  &times;{group.skills.length}
                 </span>
               </div>
 
@@ -95,7 +125,7 @@ export const Skills = () => {
 
       {/* The inner video carries z-[-10], but this wrapper carried no z-index
           and sits last in the section, so it painted over every skill row and
-          swallowed their pointer events — which is why the tiles had no hover.
+          swallowed their pointer events - which is why the tiles had no hover.
           It is decoration; it has no business in hit-testing. */}
       <div className="w-full h-full absolute pointer-events-none">
         <LazyVideo

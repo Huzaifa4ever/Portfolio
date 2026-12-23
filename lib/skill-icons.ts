@@ -1,5 +1,5 @@
 /**
- * Generated — do not edit by hand. Run scripts/hash-icons.py after
+ * Generated - do not edit by hand. Run scripts/hash-icons.py after
  * changing any file in public/skills.
  *
  * The filenames carry a hash of their own contents, so a changed icon is

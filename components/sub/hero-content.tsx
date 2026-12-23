@@ -27,8 +27,8 @@ export const HeroContent = () => {
           </span>
         </motion.div>
 
-        {/* The name carries the display weight — on a portfolio it is the one
-            thing that must not be missable — with the role under it as a
+        {/* The name carries the display weight - on a portfolio it is the one
+            thing that must not be missable - with the role under it as a
             tracked label, the typographic convention for a credential rather
             than a sentence. */}
         <motion.div
@@ -51,7 +51,7 @@ export const HeroContent = () => {
           variants={slideInFromLeft(0.6)}
           className="mt-4 text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold leading-[1.12] tracking-tight text-white/90 max-w-[600px]"
         >
-          Your app online 24/7 —{" "}
+          Your app online 24/7 -{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
             costing you less
           </span>{" "}
@@ -63,7 +63,7 @@ export const HeroContent = () => {
           className="text-lg text-gray-400 my-5 max-w-[600px]"
         >
           I get your application onto the cloud properly, cut what you pay to
-          run it, and keep it up — so infrastructure stops being something you
+          run it, and keep it up - so infrastructure stops being something you
           think about.
         </motion.p>
 
