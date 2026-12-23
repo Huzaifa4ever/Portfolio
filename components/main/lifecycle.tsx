@@ -40,21 +40,29 @@ const BOX_S = 34; // half footprint
 const BOX_H = 26; // extrusion
 const LIFT = 34; // how far the active stage rises
 
-type Stage = { id: string; label: string; a: number; tools: string[] };
+type Stage = {
+  id: string;
+  label: string;
+  a: number;
+  tools: string[];
+  /** What actually happens here, shown in the readout. */
+  note: string;
+};
 
 const STAGES: Stage[] = [
-  { id: "plan", label: "Plan", a: 70, tools: ["Git", "Linux"] },
-  { id: "code", label: "Code", a: 202, tools: ["GitHub Actions", "SonarQube"] },
-  { id: "build", label: "Build", a: 334, tools: ["Maven", "Docker"] },
-  { id: "test", label: "Test", a: 466, tools: ["Trivy", "SonarQube"] },
+  { id: "plan", label: "Plan", a: 70, tools: ["Git", "Linux"], note: "Issues, branches and the change before a line of it exists." },
+  { id: "code", label: "Code", a: 202, tools: ["GitHub Actions", "SonarQube"], note: "Review and static analysis, with a merge that cannot skip either." },
+  { id: "build", label: "Build", a: 334, tools: ["Maven", "Docker"], note: "One reproducible image per commit, tagged and pushed to the registry." },
+  { id: "test", label: "Test", a: 466, tools: ["Trivy", "SonarQube"], note: "Scan the image, gate the merge, fail here rather than in production." },
   {
     id: "deploy",
     label: "Deploy",
     a: 598,
     tools: ["Terraform", "Argo CD", "Ansible"],
+    note: "Infrastructure declared, rollout progressive, rollback a single command.",
   },
-  { id: "operate", label: "Operate", a: 730, tools: ["Kubernetes", "Helm"] },
-  { id: "observe", label: "Observe", a: 862, tools: ["Prometheus", "Grafana"] },
+  { id: "operate", label: "Operate", a: 730, tools: ["Kubernetes", "Helm"], note: "Scale, restart and patch without taking the service down." },
+  { id: "observe", label: "Observe", a: 862, tools: ["Prometheus", "Grafana"], note: "Metrics and alerts that say it is healthy, not merely that it is up." },
 ];
 
 // Two staggered rows below the track. Positioned roughly under the stage that
@@ -78,6 +86,9 @@ const CHIPS: { name: string; a: number; b: number }[] = [
 
 const CHIP_A = 56; // half width along a
 const CHIP_B = 26; // half depth along b
+
+// Between Test and Deploy: the point a change stops being reversible cheaply.
+const ZONE_SPLIT = 532;
 
 const TRACK_A0 = 30;
 const TRACK_A1 = 900;
@@ -185,37 +196,84 @@ export const Lifecycle = () => {
             <filter id="lc-soft" x="-80%" y="-80%" width="260%" height="260%">
               <feGaussianBlur stdDeviation="16" />
             </filter>
+            <radialGradient id="lc-fadeg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#fff" stopOpacity="1" />
+              <stop offset="55%" stopColor="#fff" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+            </radialGradient>
+            <mask id="lc-fade">
+              <rect x="20" y="-34" width="1250" height="686" fill="url(#lc-fadeg)" />
+            </mask>
             <linearGradient id="lc-top" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#ffffff" />
               <stop offset="100%" stopColor="#e4dcff" />
             </linearGradient>
           </defs>
 
-          {/* ground grid */}
-          <g stroke="#6d5bd0" strokeWidth="1" opacity="0.07">
-            {Array.from({ length: 9 }, (_, i) => -120 + i * 60).map((b) => (
-              <line
-                key={`gb${b}`}
-                x1={iso(-60, b)[0]}
-                y1={iso(-60, b)[1]}
-                x2={iso(1000, b)[0]}
-                y2={iso(1000, b)[1]}
-              />
-            ))}
-            {Array.from({ length: 17 }, (_, i) => -60 + i * 68).map((a) => (
-              <line
-                key={`ga${a}`}
-                x1={iso(a, -120)[0]}
-                y1={iso(a, -120)[1]}
-                x2={iso(a, 300)[0]}
-                y2={iso(a, 300)[1]}
-              />
-            ))}
+          {/* Ground grid, fading out away from the track. A flat grid at one
+              opacity fights the scene for attention; this one only exists to
+              give the floor somewhere to be. */}
+          <g mask="url(#lc-fade)">
+            <g stroke="#6d5bd0" strokeWidth="1" opacity="0.1">
+              {Array.from({ length: 11 }, (_, i) => -160 + i * 50).map((b) => (
+                <line
+                  key={`gb${b}`}
+                  x1={iso(-80, b)[0]}
+                  y1={iso(-80, b)[1]}
+                  x2={iso(1010, b)[0]}
+                  y2={iso(1010, b)[1]}
+                />
+              ))}
+              {Array.from({ length: 23 }, (_, i) => -80 + i * 50).map((a) => (
+                <line
+                  key={`ga${a}`}
+                  x1={iso(a, -160)[0]}
+                  y1={iso(a, -160)[1]}
+                  x2={iso(a, 320)[0]}
+                  y2={iso(a, 320)[1]}
+                />
+              ))}
+            </g>
           </g>
 
           {/* track slab, with a skirt underneath standing in for its thickness */}
-          <path d={SURFACE} transform="translate(0,14)" fill="#0b0918" />
+          <path d={SURFACE} transform="translate(0,16)" fill="#0b0918" />
           <path d={SURFACE} fill="#121020" stroke="#2a2140" strokeWidth="1.5" />
+
+          {/* Measurement notches down the near edge. Nothing reads them, but a
+              surface with a scale on it looks like equipment rather than a
+              shape, which is the whole job of this diagram. */}
+          <g stroke="#352a52">
+            {Array.from(
+              { length: Math.floor((TRACK_A1 - TRACK_A0) / 25) + 1 },
+              (_, i) => TRACK_A0 + i * 25
+            ).map((a, i) => {
+              const major = i % 4 === 0;
+              return (
+                <line
+                  key={`n${a}`}
+                  x1={iso(a, TRACK_R)[0]}
+                  y1={iso(a, TRACK_R)[1]}
+                  x2={iso(a, TRACK_R - (major ? 13 : 7))[0]}
+                  y2={iso(a, TRACK_R - (major ? 13 : 7))[1]}
+                  strokeWidth={major ? 1.4 : 1}
+                  opacity={major ? 0.9 : 0.55}
+                />
+              );
+            })}
+          </g>
+
+          {/* Where development stops being theoretical. */}
+          <line
+            x1={iso(ZONE_SPLIT, -TRACK_R)[0]}
+            y1={iso(ZONE_SPLIT, -TRACK_R)[1]}
+            x2={iso(ZONE_SPLIT, TRACK_R)[0]}
+            y2={iso(ZONE_SPLIT, TRACK_R)[1]}
+            stroke="#4b3c78"
+            strokeWidth="1.4"
+            strokeDasharray="7 7"
+            opacity="0.8"
+          />
 
           {/* the loop: a dim rail with a bright pulse travelling round it */}
           <path d={LINE} fill="none" stroke="#4a3a80" strokeWidth="3" opacity="0.85" />
@@ -229,18 +287,40 @@ export const Lifecycle = () => {
             className="lc-pulse"
           />
 
-          {/* zone labels, lying on the surface */}
+          {/* Tap points: where each stage draws off the loop. */}
+          <g>
+            {STAGES.map((st, i) => {
+              const on = i === active;
+              return (
+                <polygon
+                  key={`tap-${st.id}`}
+                  points={[
+                    pt(st.a - 7, TRACK_R - 26),
+                    pt(st.a, TRACK_R - 33),
+                    pt(st.a + 7, TRACK_R - 26),
+                    pt(st.a, TRACK_R - 19),
+                  ].join(" ")}
+                  fill={on ? "#e9d5ff" : "#2b2247"}
+                  stroke={on ? "#a855f7" : "#4a3a80"}
+                  strokeWidth="1.2"
+                  style={{ transition: "fill .5s ease, stroke .5s ease" }}
+                />
+              );
+            })}
+          </g>
+
+          {/* zone labels, lying on the surface outside the rail */}
           <text
-            transform={onGround(150, 44)}
+            transform={onGround(205, 92)}
             textAnchor="middle"
-            className="fill-[#3f3660] text-[15px] font-semibold [letter-spacing:0.3em]"
+            className="fill-[#52467a] text-[14px] font-semibold [letter-spacing:0.34em]"
           >
             DEVELOPMENT
           </text>
           <text
-            transform={onGround(700, 44)}
+            transform={onGround(700, 92)}
             textAnchor="middle"
-            className="fill-[#3f3660] text-[15px] font-semibold [letter-spacing:0.3em]"
+            className="fill-[#52467a] text-[14px] font-semibold [letter-spacing:0.34em]"
           >
             PRODUCTION
           </text>
@@ -289,8 +369,17 @@ export const Lifecycle = () => {
                     strokeWidth={on ? 1.8 : 1.2}
                     style={{ transition: "fill .5s ease, stroke .5s ease" }}
                   />
+                  {/* A status light per tool, so an unlit chip still reads as
+                      something that can be switched on rather than as a label. */}
+                  <circle
+                    cx={iso(c.a - CHIP_A + 14, c.b)[0]}
+                    cy={iso(c.a - CHIP_A + 14, c.b)[1]}
+                    r="2.6"
+                    fill={on ? "#e9d5ff" : "#2f2749"}
+                    style={{ transition: "fill .5s ease" }}
+                  />
                   <text
-                    transform={onGround(c.a, c.b)}
+                    transform={onGround(c.a + 8, c.b)}
                     textAnchor="middle"
                     dominantBaseline="middle"
                     fill={on ? "#f5f0ff" : "#5d5676"}
@@ -326,6 +415,20 @@ export const Lifecycle = () => {
                       fill="#a855f7"
                       opacity="0.4"
                       filter="url(#lc-soft)"
+                    />
+                  )}
+                  {on && (
+                    <ellipse
+                      cx={gx}
+                      cy={gy + 2}
+                      rx="50"
+                      ry="25"
+                      fill="none"
+                      stroke="#c4b5fd"
+                      strokeWidth="1.2"
+                      strokeDasharray="5 6"
+                      opacity="0.5"
+                      className="lc-ring"
                     />
                   )}
 
@@ -386,10 +489,33 @@ export const Lifecycle = () => {
                       {s.label}
                     </text>
 
+                    {/* Highlight along the top-left arris. Without it the top
+                        and the left face meet at a seam you cannot see, and the
+                        box stops reading as a solid. */}
+                    <line
+                      x1={iso(s.a - BOX_S, BOX_B - BOX_S, BOX_H)[0]}
+                      y1={iso(s.a - BOX_S, BOX_B - BOX_S, BOX_H)[1]}
+                      x2={iso(s.a - BOX_S, BOX_B + BOX_S, BOX_H)[0]}
+                      y2={iso(s.a - BOX_S, BOX_B + BOX_S, BOX_H)[1]}
+                      stroke={on ? "#ffffff" : "#4a3f6b"}
+                      strokeWidth="1.4"
+                      style={{ transition: "stroke .5s ease" }}
+                    />
+
+                    {/* number on the face that catches the light, infinity on
+                        the other: the loop mark the reference puts on each */}
                     <text
-                      transform={onFace(s.a, BOX_B + BOX_S, BOX_H / 2 - 6)}
-                      textAnchor="middle"
-                      fill={on ? "#2a1d4d" : "#4a4166"}
+                      transform={onFace(s.a - BOX_S + 16, BOX_B + BOX_S, BOX_H / 2 - 5)}
+                      fill={on ? "#3b2a63" : "#564a7a"}
+                      className="text-[13px] font-semibold [font-variant-numeric:tabular-nums]"
+                      style={{ transition: "fill .5s ease" }}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </text>
+                    <text
+                      transform={onFace(s.a + BOX_S - 16, BOX_B + BOX_S, BOX_H / 2 - 5)}
+                      textAnchor="end"
+                      fill={on ? "#3b2a63" : "#564a7a"}
                       className="text-[15px]"
                       style={{ transition: "fill .5s ease" }}
                     >
@@ -438,6 +564,37 @@ export const Lifecycle = () => {
             {s.label}
           </button>
         ))}
+      </div>
+
+      {/* The readout. The diagram can show which stage is live but not what
+          the stage is for, and that is the part worth reading. */}
+      <div className="mx-auto mt-7 max-w-3xl px-2">
+        <div className="flex flex-col items-center gap-2 text-center">
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-mono text-[12px] tabular-nums text-violet-400/70">
+              {String(active + 1).padStart(2, "0")}/0{STAGES.length}
+            </span>
+            <span className="text-[17px] font-semibold text-white">
+              {current.label}
+            </span>
+          </div>
+          <p
+            key={current.id}
+            className="lc-note max-w-xl text-[14.5px] leading-relaxed text-gray-400"
+          >
+            {current.note}
+          </p>
+          <div className="mt-1 flex flex-wrap justify-center gap-1.5">
+            {current.tools.map((t) => (
+              <span
+                key={t}
+                className="rounded-md border border-violet-400/30 bg-violet-500/10 px-2 py-0.5 font-mono text-[11.5px] text-violet-200"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
       <ul className="sr-only">

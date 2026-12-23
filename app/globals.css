@@ -582,3 +582,39 @@ html {
     animation: none;
   }
 }
+
+/* Readout text is keyed on the stage, so it remounts and replays this on every
+   change - a line that swaps instantly looks like a rendering glitch. */
+.lc-note {
+  animation: lc-note-in 0.45s ease-out both;
+}
+
+@keyframes lc-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lc-ring {
+  animation: lc-spin 14s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes lc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-note,
+  .lc-ring {
+    animation: none;
+  }
+}
