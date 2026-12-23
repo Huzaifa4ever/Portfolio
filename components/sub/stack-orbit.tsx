@@ -48,7 +48,7 @@ const RINGS = [
     duration: "98s",
     direction: "normal",
     tiles: [
-      { name: "Oracle Cloud", src: SKILL_ICON.oracle },
+      { name: "Oracle Cloud", src: SKILL_ICON.oracle, wide: true },
       { name: "DigitalOcean", src: SKILL_ICON.digitalocean },
       { name: "GitHub Actions", src: SKILL_ICON.githubactions },
       { name: "Ansible", src: SKILL_ICON.ansible },
@@ -119,16 +119,23 @@ export const StackOrbit = () => {
               >
                 {/* Counter-rotates against the ring so the logo stays upright
                     the whole way round instead of tumbling. */}
+                {/* Wordmarks get a capsule: the same height as every other
+                    plate so the rhythm holds, but wide enough that a 7.6:1
+                    mark is legible instead of a smear. Forcing one into a
+                    square is what made Oracle unreadable. */}
                 <div
-                  className="orbit-tile grid h-[58px] w-[58px] place-items-center rounded-2xl border border-white/10 bg-[#0c0820]/90 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.9)] backdrop-blur-sm"
+                  className={`orbit-tile grid h-[58px] place-items-center rounded-2xl border border-white/10 bg-[#0c0820]/90 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.9)] backdrop-blur-sm ${
+                    "wide" in tile && tile.wide ? "w-[104px] px-3" : "w-[58px]"
+                  }`}
                   style={{ animationDuration: ring.duration }}
                 >
                   <Image
                     src={`/skills/${tile.src}`}
                     alt={tile.name}
-                    width={40}
+                    width={"wide" in tile && tile.wide ? 88 : 40}
                     height={40}
                     draggable={false}
+                    className="h-auto w-auto max-h-[40px]"
                   />
                 </div>
               </div>
