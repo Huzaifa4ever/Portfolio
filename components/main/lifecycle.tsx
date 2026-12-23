@@ -130,8 +130,6 @@ export const Lifecycle = () => {
   // ever pauses it.
   const { ref, inView } = useInView({ rootMargin: "-60px", initialInView: true });
   const [active, setActive] = useState(0);
-  const [held, setHeld] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
 
   const reduced = useMemo(
     () =>
@@ -140,54 +138,30 @@ export const Lifecycle = () => {
     []
   );
 
-  // A pointer that leaves during a scroll, or over a node React has just
-  // moved, never sends its leave event, and the hold would stick on forever.
-  useEffect(() => {
-    if (!inView) setHeld(false);
-  }, [inView]);
-
-  // The hold is decided by where the pointer actually is, re-checked on every
-  // move, rather than by enter/leave alone.
-  //
-  // Enter and leave are not trustworthy for this. The pointer can leave by way
-  // of another window, or over a node that re-rendered underneath it, and the
-  // matching leave never arrives - which pins `held` on and freezes the cycle
-  // on whatever stage it had reached, with nothing the visitor can do to
-  // restart it. That was the stall. Re-deciding on each move means any
-  // movement at all heals it, and blur covers leaving the window entirely.
-  useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      const el = wrapRef.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const inside =
-        e.clientX >= r.left &&
-        e.clientX <= r.right &&
-        e.clientY >= r.top &&
-        e.clientY <= r.bottom;
-      setHeld((h) => (h === inside ? h : inside));
-    };
-    const release = () => setHeld(false);
-    window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("blur", release);
-    document.addEventListener("visibilitychange", release);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("blur", release);
-      document.removeEventListener("visibilitychange", release);
-    };
-  }, []);
-
   // Keyed on `active`, so each stage gets a full dwell however it was reached
   // - an interval left a manual pick with whatever was left of the current
-  // tick, which could advance again almost immediately. Only runs while the
-  // section is on screen: a timer redrawing an SVG nobody is looking at is
-  // pure battery cost.
+  // tick, which could advance again almost immediately.
+  //
+  // There is no hover pause any more. Pausing on hover meant that scrolling
+  // past with the cursor anywhere over the diagram stopped it, and because the
+  // cursor then never moved, it stayed stopped - the stall was the feature
+  // working. Clicking a stage selects it and buys a fresh dwell, which covers
+  // the same need without a state nobody can see.
   useEffect(() => {
-    if (!inView || held || reduced) return;
-    const t = setTimeout(() => setActive((i) => (i + 1) % STAGES.length), 2600);
+    if (!inView || reduced) return;
+    const t = setTimeout(() => setActive((i) => (i + 1) % STAGES.length), 3200);
     return () => clearTimeout(t);
-  }, [active, inView, held, reduced]);
+  }, [active, inView, reduced]);
+
+  // Rewind to the first stage each time the section comes into view, so a
+  // visitor arriving at it sees the loop from Plan rather than joining it
+  // somewhere in the middle. initialInView keeps the timer alive regardless,
+  // so this is the only thing the observer is still relied on for.
+  const wasInView = useRef(inView);
+  useEffect(() => {
+    if (inView && !wasInView.current) setActive(0);
+    wasInView.current = inView;
+  }, [inView]);
 
   const current = STAGES[active];
   const lit = new Set(current.tools);
@@ -234,12 +208,9 @@ export const Lifecycle = () => {
           render them at about 4px - legible is worth a swipe. */}
       <div
         className="-mx-6 mt-10 overflow-x-auto px-6 md:mx-auto md:w-full md:max-w-[1200px] md:overflow-visible md:px-0"
-        ref={wrapRef}
-        onPointerEnter={() => setHeld(true)}
-        onPointerLeave={() => setHeld(false)}
       >
         <svg
-          viewBox="4 -34 1266 686"
+          viewBox="0 -36 1304 690"
           className="w-full min-w-[900px] md:min-w-0"
           aria-hidden
           focusable="false"
@@ -261,7 +232,7 @@ export const Lifecycle = () => {
               <stop offset="100%" stopColor="#fff" stopOpacity="0" />
             </radialGradient>
             <mask id="lc-fade">
-              <rect x="4" y="-34" width="1266" height="686" fill="url(#lc-fadeg)" />
+              <rect x="0" y="-36" width="1304" height="690" fill="url(#lc-fadeg)" />
             </mask>
             {/* Materials. Flat fills make this read as a set of polygons.
                 What separates a diagram from an object is that faces at
