@@ -14,6 +14,7 @@ import hashlib
 import pathlib
 
 SK = pathlib.Path("public/skills")
+PROJ = pathlib.Path("public/projects")
 WANTED = [
     "azure", "oracle", "aws", "digitalocean", "jenkins", "githubactions",
     "kubernetes", "docker", "terraform", "ansible", "prometheus", "grafana",
@@ -23,6 +24,8 @@ WANTED = [
 ]
 
 for stale in SK.glob("*.*.png"):
+    stale.unlink()
+for stale in PROJ.glob("*.*.png"):
     stale.unlink()
 
 manifest = {}
@@ -35,6 +38,19 @@ for name in WANTED:
     out.write_bytes(src.read_bytes())
     manifest[name] = out.name
 
+# Project art hits exactly the same trap as the icons: same filename, a week
+# of max-age, so a replaced screenshot keeps serving the old picture from
+# every browser that has already seen it.
+projects = {}
+for n in (1, 2, 3):
+    src = PROJ / f"project-{n}.png"
+    if not src.exists():
+        raise SystemExit(f"missing project image: {src}")
+    digest = hashlib.md5(src.read_bytes()).hexdigest()[:8]
+    out = PROJ / f"project-{n}.{digest}.png"
+    out.write_bytes(src.read_bytes())
+    projects[f"project{n}"] = out.name
+
 lines = [
     "/**",
     " * Generated - do not edit by hand. Run scripts/hash-icons.py after",
@@ -46,7 +62,10 @@ lines = [
     "export const SKILL_ICON = {",
 ]
 lines += [f'  {k}: "{v}",' for k, v in manifest.items()]
+lines += ["} as const;", ""]
+lines += ["export const PROJECT_IMAGE = {"]
+lines += [f'  {k}: "/projects/{v}",' for k, v in projects.items()]
 lines += ["} as const;", "", "export type SkillIcon = keyof typeof SKILL_ICON;", ""]
 pathlib.Path("lib/skill-icons.ts").write_text("\n".join(lines))
 
-print(f"hashed {len(manifest)} icons -> lib/skill-icons.ts")
+print(f"hashed {len(manifest)} icons and {len(projects)} project images -> lib/skill-icons.ts")

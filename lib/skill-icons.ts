@@ -38,4 +38,10 @@ export const SKILL_ICON = {
   nexus: "nexus.0f878bec.png",
 } as const;
 
+export const PROJECT_IMAGE = {
+  project1: "/projects/project-1.bb5bbac9.png",
+  project2: "/projects/project-2.cf7a56a6.png",
+  project3: "/projects/project-3.9ef9cf8f.png",
+} as const;
+
 export type SkillIcon = keyof typeof SKILL_ICON;

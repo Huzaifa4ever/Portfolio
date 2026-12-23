@@ -1,7 +1,7 @@
 import { RxGithubLogo, RxLinkedinLogo } from "react-icons/rx";
 import { SiGmail } from "react-icons/si";
 
-import { SKILL_ICON } from "@/lib/skill-icons";
+import { PROJECT_IMAGE, SKILL_ICON } from "@/lib/skill-icons";
 
 /**
  * Everything personal about this site lives in this file.
@@ -130,19 +130,19 @@ export const PROJECTS = [
     title: "Industrial PLC platform on Azure",
     description:
       "A telemetry and anomaly-detection platform for factory PLCs, running on AKS with Azure Database behind it. Tags stream in over MQTT and a REST API; each one carries a 30-second forecast with a confidence figure, a safe-zone band and a machine-health score, so an operator sees a problem forming rather than an alarm after the fact. A Grafana platform dashboard covers the cluster side - nodes ready, restarts, CrashLoopBackOff, requests against quota, HPA headroom - and a nightly job rolls raw readings into daily summaries to keep the tables bounded. Spend is tracked against a per-day budget and broken out by service.",
-    image: "/projects/project-1.png",
+    image: PROJECT_IMAGE.project1,
   },
   {
     title: "ZariKhata - trading and ledger system for an agri-chemical retailer",
     description:
       "A full day-to-day trading system for an agricultural chemical business on Oracle Cloud: sales, purchases, stock, expenses, employee salaries and reporting, with a day book that opens on cash in hand, stock at cost and net position. Billing handles part payment and credit per invoice, and the rules of the business are enforced in the form itself - a walk-in with no account cannot be given credit, because there would be no ledger to carry the balance. A per-company ledger tracks what was purchased, what was paid, what is outstanding and what credit is held with each supplier.",
-    image: "/projects/project-2.png",
+    image: PROJECT_IMAGE.project2,
   },
   {
     title: "ImageShrink - Docker image optimiser",
     description:
       "A Dockerfile linter shipped as a published VS Code extension and a web workbench. The extension carries its own rule engine - 24 rules across size, security and performance - so it runs entirely offline with no account, no sign-in and no server, flagging oversized base images, missing multi-stage builds, unpinned tags, root containers and caches left in layers as you type, each with the megabytes it costs and a one-click fix. The web side runs the same analysis through Groq and returns a rewritten multi-stage build; a representative run takes a 900MB image to 70MB.",
-    image: "/projects/project-3.png",
+    image: PROJECT_IMAGE.project3,
   },
 ] as const;
 
