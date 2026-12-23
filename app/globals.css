@@ -525,3 +525,60 @@ html {
     opacity: 1;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Lifecycle track
+
+   The pulse is one bright dash chased around a closed path by animating the
+   offset, rather than a second element moving along it: the dash follows the
+   curve exactly, including the caps, with no keyframe-by-keyframe positions to
+   keep in sync with the geometry. The dasharray numbers are in path-length
+   units, so they hold whatever the viewBox scales to.
+   --------------------------------------------------------------------------- */
+.lc-pulse {
+  stroke-dasharray: 220 2400;
+  animation: lc-run 5.5s linear infinite;
+}
+
+@keyframes lc-run {
+  to {
+    stroke-dashoffset: -2620;
+  }
+}
+
+.lc-wire {
+  animation: lc-wire-in 0.45s ease-out both;
+}
+
+@keyframes lc-wire-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lc-ticks {
+  animation: lc-tick 1.5s ease-in-out infinite;
+}
+
+@keyframes lc-tick {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(3px);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-pulse,
+  .lc-ticks,
+  .lc-wire {
+    animation: none;
+  }
+}
