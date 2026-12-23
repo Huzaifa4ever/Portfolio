@@ -38,7 +38,7 @@ export const Navbar = () => {
               <Link
                 key={link.title}
                 href={link.link}
-                className="cursor-pointer hover:text-[rgb(112,66,248)] transition"
+                className="-my-2 cursor-pointer py-2 transition hover:text-[rgb(112,66,248)]"
               >
                 {link.title}
               </Link>
@@ -63,6 +63,8 @@ export const Navbar = () => {
               target="_blank"
               rel="noreferrer noopener"
               key={name}
+              aria-label={name}
+              className="-m-2 p-2"
             >
               <Icon className="h-6 w-6 text-white" />
             </Link>
@@ -82,12 +84,12 @@ export const Navbar = () => {
       {isMobileMenuOpen && (
         <div className="absolute top-[65px] left-0 w-full bg-[#030014] p-5 flex flex-col items-center text-gray-300 md:hidden">
           {/* Links */}
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center gap-1">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.title}
                 href={link.link}
-                className="cursor-pointer hover:text-[rgb(112,66,248)] transition text-center"
+                className="cursor-pointer px-6 py-2.5 text-center transition hover:text-[rgb(112,66,248)]"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.title}
@@ -102,16 +104,20 @@ export const Navbar = () => {
             </Link>
           </div>
 
-          {/* Social Icons */}
-          <div className="flex justify-center gap-6 mt-6">
+          {/* Social Icons. The anchor was the glyph and nothing else, so the
+              target was 24px on the one layout that is always touched. */}
+          <div className="mt-6 flex justify-center gap-3">
             {SOCIALS.map(({ link, name, icon: Icon }) => (
               <Link
                 href={link}
                 target="_blank"
                 rel="noreferrer noopener"
                 key={name}
+                aria-label={name}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="grid h-11 w-11 place-items-center rounded-lg"
               >
-                <Icon className="h-8 w-8 text-white" />
+                <Icon className="h-7 w-7 text-white" />
               </Link>
             ))}
           </div>

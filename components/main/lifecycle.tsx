@@ -716,7 +716,7 @@ export const Lifecycle = () => {
             type="button"
             onClick={() => setActive(i)}
             aria-pressed={i === active}
-            className={`rounded-full border px-3.5 py-1.5 text-[12.5px] transition ${
+            className={`rounded-full border px-4 py-2.5 text-[12.5px] transition ${
               i === active
                 ? "border-violet-400/70 bg-violet-500/20 text-violet-50"
                 : "border-white/10 bg-white/[0.02] text-gray-500 hover:border-violet-400/40 hover:text-gray-300"

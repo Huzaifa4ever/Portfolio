@@ -57,7 +57,7 @@ export const Footer = () => {
           {/* link columns */}
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:gap-16">
             {FOOTER_DATA.map((column) => (
-              <div key={column.title} className="flex flex-col gap-3">
+              <div key={column.title} className="flex flex-col gap-1">
                 <h3 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-violet-100">
                   {column.title}
                 </h3>
@@ -70,7 +70,7 @@ export const Footer = () => {
                       {...(external
                         ? { target: "_blank", rel: "noreferrer noopener" }
                         : {})}
-                      className="w-fit text-[14.5px] text-gray-400 transition hover:text-violet-200"
+                      className="w-fit py-2 text-[14.5px] text-gray-400 transition hover:text-violet-200"
                     >
                       {name}
                     </Link>

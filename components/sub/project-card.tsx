@@ -123,7 +123,11 @@ export const ProjectCard = ({
 
             {/* Dots say how far through you are; the count says how much is
                 left, which a row of dots alone does not. */}
-            <div className="absolute inset-x-0 bottom-2 flex items-center justify-center gap-1.5">
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-0.5">
+              {/* The dot is the mark; the button around it is the target. At
+                  6px square these were effectively untappable on a phone, so
+                  each one now carries a 36px grid cell and paints the dot
+                  inside it. Nothing looks different. */}
               {images.map((src, i) => (
                 <button
                   key={src}
@@ -131,12 +135,16 @@ export const ProjectCard = ({
                   aria-label={`Go to screen ${i + 1}`}
                   aria-current={i === index}
                   onClick={() => setIndex(i)}
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === index
-                      ? "w-5 bg-violet-300"
-                      : "w-1.5 bg-white/35 hover:bg-white/60"
-                  }`}
-                />
+                  className="grid h-9 w-6 place-items-center"
+                >
+                  <span
+                    className={`h-1.5 rounded-full transition-all ${
+                      i === index
+                        ? "w-5 bg-violet-300"
+                        : "w-1.5 bg-white/35"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
 

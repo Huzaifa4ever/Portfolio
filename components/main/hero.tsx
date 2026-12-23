@@ -5,7 +5,10 @@ import { HeroContent } from "@/components/sub/hero-content";
 // this the page can be scrolled sideways by the width of the scrollbar.
 export const Hero = () => {
   return (
-    <div className="relative flex flex-col h-full w-full overflow-x-clip">
+    <div
+      id="about-me"
+      className="relative flex flex-col h-full w-full overflow-x-clip"
+    >
       {/* Above the fold, so this one stays eager - it is the first thing you
           see. `playsInline` is required or iOS Safari refuses to autoplay it
           inline and takes over the screen instead. */}
