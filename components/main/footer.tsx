@@ -1,38 +1,111 @@
 import Link from "next/link";
 
-import { FOOTER_DATA } from "@/constants";
+import { LogoMark } from "@/components/sub/logo-mark";
+import { FOOTER_DATA, SOCIALS } from "@/constants";
 
+/**
+ * The footer, anchored by the name set oversized across the bottom.
+ *
+ * The identity block carries the mark, the role and a live mailto, because the
+ * footer is where someone lands once they have decided to get in touch and it
+ * should not make them scroll back up to find an address.
+ *
+ * The wordmark is decorative, so it is aria-hidden: a screen reader already
+ * has the name from the identity block above it and does not need it a second
+ * time.
+ */
 export const Footer = () => {
+  const year = new Date().getFullYear();
+
   return (
-    <div className="w-full h-full bg-transparent text-gray-200 shadow-lg p-[15px]">
-      <div className="w-full flex flex-col items-center justify-center m-auto">
-        <div className="w-full h-full flex flex-row items-center justify-around flex-wrap">
-          {FOOTER_DATA.map((column) => (
-            <div
-              key={column.title}
-              className="min-w-[200px] h-auto flex flex-col items-center justify-start"
-            >
-              <h3 className="font-bold text-[16px]">{column.title}</h3>
-              {column.data.map(({ icon: Icon, name, link }) => (
+    <footer className="relative w-full overflow-hidden border-t border-violet-400/12 bg-[#06040f] text-gray-200">
+      <div className="mx-auto w-full max-w-6xl px-6 pt-16">
+        <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
+          {/* identity */}
+          <div className="flex max-w-xs flex-col gap-5">
+            <div className="flex items-center gap-3">
+              <LogoMark size={40} />
+              <div className="flex flex-col leading-tight">
+                <span className="text-[15px] font-semibold tracking-tight text-white">
+                  Huzaifa Abid
+                </span>
+                <span className="text-[9.5px] uppercase tracking-[0.18em] text-violet-300/75">
+                  DevOps &amp; Cloud Engineer
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <span className="text-[11px] uppercase tracking-[0.16em] text-violet-200/50">
+                Contact
+              </span>
+              <Link
+                href="mailto:huzaifa@21staic.ai"
+                className="w-fit text-[15px] text-gray-300 transition hover:text-violet-200"
+              >
+                huzaifa@21staic.ai
+              </Link>
+              <span className="text-[13px] text-gray-500">Remote, worldwide</span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              {SOCIALS.map(({ name, icon: Icon, link }) => (
                 <Link
-                  key={`${column.title}-${name}`}
+                  key={name}
                   href={link}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="flex flex-row items-center my-[15px]"
+                  aria-label={name}
+                  className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-gray-300 transition hover:border-violet-400/50 hover:text-violet-200"
                 >
-                  {Icon && <Icon />}
-                  <span className="text-[15px] ml-[6px]">{name}</span>
+                  <Icon />
                 </Link>
               ))}
             </div>
-          ))}
+          </div>
+
+          {/* link columns */}
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:gap-16">
+            {FOOTER_DATA.map((column) => (
+              <div key={column.title} className="flex flex-col gap-3">
+                <h3 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-violet-100">
+                  {column.title}
+                </h3>
+                {column.data.map(({ name, link }) => {
+                  const external = link.startsWith("http");
+                  return (
+                    <Link
+                      key={`${column.title}-${name}`}
+                      href={link}
+                      {...(external
+                        ? { target: "_blank", rel: "noreferrer noopener" }
+                        : {})}
+                      className="w-fit text-[14.5px] text-gray-400 transition hover:text-violet-200"
+                    >
+                      {name}
+                    </Link>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="mb-[20px] text-[15px] text-center">
-          &copy; {new Date().getFullYear()} Huzaifa Abid. All rights reserved.
+        {/* The name, oversized. Clamped so it fills the width at any size
+            without ever forcing the page to scroll sideways. */}
+        <div aria-hidden className="pointer-events-none mt-16 select-none text-center">
+          <span className="block bg-gradient-to-b from-violet-400/55 via-violet-500/25 to-transparent bg-clip-text font-bold leading-[0.85] tracking-[0.12em] text-transparent [font-size:clamp(2.6rem,13vw,10rem)]">
+            HUZAIFA
+          </span>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] py-6 sm:flex-row">
+          <p className="text-[13px] text-gray-500">
+            &copy; {year} Huzaifa Abid. All rights reserved.
+          </p>
+          <p className="text-[12.5px] text-gray-600">Built and deployed by me.</p>
         </div>
       </div>
-    </div>
+    </footer>
   );
 };

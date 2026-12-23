@@ -166,18 +166,11 @@ export const PROJECTS = [
 
 export const FOOTER_DATA = [
   {
-    title: "Find me",
+    title: "Navigate",
     data: [
-      {
-        name: "GitHub",
-        icon: RxGithubLogo,
-        link: "https://github.com/Huzaifa4ever",
-      },
-      {
-        name: "LinkedIn",
-        icon: RxLinkedinLogo,
-        link: "https://www.linkedin.com/in/huzaifa-abid-devops-engineer/",
-      },
+      { name: "About me", icon: null, link: "#about-me" },
+      { name: "Stack", icon: null, link: "#skills" },
+      { name: "Work", icon: null, link: "#projects" },
     ],
   },
   {
@@ -186,17 +179,19 @@ export const FOOTER_DATA = [
       { name: "Cloud deployment", icon: null, link: "#skills" },
       { name: "Cost reduction", icon: null, link: "#skills" },
       { name: "Monitoring & uptime", icon: null, link: "#skills" },
+      { name: "CI/CD pipelines", icon: null, link: "#skills" },
     ],
   },
   {
-    title: "Get in touch",
+    title: "Elsewhere",
     data: [
+      { name: "GitHub", icon: null, link: "https://github.com/Huzaifa4ever" },
       {
-        name: "huzaifa@21staic.ai",
+        name: "LinkedIn",
         icon: null,
-        link: "mailto:huzaifa@21staic.ai",
+        link: "https://www.linkedin.com/in/huzaifa-abid-devops-engineer/",
       },
-      { name: "Remote - worldwide", icon: null, link: "#about-me" },
+      { name: "Email", icon: null, link: "mailto:huzaifa@21staic.ai" },
     ],
   },
 ] as const;
