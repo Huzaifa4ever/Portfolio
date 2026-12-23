@@ -15,7 +15,10 @@ export const HeroContent = () => {
     <motion.div
       initial="hidden"
       animate="visible"
-      className="flex flex-row items-center justify-center px-20 mt-40 w-full z-[20]"
+      /* Stacks below lg. Side by side at every width put the orbit through
+         the headline on a phone, and px-20 left a 375px screen only 215px of
+         text column, which is why the heading broke one word to a line. */
+      className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0 px-6 sm:px-10 lg:px-20 mt-32 lg:mt-40 w-full z-[20]"
     >
       <div className="h-full w-full flex flex-col gap-5 justify-center m-auto text-start">
         <motion.div
@@ -59,9 +62,11 @@ export const HeroContent = () => {
         </motion.a>
       </div>
 
+      {/* Capped once it is stacked, so the orbit stays a companion to the
+          copy rather than a second full-height screen to scroll past. */}
       <motion.div
         variants={slideInFromRight(0.8)}
-        className="w-full h-full flex justify-center items-center"
+        className="w-full max-w-[380px] lg:max-w-none h-full flex justify-center items-center"
       >
         <StackOrbit />
       </motion.div>

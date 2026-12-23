@@ -103,3 +103,40 @@ html {
      one: bodies sit at full size on the near side of their shells. */
   .hz-depth { transform: scale(1); opacity: 1; }
 }
+
+/* ── Hero black hole ──────────────────────────────────────────────────────
+   The fixed `top: -340px` this replaces was the whole bug: one pixel offset
+   cannot hold a composition across viewports, so on a wide screen the disk
+   was shoved up behind the navbar and only its lower arc survived.
+
+   Measured from the source frame: the disk's edge-on streak sits at exactly
+   0.5000 of the frame height, and its arms reach from 0.166 to 0.842 of the
+   width. Two things follow.
+
+   1. The video is hung from the disk line, not from its own top edge. The
+      rendered height is width / (16/9) = width x 0.5625, so the streak is
+      width x 0.28125 below the top. Pull the element up by that, then drop
+      it to wherever the disk should sit, and the disk lands on that line at
+      every width.
+
+   2. Width is capped so the arms stay on screen. At 100vw they end at 16.6%
+      and 84.2%; the wider settings below keep them inside the viewport too,
+      which is what stops the disk being cropped on a phone. */
+
+.hero-blackhole {
+  --bh-w: 132vw;    /* phones: scale up, or the hole is a speck */
+  --bh-drop: 118px; /* where the disk line lands, measured from the page top */
+
+  position: absolute;
+  left: 50%;
+  width: var(--bh-w);
+  height: auto;
+  top: calc(var(--bh-drop) - var(--bh-w) * 0.28125);
+  transform: translateX(-50%) rotate(180deg);
+  pointer-events: none;
+  max-width: none; /* the global img/video max-width would cap this at 100% */
+}
+
+@media (min-width: 640px)  { .hero-blackhole { --bh-w: 112vw; --bh-drop: 132px; } }
+@media (min-width: 1024px) { .hero-blackhole { --bh-w: 100vw; --bh-drop: 150px; } }
+@media (min-width: 1536px) { .hero-blackhole { --bh-drop: 168px; } }
