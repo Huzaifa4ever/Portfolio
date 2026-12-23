@@ -17,7 +17,8 @@ SK = pathlib.Path("public/skills")
 WANTED = [
     "azure", "oracle", "aws", "digitalocean", "jenkins", "githubactions",
     "kubernetes", "docker", "terraform", "ansible", "prometheus", "grafana",
-    "linux", "ubuntu", "cloudflare",
+    "linux", "ubuntu", "cloudflare", "trivy", "sonarqube", "helm", "maven",
+    "git", "github", "nginx", "datadog",
 ]
 
 for stale in SK.glob("*.*.png"):

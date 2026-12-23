@@ -10,6 +10,8 @@ import {
   IAC_SKILL,
   MONITORING_SKILL,
   OS_SKILL,
+  SECURITY_SKILL,
+  VCS_SKILL,
 } from "@/constants";
 
 /**
@@ -23,9 +25,11 @@ const SKILL_GROUPS = [
   { label: "CI/CD", skills: CICD_SKILL },
   { label: "Containers", skills: CONTAINER_SKILL },
   { label: "Infrastructure as code", skills: IAC_SKILL },
+  { label: "Security", skills: SECURITY_SKILL },
   { label: "Monitoring", skills: MONITORING_SKILL },
   { label: "Operating systems", skills: OS_SKILL },
   { label: "Edge & CDN", skills: EDGE_SKILL },
+  { label: "Version control", skills: VCS_SKILL },
 ] as const;
 
 export const Skills = () => {
@@ -42,8 +46,16 @@ export const Skills = () => {
           key={group.label}
           className="flex flex-col items-center gap-3 mt-6 w-full"
         >
-          <h3 className="text-[11px] uppercase tracking-[0.2em] text-gray-400">
+          <h3 className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-violet-100">
+            <span
+              aria-hidden
+              className="h-px w-10 bg-gradient-to-r from-transparent to-violet-400/80"
+            />
             {group.label}
+            <span
+              aria-hidden
+              className="h-px w-10 bg-gradient-to-l from-transparent to-violet-400/80"
+            />
           </h3>
 
           <div className="flex flex-row justify-center flex-wrap gap-5 items-center">

@@ -33,12 +33,14 @@ export const CLOUD_SKILL = [
 export const CICD_SKILL = [
   { skill_name: "Jenkins", image: SKILL_ICON.jenkins, ...ICON },
   { skill_name: "GitHub Actions", image: SKILL_ICON.githubactions, ...ICON },
+  { skill_name: "Maven", image: SKILL_ICON.maven, ...ICON },
 ] as const;
 
 /** What it runs in. */
 export const CONTAINER_SKILL = [
   { skill_name: "Kubernetes", image: SKILL_ICON.kubernetes, ...ICON },
   { skill_name: "Docker", image: SKILL_ICON.docker, ...ICON },
+  { skill_name: "Helm", image: SKILL_ICON.helm, ...ICON },
 ] as const;
 
 /** How the infrastructure is declared. */
@@ -47,10 +49,17 @@ export const IAC_SKILL = [
   { skill_name: "Ansible", image: SKILL_ICON.ansible, ...ICON },
 ] as const;
 
-/** What watches it. */
+/** What catches it before it ships. */
+export const SECURITY_SKILL = [
+  { skill_name: "Trivy", image: SKILL_ICON.trivy, ...ICON },
+  { skill_name: "SonarQube", image: SKILL_ICON.sonarqube, ...ICON },
+] as const;
+
+/** What watches it once it is live. */
 export const MONITORING_SKILL = [
   { skill_name: "Prometheus", image: SKILL_ICON.prometheus, ...ICON },
   { skill_name: "Grafana", image: SKILL_ICON.grafana, ...ICON },
+  { skill_name: "Datadog", image: SKILL_ICON.datadog, ...ICON },
 ] as const;
 
 /** What it runs on. */
@@ -62,6 +71,13 @@ export const OS_SKILL = [
 /** What sits in front of it. */
 export const EDGE_SKILL = [
   { skill_name: "Cloudflare", image: SKILL_ICON.cloudflare, ...ICON },
+  { skill_name: "Nginx", image: SKILL_ICON.nginx, ...ICON },
+] as const;
+
+/** Where the source lives. */
+export const VCS_SKILL = [
+  { skill_name: "Git", image: SKILL_ICON.git, ...ICON },
+  { skill_name: "GitHub", image: SKILL_ICON.github, ...ICON },
 ] as const;
 
 export const SOCIALS = [

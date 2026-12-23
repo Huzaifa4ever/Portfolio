@@ -21,6 +21,14 @@ export const SKILL_ICON = {
   linux: "linux.006c5665.png",
   ubuntu: "ubuntu.7baa80bf.png",
   cloudflare: "cloudflare.3771283e.png",
+  trivy: "trivy.f16d7f29.png",
+  sonarqube: "sonarqube.b712e252.png",
+  helm: "helm.5ffdd41d.png",
+  maven: "maven.8bea7c30.png",
+  git: "git.de6bb726.png",
+  github: "github.7168b665.png",
+  nginx: "nginx.ec4f6ac6.png",
+  datadog: "datadog.40ff9cb2.png",
 } as const;
 
 export type SkillIcon = keyof typeof SKILL_ICON;
