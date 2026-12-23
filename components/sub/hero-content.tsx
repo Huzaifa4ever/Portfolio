@@ -67,13 +67,23 @@ export const HeroContent = () => {
           think about.
         </motion.p>
 
-        <motion.a
+        <motion.div
           variants={slideInFromLeft(1)}
-          href="#projects"
-          className="py-2 button-primary text-center text-white cursor-pointer rounded-lg max-w-[200px]"
+          className="flex flex-wrap items-center gap-4"
         >
-          See my work
-        </motion.a>
+          <a
+            href="#projects"
+            className="w-[200px] py-2 button-primary text-center text-white cursor-pointer rounded-lg"
+          >
+            See my work
+          </a>
+          <a
+            href="#contact"
+            className="w-[200px] py-2 button-primary text-center text-white cursor-pointer rounded-lg"
+          >
+            Contact me
+          </a>
+        </motion.div>
       </div>
 
       {/* Capped once it is stacked, so the orbit stays a companion to the

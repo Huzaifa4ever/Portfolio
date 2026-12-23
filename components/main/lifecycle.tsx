@@ -31,9 +31,15 @@ const pt = (a: number, b: number, h = 0) => iso(a, b, h).join(",");
 /** Matrix that lays flat text onto the ground/top plane. */
 const onGround = (a: number, b: number, h = 0) =>
   `matrix(1,-0.5,1,0.5,${iso(a, b, h).join(",")})`;
-/** Matrix that lays text onto the face pointing down-right. */
+/**
+ * Matrix that lays text onto the face pointing down-right.
+ *
+ * The vertical basis is +1, not -1. Height in this projection goes up the
+ * screen, so using the height axis directly flips the glyphs: text's own y
+ * runs downward. That is what had the stage numbers printing mirrored.
+ */
 const onFace = (a: number, b: number, h = 0) =>
-  `matrix(1,-0.5,0,-1,${iso(a, b, h).join(",")})`;
+  `matrix(1,-0.5,0,1,${iso(a, b, h).join(",")})`;
 
 const BOX_B = -10; // boxes sit just left of the track centre line
 const BOX_S = 39; // half footprint, sized so "Observe" fits its top face
@@ -51,14 +57,14 @@ type Stage = {
 
 const STAGES: Stage[] = [
   { id: "plan", label: "Plan", a: 70, tools: ["Git", "Linux"], note: "Issues, branches and the change before a line of it exists." },
-  { id: "code", label: "Code", a: 202, tools: ["GitHub Actions", "SonarQube"], note: "Review and static analysis, with a merge that cannot skip either." },
+  { id: "code", label: "Code", a: 202, tools: ["Jenkins", "GitHub Actions"], note: "Review and static analysis, with a merge that cannot skip either." },
   { id: "build", label: "Build", a: 334, tools: ["Maven", "Docker"], note: "One reproducible image per commit, tagged and pushed to the registry." },
   { id: "test", label: "Test", a: 466, tools: ["Trivy", "SonarQube"], note: "Scan the image, gate the merge, fail here rather than in production." },
   {
     id: "deploy",
     label: "Deploy",
     a: 598,
-    tools: ["Terraform", "Argo CD", "Ansible"],
+    tools: ["Terraform", "Argo CD"],
     note: "Infrastructure declared, rollout progressive, rollback a single command.",
   },
   { id: "operate", label: "Operate", a: 730, tools: ["Kubernetes", "Helm"], note: "Scale, restart and patch without taking the service down." },
@@ -69,17 +75,17 @@ const STAGES: Stage[] = [
 // owns them so the connectors stay short and readable.
 const CHIPS: { name: string; a: number; b: number }[] = [
   { name: "Git", a: 55, b: 145 },
-  { name: "GitHub Actions", a: 185, b: 145 },
+  { name: "Jenkins", a: 185, b: 145 },
   { name: "Maven", a: 320, b: 145 },
   { name: "Trivy", a: 450, b: 145 },
   { name: "Terraform", a: 585, b: 145 },
   { name: "Kubernetes", a: 720, b: 145 },
   { name: "Prometheus", a: 855, b: 145 },
   { name: "Linux", a: 120, b: 228 },
-  { name: "SonarQube", a: 250, b: 228 },
+  { name: "GitHub Actions", a: 250, b: 228 },
   { name: "Docker", a: 385, b: 228 },
-  { name: "Argo CD", a: 515, b: 228 },
-  { name: "Ansible", a: 650, b: 228 },
+  { name: "SonarQube", a: 515, b: 228 },
+  { name: "Argo CD", a: 650, b: 228 },
   { name: "Helm", a: 785, b: 228 },
   { name: "Grafana", a: 890, b: 228 },
 ];
@@ -380,21 +386,38 @@ export const Lifecycle = () => {
             })}
           </g>
 
-          {/* zone labels, lying on the surface outside the rail */}
-          <text
-            transform={onGround(205, 92)}
-            textAnchor="middle"
-            className="fill-[#52467a] text-[14px] font-semibold [letter-spacing:0.34em]"
-          >
-            DEVELOPMENT
-          </text>
-          <text
-            transform={onGround(700, 92)}
-            textAnchor="middle"
-            className="fill-[#52467a] text-[14px] font-semibold [letter-spacing:0.34em]"
-          >
-            PRODUCTION
-          </text>
+          {/* Zone labels. The one holding the active stage lights up, so the
+              band reads as a place the work has got to rather than as a
+              caption. Each is drawn twice: a blurred copy underneath for the
+              glow, the sharp one over it, because a filter on text alone
+              smears the letterforms instead of haloing them. */}
+          {[
+            { text: "DEVELOPMENT", a: 205, live: current.a < ZONE_SPLIT },
+            { text: "PRODUCTION", a: 700, live: current.a > ZONE_SPLIT },
+          ].map((z) => (
+            <g key={z.text} style={{ transition: "opacity .5s ease" }}>
+              <text
+                transform={onGround(z.a, 92)}
+                textAnchor="middle"
+                filter="url(#lc-glow)"
+                fill={z.live ? "#c4a6ff" : "#2e2749"}
+                opacity={z.live ? 0.75 : 0.3}
+                className="text-[14px] font-semibold [letter-spacing:0.34em]"
+                style={{ transition: "fill .5s ease, opacity .5s ease" }}
+              >
+                {z.text}
+              </text>
+              <text
+                transform={onGround(z.a, 92)}
+                textAnchor="middle"
+                fill={z.live ? "#e3d4ff" : "#4a3f6e"}
+                className="text-[14px] font-semibold [letter-spacing:0.34em]"
+                style={{ transition: "fill .5s ease" }}
+              >
+                {z.text}
+              </text>
+            </g>
+          ))}
 
           {/* connectors from the track down to whatever is lit */}
           <g>
