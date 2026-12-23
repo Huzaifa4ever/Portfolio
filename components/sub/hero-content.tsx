@@ -1,6 +1,5 @@
 "use client";
 
-import { SparklesIcon } from "@heroicons/react/24/solid";
 import { motion } from "framer-motion";
 
 import { StackOrbit } from "@/components/sub/stack-orbit";
@@ -21,36 +20,51 @@ export const HeroContent = () => {
       className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-0 px-6 sm:px-10 lg:px-20 mt-32 lg:mt-40 w-full z-[20]"
     >
       <div className="h-full w-full flex flex-col gap-5 justify-center m-auto text-start">
-        <motion.div
-          variants={slideInFromTop}
-          className="Welcome-box py-[8px] px-[7px] border border-[#7042f88b] opacity-[0.9]]"
-        >
-          <SparklesIcon className="text-[#b49bff] mr-[10px] h-5 w-5" />
-          <h1 className="Welcome-text text-[13px]">
-            DevOps &amp; Cloud Engineer · Available for work
-          </h1>
-        </motion.div>
-
-        <motion.div
-          variants={slideInFromLeft(0.5)}
-          className="flex flex-col gap-6 mt-6 text-6xl text-bold text-white max-w-[600px] w-auto h-auto"
-        >
-          <span>
-            Your app online 24/7 —{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
-              costing you less
-            </span>{" "}
-            every month.
+        <motion.div variants={slideInFromTop}>
+          <span className="id-status">
+            <span className="id-dot" aria-hidden="true" />
+            Available for work
           </span>
         </motion.div>
+
+        {/* The name carries the display weight — on a portfolio it is the one
+            thing that must not be missable — with the role under it as a
+            tracked label, the typographic convention for a credential rather
+            than a sentence. */}
+        <motion.div
+          variants={slideInFromLeft(0.35)}
+          className="flex flex-col gap-3.5 mt-1"
+        >
+          <p className="id-name text-[2.5rem] sm:text-[3.1rem] lg:text-[3.5rem]">
+            Huzaifa Abid
+          </p>
+          <span className="id-role">
+            <span className="id-rule" aria-hidden="true" />
+            DevOps &amp; Cloud Engineer
+          </span>
+        </motion.div>
+
+        {/* The real <h1>. It used to be the 13px badge above, which left the
+            page announcing itself to search engines in the smallest text on
+            it while the actual headline was an unlabelled <span>. */}
+        <motion.h1
+          variants={slideInFromLeft(0.6)}
+          className="mt-4 text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold leading-[1.12] tracking-tight text-white/90 max-w-[600px]"
+        >
+          Your app online 24/7 —{" "}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+            costing you less
+          </span>{" "}
+          every month.
+        </motion.h1>
 
         <motion.p
           variants={slideInFromLeft(0.8)}
           className="text-lg text-gray-400 my-5 max-w-[600px]"
         >
-          I&apos;m Huzaifa. I get your application onto the cloud properly, cut
-          what you pay to run it, and keep it up — so infrastructure stops being
-          something you think about.
+          I get your application onto the cloud properly, cut what you pay to
+          run it, and keep it up — so infrastructure stops being something you
+          think about.
         </motion.p>
 
         <motion.a

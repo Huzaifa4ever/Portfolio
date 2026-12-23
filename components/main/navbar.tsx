@@ -18,7 +18,17 @@ export const Navbar = () => {
           className="flex items-center"
         >
           <LogoMark size={44} className="cursor-pointer select-none" />
-          <div className="hidden md:flex md:selffont-bold ml-[10px] text-gray-300">Huzaifa Abid</div>
+          {/* Two-line lockup. The old single line used `md:selffont-bold`,
+              which is not a Tailwind class — `self` and `font-bold` had run
+              together — so the name had never actually rendered bold. */}
+          <div className="hidden md:flex flex-col ml-3 leading-tight">
+            <span className="text-[15px] font-semibold tracking-tight text-white">
+              Huzaifa Abid
+            </span>
+            <span className="text-[9.5px] uppercase tracking-[0.18em] text-violet-300/75">
+              DevOps &amp; Cloud Engineer
+            </span>
+          </div>
         </Link>
 
         {/* Web Navbar */}

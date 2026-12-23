@@ -41,7 +41,7 @@ export const Encryption = () => {
         </div>
 
         <div className="Welcome-box px-[15px] py-[4px] z-[20] border my-[20px] border-[#7042F88B] opacity-[0.9]">
-          <h1 className="Welcome-text text-[12px]">Encryption</h1>
+          <span className="Welcome-text text-[12px]">Encryption</span>
         </div>
       </div>
 

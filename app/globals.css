@@ -144,3 +144,76 @@ html {
 
 @media (min-width: 640px)  { .hero-blackhole { --bh-w: 112vw; } }
 @media (min-width: 1024px) { .hero-blackhole { --bh-w: 100vw; } }
+
+/* ── Identity lockup ──────────────────────────────────────────────────────
+   The name is the one thing on a portfolio that must not be missable, so it
+   gets display weight; the role sits under it as a tracked label, which is
+   the typographic convention for a credential rather than a sentence. */
+
+.id-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  background: rgba(16, 60, 48, 0.35);
+  font-size: 0.68rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+  backdrop-filter: blur(6px);
+}
+
+/* A live dot, not a green circle: the ring expands and fades on a slow beat,
+   which is what makes it read as a status rather than a bullet. */
+.id-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  animation: id-pulse 2.6s ease-out infinite;
+  flex: none;
+}
+
+@keyframes id-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+.id-name {
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+  /* White falling to a violet tint, so it reads as lit rather than flat. */
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, #d9cdff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.id-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+
+/* A short accent rule that hands the eye from the name down to the role. */
+.id-rule {
+  width: 2.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .id-dot { animation: none; }
+}
