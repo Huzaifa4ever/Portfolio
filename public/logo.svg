@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Huzaifa Abid">
+  <title>Huzaifa Abid</title>
+  <defs>
+    <!-- The site's own hero gradient, so the mark belongs to the page it sits on. -->
+    <linearGradient id="ha-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="46%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <!-- A light rake across the top so the badge reads as a solid object
+         rather than a flat fill. -->
+    <linearGradient id="ha-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- A pointy-top hexagon: its left and right edges are vertical, which is
+       what lets the badge and the H share the same two uprights instead of
+       being a letter dropped inside an unrelated shape. Stroked in its own
+       fill with a round linejoin, which rounds the six corners without
+       hand-writing arc segments. -->
+  <g>
+    <path d="M64 12 L109.03 38 L109.03 90 L64 116 L18.97 90 L18.97 38 Z"
+          fill="url(#ha-grad)" stroke="url(#ha-grad)" stroke-width="9"
+          stroke-linejoin="round"/>
+    <path d="M64 12 L109.03 38 L109.03 90 L64 116 L18.97 90 L18.97 38 Z"
+          fill="url(#ha-sheen)" stroke="url(#ha-sheen)" stroke-width="9"
+          stroke-linejoin="round"/>
+  </g>
+
+  <!-- The monogram. Square ends and equal weights keep it legible once the
+       whole mark is 16px wide. -->
+  <g fill="#ffffff">
+    <rect x="43.5" y="42" width="9.5" height="44" rx="2"/>
+    <rect x="75"   y="42" width="9.5" height="44" rx="2"/>
+    <rect x="43.5" y="59.5" width="41" height="9" rx="2"/>
+  </g>
+</svg>
