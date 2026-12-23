@@ -18,7 +18,7 @@ WANTED = [
     "azure", "oracle", "aws", "digitalocean", "jenkins", "githubactions",
     "kubernetes", "docker", "terraform", "ansible", "prometheus", "grafana",
     "linux", "ubuntu", "cloudflare", "trivy", "sonarqube", "helm", "maven",
-    "git", "github", "nginx", "datadog", "argocd", "apache",
+    "git", "github", "nginx", "podman", "argocd", "apache",
     "mongodb", "mysql", "redis", "python",
 ]
 

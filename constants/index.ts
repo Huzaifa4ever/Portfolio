@@ -41,6 +41,7 @@ export const CICD_SKILL = [
 export const CONTAINER_SKILL = [
   { skill_name: "Kubernetes", image: SKILL_ICON.kubernetes, ...ICON },
   { skill_name: "Docker", image: SKILL_ICON.docker, ...ICON },
+  { skill_name: "Podman", image: SKILL_ICON.podman, ...ICON },
   { skill_name: "Helm", image: SKILL_ICON.helm, ...ICON },
 ] as const;
 
@@ -60,7 +61,6 @@ export const SECURITY_SKILL = [
 export const MONITORING_SKILL = [
   { skill_name: "Prometheus", image: SKILL_ICON.prometheus, ...ICON },
   { skill_name: "Grafana", image: SKILL_ICON.grafana, ...ICON },
-  { skill_name: "Datadog", image: SKILL_ICON.datadog, ...ICON },
 ] as const;
 
 /** What it runs on. */

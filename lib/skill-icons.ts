@@ -28,7 +28,7 @@ export const SKILL_ICON = {
   git: "git.de6bb726.png",
   github: "github.7168b665.png",
   nginx: "nginx.ec4f6ac6.png",
-  datadog: "datadog.40ff9cb2.png",
+  podman: "podman.1a8a1354.png",
   argocd: "argocd.f7fd0e90.png",
   apache: "apache.047b5144.png",
   mongodb: "mongodb.4eab4531.png",
