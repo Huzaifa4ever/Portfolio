@@ -1,6 +1,8 @@
 import { RxGithubLogo, RxLinkedinLogo } from "react-icons/rx";
 import { SiGmail } from "react-icons/si";
 
+import { SKILL_ICON } from "@/lib/skill-icons";
+
 /**
  * Everything personal about this site lives in this file.
  *
@@ -21,45 +23,45 @@ const ICON = { width: 70, height: 70 } as const;
 
 /** Where it runs. */
 export const CLOUD_SKILL = [
-  { skill_name: "Microsoft Azure", image: "azure.png", ...ICON },
-  { skill_name: "Oracle Cloud", image: "oracle.png", ...ICON },
-  { skill_name: "Amazon Web Services", image: "aws.png", ...ICON },
-  { skill_name: "DigitalOcean", image: "digitalocean.png", ...ICON },
+  { skill_name: "Microsoft Azure", image: SKILL_ICON.azure, ...ICON },
+  { skill_name: "Oracle Cloud", image: SKILL_ICON.oracle, ...ICON },
+  { skill_name: "Amazon Web Services", image: SKILL_ICON.aws, ...ICON },
+  { skill_name: "DigitalOcean", image: SKILL_ICON.digitalocean, ...ICON },
 ] as const;
 
 /** What builds and ships it. */
 export const CICD_SKILL = [
-  { skill_name: "Jenkins", image: "jenkins.png", ...ICON },
-  { skill_name: "GitHub Actions", image: "githubactions.png", ...ICON },
+  { skill_name: "Jenkins", image: SKILL_ICON.jenkins, ...ICON },
+  { skill_name: "GitHub Actions", image: SKILL_ICON.githubactions, ...ICON },
 ] as const;
 
 /** What it runs in. */
 export const CONTAINER_SKILL = [
-  { skill_name: "Kubernetes", image: "kubernetes.png", ...ICON },
-  { skill_name: "Docker", image: "docker.png", ...ICON },
+  { skill_name: "Kubernetes", image: SKILL_ICON.kubernetes, ...ICON },
+  { skill_name: "Docker", image: SKILL_ICON.docker, ...ICON },
 ] as const;
 
 /** How the infrastructure is declared. */
 export const IAC_SKILL = [
-  { skill_name: "Terraform", image: "terraform.png", ...ICON },
-  { skill_name: "Ansible", image: "ansible.png", ...ICON },
+  { skill_name: "Terraform", image: SKILL_ICON.terraform, ...ICON },
+  { skill_name: "Ansible", image: SKILL_ICON.ansible, ...ICON },
 ] as const;
 
 /** What watches it. */
 export const MONITORING_SKILL = [
-  { skill_name: "Prometheus", image: "prometheus.png", ...ICON },
-  { skill_name: "Grafana", image: "grafana.png", ...ICON },
+  { skill_name: "Prometheus", image: SKILL_ICON.prometheus, ...ICON },
+  { skill_name: "Grafana", image: SKILL_ICON.grafana, ...ICON },
 ] as const;
 
 /** What it runs on. */
 export const OS_SKILL = [
-  { skill_name: "Linux", image: "linux.png", ...ICON },
-  { skill_name: "Ubuntu", image: "ubuntu.png", ...ICON },
+  { skill_name: "Linux", image: SKILL_ICON.linux, ...ICON },
+  { skill_name: "Ubuntu", image: SKILL_ICON.ubuntu, ...ICON },
 ] as const;
 
 /** What sits in front of it. */
 export const EDGE_SKILL = [
-  { skill_name: "Cloudflare", image: "cloudflare.png", ...ICON },
+  { skill_name: "Cloudflare", image: SKILL_ICON.cloudflare, ...ICON },
 ] as const;
 
 export const SOCIALS = [

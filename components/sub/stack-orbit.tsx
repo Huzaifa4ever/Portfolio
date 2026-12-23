@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 
+import { SKILL_ICON } from "@/lib/skill-icons";
+
 /**
  * The hero graphic: the tools I run production on, in orbit.
  *
@@ -24,9 +26,9 @@ const RINGS = [
     duration: "52s",
     direction: "normal",
     tiles: [
-      { name: "Docker", src: "docker.png" },
-      { name: "Kubernetes", src: "kubernetes.png" },
-      { name: "Linux", src: "linux.png" },
+      { name: "Docker", src: SKILL_ICON.docker },
+      { name: "Kubernetes", src: SKILL_ICON.kubernetes },
+      { name: "Linux", src: SKILL_ICON.linux },
     ],
   },
   {
@@ -34,11 +36,11 @@ const RINGS = [
     duration: "74s",
     direction: "reverse",
     tiles: [
-      { name: "Amazon Web Services", src: "aws.png" },
-      { name: "Microsoft Azure", src: "azure.png" },
-      { name: "Terraform", src: "terraform.png" },
-      { name: "Jenkins", src: "jenkins.png" },
-      { name: "Ubuntu", src: "ubuntu.png" },
+      { name: "Amazon Web Services", src: SKILL_ICON.aws },
+      { name: "Microsoft Azure", src: SKILL_ICON.azure },
+      { name: "Terraform", src: SKILL_ICON.terraform },
+      { name: "Jenkins", src: SKILL_ICON.jenkins },
+      { name: "Ubuntu", src: SKILL_ICON.ubuntu },
     ],
   },
   {
@@ -46,13 +48,13 @@ const RINGS = [
     duration: "98s",
     direction: "normal",
     tiles: [
-      { name: "Oracle Cloud", src: "oracle.png" },
-      { name: "DigitalOcean", src: "digitalocean.png" },
-      { name: "GitHub Actions", src: "githubactions.png" },
-      { name: "Ansible", src: "ansible.png" },
-      { name: "Prometheus", src: "prometheus.png" },
-      { name: "Grafana", src: "grafana.png" },
-      { name: "Cloudflare", src: "cloudflare.png" },
+      { name: "Oracle Cloud", src: SKILL_ICON.oracle },
+      { name: "DigitalOcean", src: SKILL_ICON.digitalocean },
+      { name: "GitHub Actions", src: SKILL_ICON.githubactions },
+      { name: "Ansible", src: SKILL_ICON.ansible },
+      { name: "Prometheus", src: SKILL_ICON.prometheus },
+      { name: "Grafana", src: SKILL_ICON.grafana },
+      { name: "Cloudflare", src: SKILL_ICON.cloudflare },
     ],
   },
 ] as const;
