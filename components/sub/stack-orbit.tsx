@@ -119,9 +119,13 @@ export const StackOrbit = () => {
               >
                 {/* Counter-rotates against the ring so the logo stays upright
                     the whole way round instead of tumbling. */}
+                {/* The tooltip rides the counter-rotating tile, so it stays
+                    upright and legible wherever the tile is on its orbit. */}
                 <div
-                  className="orbit-tile grid h-[58px] w-[58px] place-items-center rounded-2xl border border-white/10 bg-[#0c0820]/90 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.9)] backdrop-blur-sm"
+                  className="tip orbit-tile grid h-[58px] w-[58px] place-items-center rounded-2xl border border-white/10 bg-[#0c0820]/90 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.9)] backdrop-blur-sm"
                   style={{ animationDuration: ring.duration }}
+                  data-tip={tile.name}
+                  tabIndex={0}
                 >
                   <Image
                     src={`/skills/${tile.src}`}

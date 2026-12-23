@@ -29,6 +29,8 @@ export const SKILL_ICON = {
   github: "github.7168b665.png",
   nginx: "nginx.ec4f6ac6.png",
   datadog: "datadog.40ff9cb2.png",
+  argocd: "argocd.f7fd0e90.png",
+  apache: "apache.047b5144.png",
 } as const;
 
 export type SkillIcon = keyof typeof SKILL_ICON;

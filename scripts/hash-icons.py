@@ -18,7 +18,7 @@ WANTED = [
     "azure", "oracle", "aws", "digitalocean", "jenkins", "githubactions",
     "kubernetes", "docker", "terraform", "ansible", "prometheus", "grafana",
     "linux", "ubuntu", "cloudflare", "trivy", "sonarqube", "helm", "maven",
-    "git", "github", "nginx", "datadog",
+    "git", "github", "nginx", "datadog", "argocd", "apache",
 ]
 
 for stale in SK.glob("*.*.png"):

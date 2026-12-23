@@ -34,6 +34,7 @@ export const CICD_SKILL = [
   { skill_name: "Jenkins", image: SKILL_ICON.jenkins, ...ICON },
   { skill_name: "GitHub Actions", image: SKILL_ICON.githubactions, ...ICON },
   { skill_name: "Maven", image: SKILL_ICON.maven, ...ICON },
+  { skill_name: "Argo CD", image: SKILL_ICON.argocd, ...ICON },
 ] as const;
 
 /** What it runs in. */
@@ -72,6 +73,7 @@ export const OS_SKILL = [
 export const EDGE_SKILL = [
   { skill_name: "Cloudflare", image: SKILL_ICON.cloudflare, ...ICON },
   { skill_name: "Nginx", image: SKILL_ICON.nginx, ...ICON },
+  { skill_name: "Apache HTTP Server", image: SKILL_ICON.apache, ...ICON },
 ] as const;
 
 /** Where the source lives. */

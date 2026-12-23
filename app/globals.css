@@ -234,3 +234,76 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .id-dot { animation: none; }
 }
+
+/* ── Logo tooltips ────────────────────────────────────────────────────────
+   A tile shows a mark and nothing else, which assumes the viewer recognises
+   every logo on sight. A recruiter reading a DevOps stack often will not, so
+   each tile names itself on hover.
+
+   Built from a data attribute rather than a title attribute: the native
+   tooltip waits about a second, renders in the OS style, and never appears
+   for keyboard users at all. This one is instant, matches the page, and is
+   reachable by tab. */
+.tip {
+  position: relative;
+}
+
+.tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: #15102c;
+  color: #ede9fe;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 130ms ease, transform 130ms ease;
+  /* above neighbouring tiles, which would otherwise clip it */
+  z-index: 40;
+}
+
+/* the little pointer under the pill */
+.tip::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  border: 5px solid transparent;
+  border-top-color: rgba(167, 139, 250, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 130ms ease, transform 130ms ease;
+  z-index: 40;
+}
+
+.tip:hover::after,
+.tip:hover::before,
+.tip:focus-visible::after,
+.tip:focus-visible::before {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.tip:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tip::after,
+  .tip::before {
+    transition: none;
+  }
+}
