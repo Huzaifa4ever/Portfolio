@@ -1,5 +1,5 @@
 import { RxGithubLogo, RxLinkedinLogo } from "react-icons/rx";
-import { SiGmail } from "react-icons/si";
+import { SiGmail, SiWhatsapp } from "react-icons/si";
 
 import { PROJECT_IMAGE, SKILL_ICON } from "@/lib/skill-icons";
 
@@ -109,7 +109,14 @@ export const SOCIALS = [
   {
     name: "Email",
     icon: SiGmail,
-    link: "mailto:huzaifa@21staic.ai",
+    link: "mailto:huzaifaabid0156@gmail.com",
+  },
+  {
+    // wa.me wants the number in full international form with no +, spaces or
+    // dashes, or it opens WhatsApp on a blank chat instead of this one.
+    name: "WhatsApp",
+    icon: SiWhatsapp,
+    link: "https://wa.me/923071616156",
   },
 ] as const;
 
@@ -191,7 +198,8 @@ export const FOOTER_DATA = [
         icon: null,
         link: "https://www.linkedin.com/in/huzaifa-abid-devops-engineer/",
       },
-      { name: "Email", icon: null, link: "mailto:huzaifa@21staic.ai" },
+      { name: "WhatsApp", icon: null, link: "https://wa.me/923071616156" },
+      { name: "Email", icon: null, link: "mailto:huzaifaabid0156@gmail.com" },
     ],
   },
 ] as const;

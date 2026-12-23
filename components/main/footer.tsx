@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiWhatsapp } from "react-icons/si";
 
 import { LogoMark } from "@/components/sub/logo-mark";
 import { FOOTER_DATA, SOCIALS } from "@/constants";
@@ -40,12 +41,28 @@ export const Footer = () => {
                 Contact
               </span>
               <Link
-                href="mailto:huzaifa@21staic.ai"
+                href="mailto:huzaifaabid0156@gmail.com"
                 className="w-fit text-[15px] text-gray-300 transition hover:text-violet-200"
               >
-                huzaifa@21staic.ai
+                huzaifaabid0156@gmail.com
               </Link>
-              <span className="text-[13px] text-gray-500">Remote, worldwide</span>
+              {/* Given its own row rather than left to the icon strip: this is
+                  the fast way to reach me, and a client should be able to read
+                  the number without first working out what an icon does. */}
+              <Link
+                href="https://wa.me/923071616156"
+                target="_blank"
+                rel="noreferrer noopener"
+                className="mt-1 flex w-fit items-center gap-2 rounded-lg border border-emerald-400/25 bg-emerald-400/[0.07] px-2.5 py-1.5 text-[14px] text-emerald-100/90 transition hover:border-emerald-400/60 hover:bg-emerald-400/[0.12]"
+              >
+                <SiWhatsapp className="shrink-0 text-emerald-400" />
+                +92 307 1616156
+                <span className="text-[11px] text-emerald-200/50">fastest</span>
+              </Link>
+
+              <span className="mt-1 text-[13px] text-gray-500">
+                Remote, worldwide
+              </span>
             </div>
 
             <div className="flex items-center gap-3">
@@ -94,7 +111,7 @@ export const Footer = () => {
         {/* The name, oversized. Clamped so it fills the width at any size
             without ever forcing the page to scroll sideways. */}
         <div aria-hidden className="pointer-events-none mt-16 select-none text-center">
-          <span className="block font-bold text-[#8b5cf6] leading-[0.85] tracking-[0.12em] [font-size:clamp(2.6rem,13vw,10rem)]">
+          <span className="block font-[family-name:var(--font-display)] font-bold text-[#8b5cf6] leading-[0.85] tracking-[0.18em] [font-size:clamp(2.6rem,13vw,10rem)]">
             HUZAIFA
           </span>
         </div>
