@@ -12,47 +12,54 @@ import { SiGmail } from "react-icons/si";
 
 const ICON = { width: 70, height: 70 } as const;
 
+/**
+ * Every mark is pre-normalised in public/skills: trimmed to its own ink, then
+ * scaled so each carries roughly the same optical weight rather than the same
+ * bounding box — a filled disc and an outlined glyph at identical box sizes do
+ * not read as the same size. So one width/height here is right for all of them.
+ */
+
 /** Where it runs. */
 export const CLOUD_SKILL = [
-  { skill_name: "Amazon Web Services", image: "aws.png", ...ICON },
   { skill_name: "Microsoft Azure", image: "azure.png", ...ICON },
   { skill_name: "Oracle Cloud", image: "oracle.png", ...ICON },
+  { skill_name: "Amazon Web Services", image: "aws.png", ...ICON },
   { skill_name: "DigitalOcean", image: "digitalocean.png", ...ICON },
-  { skill_name: "Cloudflare", image: "cloudflare.png", ...ICON },
-] as const;
-
-/** What it runs in. */
-export const PLATFORM_SKILL = [
-  { skill_name: "Docker", image: "docker.png", ...ICON },
-  { skill_name: "Kubernetes", image: "kubernetes.png", ...ICON },
-  { skill_name: "Linux", image: "linux.png", ...ICON },
-  { skill_name: "Ubuntu", image: "ubuntu.png", ...ICON },
-  { skill_name: "Nginx", image: "nginx.png", ...ICON },
 ] as const;
 
 /** What builds and ships it. */
-export const AUTOMATION_SKILL = [
+export const CICD_SKILL = [
+  { skill_name: "Jenkins", image: "jenkins.png", ...ICON },
+  { skill_name: "GitHub Actions", image: "githubactions.png", ...ICON },
+] as const;
+
+/** What it runs in. */
+export const CONTAINER_SKILL = [
+  { skill_name: "Kubernetes", image: "kubernetes.png", ...ICON },
+  { skill_name: "Docker", image: "docker.png", ...ICON },
+] as const;
+
+/** How the infrastructure is declared. */
+export const IAC_SKILL = [
   { skill_name: "Terraform", image: "terraform.png", ...ICON },
   { skill_name: "Ansible", image: "ansible.png", ...ICON },
-  { skill_name: "GitHub Actions", image: "githubactions.png", ...ICON },
-  { skill_name: "Jenkins", image: "jenkins.png", ...ICON },
-  { skill_name: "GitLab CI", image: "gitlab.png", ...ICON },
-  { skill_name: "Python", image: "python.png", ...ICON },
-  { skill_name: "Git", image: "git.png", ...ICON },
 ] as const;
 
 /** What watches it. */
-export const OBSERVABILITY_SKILL = [
+export const MONITORING_SKILL = [
   { skill_name: "Prometheus", image: "prometheus.png", ...ICON },
   { skill_name: "Grafana", image: "grafana.png", ...ICON },
 ] as const;
 
-/** What stores the data. */
-export const DATA_SKILL = [
-  { skill_name: "PostgreSQL", image: "postgresql.png", ...ICON },
-  { skill_name: "MySQL", image: "mysql.png", ...ICON },
-  { skill_name: "MongoDB", image: "mongodb.png", ...ICON },
-  { skill_name: "Redis", image: "redis.png", ...ICON },
+/** What it runs on. */
+export const OS_SKILL = [
+  { skill_name: "Linux", image: "linux.png", ...ICON },
+  { skill_name: "Ubuntu", image: "ubuntu.png", ...ICON },
+] as const;
+
+/** What sits in front of it. */
+export const EDGE_SKILL = [
+  { skill_name: "Cloudflare", image: "cloudflare.png", ...ICON },
 ] as const;
 
 export const SOCIALS = [

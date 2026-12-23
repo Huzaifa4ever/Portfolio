@@ -3,11 +3,13 @@ import { SkillDataProvider } from "@/components/sub/skill-data-provider";
 import { SkillText } from "@/components/sub/skill-text";
 
 import {
-  AUTOMATION_SKILL,
+  CICD_SKILL,
   CLOUD_SKILL,
-  DATA_SKILL,
-  OBSERVABILITY_SKILL,
-  PLATFORM_SKILL,
+  CONTAINER_SKILL,
+  EDGE_SKILL,
+  IAC_SKILL,
+  MONITORING_SKILL,
+  OS_SKILL,
 } from "@/constants";
 
 /**
@@ -18,10 +20,12 @@ import {
  */
 const SKILL_GROUPS = [
   { label: "Cloud", skills: CLOUD_SKILL },
-  { label: "Platform & runtime", skills: PLATFORM_SKILL },
-  { label: "Automation & CI/CD", skills: AUTOMATION_SKILL },
-  { label: "Observability", skills: OBSERVABILITY_SKILL },
-  { label: "Data", skills: DATA_SKILL },
+  { label: "CI/CD", skills: CICD_SKILL },
+  { label: "Containers", skills: CONTAINER_SKILL },
+  { label: "Infrastructure as code", skills: IAC_SKILL },
+  { label: "Monitoring", skills: MONITORING_SKILL },
+  { label: "Operating systems", skills: OS_SKILL },
+  { label: "Edge & CDN", skills: EDGE_SKILL },
 ] as const;
 
 export const Skills = () => {

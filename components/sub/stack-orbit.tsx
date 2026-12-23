@@ -21,7 +21,7 @@ const RINGS = [
   {
     /** Radius as a percentage of the box. */
     radius: 21,
-    duration: "48s",
+    duration: "52s",
     direction: "normal",
     tiles: [
       { name: "Docker", src: "docker.png" },
@@ -31,26 +31,28 @@ const RINGS = [
   },
   {
     radius: 32,
-    duration: "68s",
+    duration: "74s",
     direction: "reverse",
     tiles: [
       { name: "Amazon Web Services", src: "aws.png" },
+      { name: "Microsoft Azure", src: "azure.png" },
       { name: "Terraform", src: "terraform.png" },
-      { name: "GitHub Actions", src: "githubactions.png" },
-      { name: "Nginx", src: "nginx.png" },
+      { name: "Jenkins", src: "jenkins.png" },
+      { name: "Ubuntu", src: "ubuntu.png" },
     ],
   },
   {
     radius: 44,
-    duration: "92s",
+    duration: "98s",
     direction: "normal",
     tiles: [
-      { name: "Microsoft Azure", src: "azure.png" },
+      { name: "Oracle Cloud", src: "oracle.png" },
+      { name: "DigitalOcean", src: "digitalocean.png" },
+      { name: "GitHub Actions", src: "githubactions.png" },
+      { name: "Ansible", src: "ansible.png" },
       { name: "Prometheus", src: "prometheus.png" },
       { name: "Grafana", src: "grafana.png" },
-      { name: "Ansible", src: "ansible.png" },
       { name: "Cloudflare", src: "cloudflare.png" },
-      { name: "Oracle Cloud", src: "oracle.png" },
     ],
   },
 ] as const;
@@ -116,14 +118,14 @@ export const StackOrbit = () => {
                 {/* Counter-rotates against the ring so the logo stays upright
                     the whole way round instead of tumbling. */}
                 <div
-                  className="orbit-tile grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-[#0c0820]/90 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.9)] backdrop-blur-sm"
+                  className="orbit-tile grid h-[58px] w-[58px] place-items-center rounded-2xl border border-white/10 bg-[#0c0820]/90 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.9)] backdrop-blur-sm"
                   style={{ animationDuration: ring.duration }}
                 >
                   <Image
                     src={`/skills/${tile.src}`}
                     alt={tile.name}
-                    width={34}
-                    height={34}
+                    width={40}
+                    height={40}
                     draggable={false}
                   />
                 </div>

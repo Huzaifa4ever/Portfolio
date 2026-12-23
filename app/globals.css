@@ -145,6 +145,23 @@ html {
 @media (min-width: 640px)  { .hero-blackhole { --bh-w: 112vw; } }
 @media (min-width: 1024px) { .hero-blackhole { --bh-w: 100vw; } }
 
+/* ── Hero stack orbit ─────────────────────────────────────────────────────
+   Only the ring wrappers and the tiles rotate, and only via transform, so the
+   compositor runs this on its own thread. Each tile spins against its ring at
+   the same rate, which keeps every logo upright all the way round instead of
+   tumbling. */
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+
+.orbit-ring { animation: orbit-spin linear infinite; }
+.orbit-tile { animation: orbit-spin linear infinite reverse; }
+
+/* A ring running in reverse needs its tiles running forward to stay level. */
+.orbit-ring[style*="reverse"] .orbit-tile { animation-direction: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring, .orbit-tile { animation: none !important; }
+}
+
 /* ── Identity lockup ──────────────────────────────────────────────────────
    The name is the one thing on a portfolio that must not be missable, so it
    gets display weight; the role sits under it as a tracked label, which is
