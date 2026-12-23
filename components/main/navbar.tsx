@@ -1,8 +1,8 @@
 'use client';
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 
+import { LogoMark } from "@/components/sub/logo-mark";
 import { LINKS, NAV_LINKS, SOCIALS } from "@/constants";
 
 export const Navbar = () => {
@@ -17,14 +17,7 @@ export const Navbar = () => {
           href="#about-me"
           className="flex items-center"
         >
-          <Image
-            src="/logo.png"
-            alt="Huzaifa Abid"
-            width={70}
-            height={70}
-            draggable={false}
-            className="cursor-pointer"
-          />
+          <LogoMark size={44} className="cursor-pointer select-none" />
           <div className="hidden md:flex md:selffont-bold ml-[10px] text-gray-300">Huzaifa Abid</div>
         </Link>
 

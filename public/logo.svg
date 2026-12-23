@@ -1,39 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Huzaifa Abid">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="Huzaifa Abid">
   <title>Huzaifa Abid</title>
+  <!-- Flat cut of the animated mark, for the places a browser will not run
+       an animation: apple-icon, the 512 export, social previews. Keeps the
+       three shells and the lit core; drops the bezel, the specular hairlines
+       and the wakes, none of which survive a downscale. -->
   <defs>
-    <!-- The site's own hero gradient, so the mark belongs to the page it sits on. -->
-    <linearGradient id="ha-grad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#c084fc"/>
-      <stop offset="46%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#22d3ee"/>
-    </linearGradient>
-    <!-- A light rake across the top so the badge reads as a solid object
-         rather than a flat fill. -->
-    <linearGradient id="ha-sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
+    <radialGradient id="b" cx="35%" cy="28%" r="74%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="14%" stop-color="#ede9fe"/>
+      <stop offset="40%" stop-color="#a78bfa"/><stop offset="72%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#2e0a5e"/>
+    </radialGradient>
+    <radialGradient id="h" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-
-  <!-- A pointy-top hexagon: its left and right edges are vertical, which is
-       what lets the badge and the H share the same two uprights instead of
-       being a letter dropped inside an unrelated shape. Stroked in its own
-       fill with a round linejoin, which rounds the six corners without
-       hand-writing arc segments. -->
-  <g>
-    <path d="M64 12 L109.03 38 L109.03 90 L64 116 L18.97 90 L18.97 38 Z"
-          fill="url(#ha-grad)" stroke="url(#ha-grad)" stroke-width="9"
-          stroke-linejoin="round"/>
-    <path d="M64 12 L109.03 38 L109.03 90 L64 116 L18.97 90 L18.97 38 Z"
-          fill="url(#ha-sheen)" stroke="url(#ha-sheen)" stroke-width="9"
-          stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="19" fill="url(#h)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M 6.5,32 A 25.5,9 0 0 1 57.5,32"   stroke="#67e8f9" stroke-opacity=".2"  stroke-width="1.8" transform="rotate(-18 32 32)"/>
+    <path d="M 10,32  A 22,6.5 0 0 1 54,32"     stroke="#a5b4fc" stroke-opacity=".2"  stroke-width="1.8" transform="rotate(52 32 32)"/>
+    <path d="M 5,32   A 27,11 0 0 1 59,32"      stroke="#d8b4fe" stroke-opacity=".2"  stroke-width="1.8" transform="rotate(115 32 32)"/>
   </g>
-
-  <!-- The monogram. Square ends and equal weights keep it legible once the
-       whole mark is 16px wide. -->
-  <g fill="#ffffff">
-    <rect x="43.5" y="42" width="9.5" height="44" rx="2"/>
-    <rect x="75"   y="42" width="9.5" height="44" rx="2"/>
-    <rect x="43.5" y="59.5" width="41" height="9" rx="2"/>
+  <circle cx="32" cy="32" r="10.4" fill="none" stroke="#c4b5fd" stroke-opacity=".45" stroke-width="1.4"/>
+  <circle cx="32" cy="32" r="9" fill="url(#b)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M 57.5,32 A 25.5,9 0 0 1 6.5,32"   stroke="#67e8f9" stroke-width="2.6" transform="rotate(-18 32 32)"/>
+    <path d="M 54,32   A 22,6.5 0 0 1 10,32"    stroke="#a5b4fc" stroke-width="2.6" transform="rotate(52 32 32)"/>
+    <path d="M 59,32   A 27,11 0 0 1 5,32"      stroke="#d8b4fe" stroke-width="2.6" transform="rotate(115 32 32)"/>
   </g>
+  <circle cx="51.5" cy="39" r="3.2" fill="#ecfeff"/>
+  <circle cx="17.5" cy="22" r="2.6" fill="#e0e7ff"/>
 </svg>

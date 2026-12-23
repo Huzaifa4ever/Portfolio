@@ -1,19 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Favicon cut: two shells only, fattened. Three rings at 16px collapse
+       into a smudge, and the core has to stay big enough to read as a body. -->
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#c084fc"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#22d3ee"/>
-    </linearGradient>
+    <radialGradient id="c" cx="35%" cy="28%" r="74%">
+      <stop offset="0%" stop-color="#f5f0ff"/><stop offset="48%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </radialGradient>
   </defs>
-  <!-- Favicon variant: no sheen (it greys the fill once the whole badge is
-       16px), a fatter hexagon, and heavier monogram strokes so the H still
-       has clear daylight either side of it at that size. -->
-  <path d="M64 6 L114.2 35 L114.2 93 L64 122 L13.8 93 L13.8 35 Z"
-        fill="url(#g)" stroke="url(#g)" stroke-width="10" stroke-linejoin="round"/>
-  <g fill="#ffffff">
-    <rect x="40" y="38" width="13" height="52" rx="1.5"/>
-    <rect x="75" y="38" width="13" height="52" rx="1.5"/>
-    <rect x="40" y="57.5" width="48" height="13" rx="1.5"/>
+  <g fill="none" stroke-linecap="round">
+    <ellipse cx="32" cy="32" rx="27" ry="10.5" stroke="#d8b4fe" stroke-width="4" transform="rotate(115 32 32)"/>
+    <ellipse cx="32" cy="32" rx="26" ry="9"    stroke="#67e8f9" stroke-width="4" transform="rotate(-18 32 32)"/>
   </g>
+  <circle cx="32" cy="32" r="12" fill="url(#c)"/>
 </svg>

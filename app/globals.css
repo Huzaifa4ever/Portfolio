@@ -67,31 +67,39 @@ html {
   scroll-behavior: smooth;
 }
 
-/* ── Hero stack orbit ─────────────────────────────────────────────────────
-   Only the ring wrappers and the tiles rotate, and only via transform, so the
-   compositor can run this without waking the main thread. The tile spins
-   against its ring at the same rate so each logo stays upright. */
-@keyframes orbit-spin {
-  to {
-    transform: rotate(360deg);
-  }
+/* ── Logo mark ────────────────────────────────────────────────────────────
+   Everything here animates a transform or offset-distance only, so the
+   compositor can run it off the main thread. Durations and delays are set
+   per element inline; these rules just name the motion. */
+
+@keyframes hz-spin   { to { offset-distance: 100%; } }
+
+/* Depth: a body shrinks and dims as it rounds the far side of its shell.
+   Synced to the same duration as its orbit, so the smallest point of the
+   cycle lands exactly when it is furthest away. */
+@keyframes hz-depth {
+  0%, 100% { transform: scale(.6);  opacity: .4; }
+  50%      { transform: scale(1);   opacity: 1; }
 }
 
-.orbit-ring {
-  animation: orbit-spin linear infinite;
+@keyframes hz-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.055); } }
+
+@keyframes hz-halo {
+  0%, 100% { opacity: .3;  transform: scale(1); }
+  50%      { opacity: .62; transform: scale(1.12); }
 }
 
-.orbit-tile {
-  animation: orbit-spin linear infinite reverse;
-}
+@keyframes hz-bezel { to { transform: rotate(360deg); } }
 
-.orbit-ring[style*="reverse"] .orbit-tile {
-  animation-direction: normal;
-}
+.hz-spin    { animation: hz-spin 9s linear infinite; }
+.hz-depth   { animation: hz-depth 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.hz-breathe { animation: hz-breathe 6s ease-in-out infinite; }
+.hz-halo    { animation: hz-halo 6s ease-in-out infinite; }
+.hz-bezel   { animation: hz-bezel 90s linear infinite; transform-origin: 32px 32px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbit-ring,
-  .orbit-tile {
-    animation: none !important;
-  }
+  .hz-spin, .hz-depth, .hz-breathe, .hz-halo, .hz-bezel { animation: none !important; }
+  /* The resting pose still has to read as the finished mark, not a half-built
+     one: bodies sit at full size on the near side of their shells. */
+  .hz-depth { transform: scale(1); opacity: 1; }
 }
