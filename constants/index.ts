@@ -54,6 +54,10 @@ export const IAC_SKILL = [
 export const SECURITY_SKILL = [
   { skill_name: "Trivy", image: SKILL_ICON.trivy, ...ICON },
   { skill_name: "SonarQube", image: SKILL_ICON.sonarqube, ...ICON },
+  // Tenable publish no Terrascan mark in either open icon set, so it is set
+  // as type rather than drawn from guesswork. Give it an image here the day
+  // you have the real file and it renders as a tile like the rest.
+  { skill_name: "Terrascan", image: null, ...ICON },
 ] as const;
 
 /** What watches it once it is live. */
