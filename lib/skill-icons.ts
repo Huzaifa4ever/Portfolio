@@ -31,6 +31,10 @@ export const SKILL_ICON = {
   datadog: "datadog.40ff9cb2.png",
   argocd: "argocd.f7fd0e90.png",
   apache: "apache.047b5144.png",
+  mongodb: "mongodb.4eab4531.png",
+  mysql: "mysql.2f1013d6.png",
+  redis: "redis.e707b7c9.png",
+  python: "python.05ec38cb.png",
 } as const;
 
 export type SkillIcon = keyof typeof SKILL_ICON;

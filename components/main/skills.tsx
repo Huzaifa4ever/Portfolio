@@ -6,8 +6,10 @@ import {
   CICD_SKILL,
   CLOUD_SKILL,
   CONTAINER_SKILL,
+  DATABASE_SKILL,
   EDGE_SKILL,
   IAC_SKILL,
+  LANGUAGE_SKILL,
   MONITORING_SKILL,
   OS_SKILL,
   SECURITY_SKILL,
@@ -15,7 +17,7 @@ import {
 } from "@/constants";
 
 /**
- * Nine groups, in the order the work actually happens: pick where it runs,
+ * Eleven groups, in the order the work actually happens: pick where it runs,
  * build and ship it, put it in something, declare it, scan it, watch it, and
  * so on. An unlabelled wall of logos says "I have heard of these"; the labels
  * say what each one is for.
@@ -33,6 +35,8 @@ const SKILL_GROUPS = [
   { label: "Infrastructure as code", skills: IAC_SKILL },
   { label: "Security", skills: SECURITY_SKILL },
   { label: "Monitoring", skills: MONITORING_SKILL },
+  { label: "Databases", skills: DATABASE_SKILL },
+  { label: "Languages", skills: LANGUAGE_SKILL },
   { label: "Operating systems", skills: OS_SKILL },
   { label: "Edge & CDN", skills: EDGE_SKILL },
   { label: "Version control", skills: VCS_SKILL },

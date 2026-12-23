@@ -76,6 +76,18 @@ export const EDGE_SKILL = [
   { skill_name: "Apache HTTP Server", image: SKILL_ICON.apache, ...ICON },
 ] as const;
 
+/** Where the data sits. */
+export const DATABASE_SKILL = [
+  { skill_name: "MongoDB", image: SKILL_ICON.mongodb, ...ICON },
+  { skill_name: "MySQL", image: SKILL_ICON.mysql, ...ICON },
+  { skill_name: "Redis", image: SKILL_ICON.redis, ...ICON },
+] as const;
+
+/** What the automation is written in. */
+export const LANGUAGE_SKILL = [
+  { skill_name: "Python", image: SKILL_ICON.python, ...ICON },
+] as const;
+
 /** Where the source lives. */
 export const VCS_SKILL = [
   { skill_name: "Git", image: SKILL_ICON.git, ...ICON },
