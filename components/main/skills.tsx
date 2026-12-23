@@ -15,10 +15,16 @@ import {
 } from "@/constants";
 
 /**
- * The rows are labelled, and in this order, because that is the order the
- * work happens in: pick where it runs, put it in something, automate the way
- * it ships, watch it, then keep the data safe. An unlabelled wall of logos
- * says "I have heard of these"; the labels say what each one is actually for.
+ * Nine groups, in the order the work actually happens: pick where it runs,
+ * build and ship it, put it in something, declare it, scan it, watch it, and
+ * so on. An unlabelled wall of logos says "I have heard of these"; the labels
+ * say what each one is for.
+ *
+ * Laid out as a grid of panels rather than nine centred rows stacked down the
+ * page. Stacked rows gave every group the same full-width band and the same
+ * centred label, so the eye had no edges to hold on to and the whole section
+ * read as one long list. Panels give each group a boundary, let three sit
+ * side by side, and cut the section's height by roughly two thirds.
  */
 const SKILL_GROUPS = [
   { label: "Cloud", skills: CLOUD_SKILL },
@@ -36,42 +42,48 @@ export const Skills = () => {
   return (
     <section
       id="skills"
-      style={{ transform: "scale(0.9)" }}
-      className="flex flex-col items-center justify-center gap-3 h-full relative overflow-hidden py-20"
+      className="relative flex w-full flex-col items-center overflow-hidden py-20"
     >
       <SkillText />
 
-      {SKILL_GROUPS.map((group) => (
-        <div
-          key={group.label}
-          className="flex flex-col items-center gap-3 mt-6 w-full"
-        >
-          <h3 className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-violet-100">
-            <span
-              aria-hidden
-              className="h-px w-10 bg-gradient-to-r from-transparent to-violet-400/80"
-            />
-            {group.label}
-            <span
-              aria-hidden
-              className="h-px w-10 bg-gradient-to-l from-transparent to-violet-400/80"
-            />
-          </h3>
+      <div className="relative z-10 mt-12 w-full max-w-6xl px-6">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {SKILL_GROUPS.map((group) => (
+            <div
+              key={group.label}
+              className="flex flex-col gap-5 rounded-2xl border border-violet-400/15 bg-[#0d0820]/70 p-5 backdrop-blur-sm transition-colors duration-200 hover:border-violet-400/40"
+            >
+              <div className="flex items-baseline gap-3">
+                <span
+                  aria-hidden
+                  className="h-[2px] w-6 shrink-0 rounded-full bg-gradient-to-r from-violet-500 to-cyan-400"
+                />
+                <h3 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-violet-100">
+                  {group.label}
+                </h3>
+                {/* The count is the one number that makes a panel scannable
+                    before you have read a single logo. */}
+                <span className="ml-auto font-mono text-[11px] tabular-nums text-violet-300/50">
+                  {String(group.skills.length).padStart(2, "0")}
+                </span>
+              </div>
 
-          <div className="flex flex-row justify-center flex-wrap gap-5 items-center">
-            {group.skills.map((skill, i) => (
-              <SkillDataProvider
-                key={skill.skill_name}
-                src={skill.image}
-                name={skill.skill_name}
-                width={skill.width}
-                height={skill.height}
-                index={i}
-              />
-            ))}
-          </div>
+              <div className="flex flex-row flex-wrap items-center gap-3">
+                {group.skills.map((skill, i) => (
+                  <SkillDataProvider
+                    key={skill.skill_name}
+                    src={skill.image}
+                    name={skill.skill_name}
+                    width={skill.width}
+                    height={skill.height}
+                    index={i}
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
 
       {/* The inner video carries z-[-10], but this wrapper carried no z-index
           and sits last in the section, so it painted over every skill row and
