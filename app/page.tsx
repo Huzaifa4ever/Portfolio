@@ -1,3 +1,4 @@
+import { Contact } from "@/components/main/contact";
 import { Encryption } from "@/components/main/encryption";
 import { Hero } from "@/components/main/hero";
 import { Lifecycle } from "@/components/main/lifecycle";
@@ -13,6 +14,7 @@ export default function Home() {
         <Skills />
         <Encryption />
         <Projects />
+        <Contact />
       </div>
     </main>
   );

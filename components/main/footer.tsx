@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { SiWhatsapp } from "react-icons/si";
 
 import { LogoMark } from "@/components/sub/logo-mark";
 import { FOOTER_DATA, SOCIALS } from "@/constants";
@@ -7,9 +6,9 @@ import { FOOTER_DATA, SOCIALS } from "@/constants";
 /**
  * The footer, anchored by the name set oversized across the bottom.
  *
- * The identity block carries the mark, the role and a live mailto, because the
- * footer is where someone lands once they have decided to get in touch and it
- * should not make them scroll back up to find an address.
+ * It deliberately carries no address or number. The contact section sits
+ * directly above it with both, plus a form, and repeating them here would be
+ * the same information twice within one screen.
  *
  * The wordmark is decorative, so it is aria-hidden: a screen reader already
  * has the name from the identity block above it and does not need it a second
@@ -20,7 +19,6 @@ export const Footer = () => {
 
   return (
     <footer
-      id="contact"
       className="relative w-full overflow-hidden border-t border-[#201739] bg-[#06040f] text-gray-200"
     >
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pt-16">
@@ -39,34 +37,6 @@ export const Footer = () => {
               </div>
             </div>
 
-            <div className="flex flex-col gap-1">
-              <span className="text-[11px] uppercase tracking-[0.16em] text-violet-200/50">
-                Contact
-              </span>
-              <Link
-                href="mailto:huzaifaabid0156@gmail.com"
-                className="w-fit text-[15px] text-gray-300 transition hover:text-violet-200"
-              >
-                huzaifaabid0156@gmail.com
-              </Link>
-              {/* Given its own row rather than left to the icon strip: this is
-                  the fast way to reach me, and a client should be able to read
-                  the number without first working out what an icon does. */}
-              <Link
-                href="https://wa.me/923071616156"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="mt-1 flex w-fit items-center gap-2 rounded-lg border border-emerald-400/25 bg-emerald-400/[0.07] px-2.5 py-1.5 text-[14px] text-emerald-100/90 transition hover:border-emerald-400/60 hover:bg-emerald-400/[0.12]"
-              >
-                <SiWhatsapp className="shrink-0 text-emerald-400" />
-                +92 307 1616156
-                <span className="text-[11px] text-emerald-200/50">fastest</span>
-              </Link>
-
-              <span className="mt-1 text-[13px] text-gray-500">
-                Available worldwide
-              </span>
-            </div>
 
             <div className="flex items-center gap-3">
               {SOCIALS.map(({ name, icon: Icon, link }) => (

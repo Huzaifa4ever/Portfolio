@@ -39,3 +39,5 @@ next-env.d.ts
 # originals of assets that were re-encoded for the web — kept locally so the
 # re-encode can be redone at a different quality, not worth 7.6MB in the repo
 /.asset-backups
+.env
+.env.local

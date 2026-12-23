@@ -652,3 +652,73 @@ html {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Contact panel
+
+   A gradient border done as a masked ::before rather than a border-image: the
+   panel has a radius and a translucent fill, and border-image does not follow
+   a radius. Compositing the two masks leaves only the ring.
+   --------------------------------------------------------------------------- */
+.contact-panel {
+  position: relative;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(124, 95, 214, 0.1),
+      rgba(10, 6, 24, 0.55) 45%
+    ),
+    rgba(8, 5, 20, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+.contact-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    150deg,
+    rgba(167, 139, 250, 0.55),
+    rgba(167, 139, 250, 0.08) 38%,
+    rgba(34, 211, 238, 0.22)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* A single corner light, clipped by the panel, so it is not a flat box. */
+.contact-panel::after {
+  content: "";
+  position: absolute;
+  top: -45%;
+  right: -25%;
+  width: 60%;
+  height: 90%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(124, 95, 214, 0.22),
+    transparent 70%
+  );
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+/* Autofill paints its own near-white background over the field. The long
+   inset shadow is the only way to override it in WebKit. */
+.contact-panel input:-webkit-autofill,
+.contact-panel textarea:-webkit-autofill {
+  -webkit-text-fill-color: #f3f4f6;
+  -webkit-box-shadow: 0 0 0 1000px #15102b inset;
+  caret-color: #f3f4f6;
+  transition: background-color 9999s ease-in-out 0s;
+}
