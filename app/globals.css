@@ -618,3 +618,37 @@ html {
     animation: none;
   }
 }
+
+/* The raised stage drifts rather than sitting perfectly still. Held to a few
+   pixels over a long period: the moment it is readable as movement it starts
+   competing with the pulse for attention. */
+.lc-float {
+  animation: lc-float 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes lc-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+.lc-flow {
+  stroke-dasharray: 7 15;
+  animation: lc-flow 1.1s linear infinite;
+}
+
+@keyframes lc-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-float,
+  .lc-flow {
+    animation: none;
+  }
+}

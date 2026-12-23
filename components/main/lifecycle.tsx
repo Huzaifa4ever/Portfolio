@@ -36,8 +36,8 @@ const onFace = (a: number, b: number, h = 0) =>
   `matrix(1,-0.5,0,-1,${iso(a, b, h).join(",")})`;
 
 const BOX_B = -10; // boxes sit just left of the track centre line
-const BOX_S = 34; // half footprint
-const BOX_H = 26; // extrusion
+const BOX_S = 39; // half footprint, sized so "Observe" fits its top face
+const BOX_H = 31; // extrusion
 const LIFT = 34; // how far the active stage rises
 
 type Stage = {
@@ -204,10 +204,56 @@ export const Lifecycle = () => {
             <mask id="lc-fade">
               <rect x="20" y="-34" width="1250" height="686" fill="url(#lc-fadeg)" />
             </mask>
-            <linearGradient id="lc-top" x1="0" y1="0" x2="0" y2="1">
+            {/* Materials. Flat fills make this read as a set of polygons.
+                What separates a diagram from an object is that faces at
+                different angles to the light are different colours, and that
+                each one falls off across its own span. */}
+            <linearGradient id="lc-top" x1="0" y1="0" x2="0.3" y2="1">
               <stop offset="0%" stopColor="#ffffff" />
-              <stop offset="100%" stopColor="#e4dcff" />
+              <stop offset="55%" stopColor="#f3eeff" />
+              <stop offset="100%" stopColor="#d9ccfa" />
             </linearGradient>
+            <linearGradient id="lc-top-off" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0%" stopColor="#221e3b" />
+              <stop offset="100%" stopColor="#13101f" />
+            </linearGradient>
+            <linearGradient id="lc-l-on" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#dbcefc" />
+              <stop offset="100%" stopColor="#a68fe9" />
+            </linearGradient>
+            <linearGradient id="lc-l-off" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#15121f" />
+              <stop offset="100%" stopColor="#0a0814" />
+            </linearGradient>
+            <linearGradient id="lc-r-on" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#a892ea" />
+              <stop offset="100%" stopColor="#6a51c2" />
+            </linearGradient>
+            <linearGradient id="lc-r-off" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#0e0b1a" />
+              <stop offset="100%" stopColor="#06040d" />
+            </linearGradient>
+            <linearGradient id="lc-slab" x1="0" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" stopColor="#1a1731" />
+              <stop offset="55%" stopColor="#141128" />
+              <stop offset="100%" stopColor="#0c0a19" />
+            </linearGradient>
+            <linearGradient id="lc-chip-on" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stopColor="#a855f7" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#a855f7" stopOpacity="0.08" />
+            </linearGradient>
+            <linearGradient id="lc-chip-off" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.035" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.008" />
+            </linearGradient>
+            <radialGradient id="lc-amb">
+              <stop offset="0%" stopColor="#6d4fd6" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="#6d4fd6" stopOpacity="0" />
+            </radialGradient>
+            {/* Tight blur: a contact shadow, not a glow. */}
+            <filter id="lc-cast" x="-90%" y="-90%" width="280%" height="280%">
+              <feGaussianBlur stdDeviation="7" />
+            </filter>
           </defs>
 
           {/* Ground grid, fading out away from the track. A flat grid at one
@@ -237,8 +283,33 @@ export const Lifecycle = () => {
           </g>
 
           {/* track slab, with a skirt underneath standing in for its thickness */}
-          <path d={SURFACE} transform="translate(0,16)" fill="#0b0918" />
-          <path d={SURFACE} fill="#121020" stroke="#2a2140" strokeWidth="1.5" />
+          {/* Light pooled under the whole track, so it sits in something
+              rather than floating on a flat field. */}
+          <ellipse
+            cx={iso(460, 0)[0]}
+            cy={iso(460, 0)[1]}
+            rx="520"
+            ry="180"
+            fill="url(#lc-amb)"
+          />
+
+          <path d={SURFACE} transform="translate(0,16)" fill="#090714" />
+          <path d={SURFACE} fill="url(#lc-slab)" stroke="#2f2548" strokeWidth="1.5" />
+          {/* Inset line just within the edge: the detail that stops a large
+              flat panel reading as a silhouette. */}
+          <path
+            d={toPath(racetrack(TRACK_A0 + 3, TRACK_A1 - 3, TRACK_R - 11))}
+            fill="none"
+            stroke="#241c3c"
+            strokeWidth="1"
+          />
+          {/* Rim along the far edge, where the surface would catch the light. */}
+          <path
+            d={`M${pt(TRACK_A0, -TRACK_R)} L${pt(TRACK_A1, -TRACK_R)}`}
+            stroke="#4b3e73"
+            strokeWidth="1.6"
+            opacity="0.9"
+          />
 
           {/* Measurement notches down the near edge. Nothing reads them, but a
               surface with a scale on it looks like equipment rather than a
@@ -330,20 +401,42 @@ export const Lifecycle = () => {
             {CHIPS.filter((c) => lit.has(c.name)).map((c) => {
               // Out across the track, then along it: a right angle on the
               // floor, which the projection turns into the correct elbow.
-              const edge = c.a > current.a ? -CHIP_A : CHIP_A;
+              //
+              // Unless the chip already sits under the stage, in which case
+              // the elbow would land inside the chip and the run-in would
+              // cross its own label. Then it just drops straight to the near
+              // edge instead.
               const p1 = pt(current.a, TRACK_R - 26);
-              const p2 = pt(current.a, c.b);
-              const p3 = pt(c.a + edge, c.b);
-              const [dx, dy] = iso(c.a + edge, c.b);
+              const under = Math.abs(c.a - current.a) < CHIP_A - 8;
+              // Under the stage: come down to the top edge and land on the far
+              // corner. Landing at the stage's own `a` put the terminator on
+              // top of the chip's label, which sits left of centre.
+              const endA = under
+                ? c.a + CHIP_A - 16
+                : c.a + (c.a > current.a ? -CHIP_A : CHIP_A);
+              const endB = under ? c.b - CHIP_B : c.b;
+              const mid = ` L${pt(current.a, endB)}`;
+              const [dx, dy] = iso(endA, endB);
               return (
                 <g key={`w-${c.name}`} className="lc-wire">
+                  {/* A dim rail with lit dashes running down it, so the
+                      connection reads as carrying something rather than as a
+                      line that happens to touch both ends. */}
                   <path
-                    d={`M${p1} L${p2} L${p3}`}
+                    d={`M${p1}${mid} L${pt(endA, endB)}`}
                     fill="none"
-                    stroke="#a855f7"
+                    stroke="#5b3f9b"
                     strokeWidth="1.6"
                     strokeLinejoin="round"
-                    opacity="0.8"
+                  />
+                  <path
+                    d={`M${p1}${mid} L${pt(endA, endB)}`}
+                    fill="none"
+                    stroke="#e9d5ff"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                    strokeLinecap="round"
+                    className="lc-flow"
                   />
                   <circle cx={dx} cy={dy} r="3.2" fill="#d8b4fe" />
                 </g>
@@ -364,7 +457,7 @@ export const Lifecycle = () => {
                       pt(c.a + CHIP_A, c.b + CHIP_B),
                       pt(c.a - CHIP_A, c.b + CHIP_B),
                     ].join(" ")}
-                    fill={on ? "rgba(168,85,247,0.16)" : "rgba(255,255,255,0.012)"}
+                    fill={on ? "url(#lc-chip-on)" : "url(#lc-chip-off)"}
                     stroke={on ? "#a855f7" : "#241d3a"}
                     strokeWidth={on ? 1.8 : 1.2}
                     style={{ transition: "fill .5s ease, stroke .5s ease" }}
@@ -432,12 +525,30 @@ export const Lifecycle = () => {
                     />
                   )}
 
+                  {/* Contact shadow. Every box gets one, not just the raised
+                      one: without it the others look pasted onto the surface
+                      rather than standing on it. */}
+                  <ellipse
+                    cx={gx + 4}
+                    cy={gy + 5}
+                    rx={on ? 46 : 38}
+                    ry={on ? 23 : 19}
+                    fill="#000000"
+                    opacity={on ? 0.55 : 0.4}
+                    filter="url(#lc-cast)"
+                    style={{ transition: "opacity .5s ease" }}
+                  />
+
                   <g
                     style={{
                       transform: `translateY(${on ? -LIFT : 0}px)`,
                       transition: "transform .5s cubic-bezier(.22,1,.36,1)",
                     }}
                   >
+                    {/* The float is a separate group because the lift already
+                        owns `transform` on the parent and the two would
+                        otherwise overwrite each other. */}
+                    <g className={on ? "lc-float" : undefined}>
                     {/* face pointing down-left */}
                     <polygon
                       points={[
@@ -446,7 +557,7 @@ export const Lifecycle = () => {
                         pt(s.a - BOX_S, BOX_B + BOX_S, 0),
                         pt(s.a - BOX_S, BOX_B - BOX_S, 0),
                       ].join(" ")}
-                      fill={on ? "#b9a8ef" : "#0f0d1c"}
+                      fill={on ? "url(#lc-l-on)" : "url(#lc-l-off)"}
                       stroke={on ? "#cbbdf7" : "#2a2140"}
                       strokeWidth="1.2"
                       style={{ transition: "fill .5s ease, stroke .5s ease" }}
@@ -459,7 +570,7 @@ export const Lifecycle = () => {
                         pt(s.a + BOX_S, BOX_B + BOX_S, 0),
                         pt(s.a - BOX_S, BOX_B + BOX_S, 0),
                       ].join(" ")}
-                      fill={on ? "#8f79e0" : "#0a0814"}
+                      fill={on ? "url(#lc-r-on)" : "url(#lc-r-off)"}
                       stroke={on ? "#b4a2ef" : "#2a2140"}
                       strokeWidth="1.2"
                       style={{ transition: "fill .5s ease, stroke .5s ease" }}
@@ -472,7 +583,7 @@ export const Lifecycle = () => {
                         pt(s.a + BOX_S, BOX_B + BOX_S, BOX_H),
                         pt(s.a - BOX_S, BOX_B + BOX_S, BOX_H),
                       ].join(" ")}
-                      fill={on ? "url(#lc-top)" : "#15131f"}
+                      fill={on ? "url(#lc-top)" : "url(#lc-top-off)"}
                       stroke={on ? "#ffffff" : "#312749"}
                       strokeWidth="1.2"
                       style={{ transition: "fill .5s ease, stroke .5s ease" }}
@@ -483,8 +594,11 @@ export const Lifecycle = () => {
                       textAnchor="middle"
                       dominantBaseline="middle"
                       fill={on ? "#140e26" : "#8e86ad"}
-                      className="text-[19px] font-semibold"
-                      style={{ transition: "fill .5s ease" }}
+                      className="text-[18px] font-bold [letter-spacing:0.01em]"
+                      style={{
+                        fontFamily: "var(--font-display), sans-serif",
+                        transition: "fill .5s ease",
+                      }}
                     >
                       {s.label}
                     </text>
@@ -505,7 +619,7 @@ export const Lifecycle = () => {
                     {/* number on the face that catches the light, infinity on
                         the other: the loop mark the reference puts on each */}
                     <text
-                      transform={onFace(s.a - BOX_S + 16, BOX_B + BOX_S, BOX_H / 2 - 5)}
+                      transform={onFace(s.a - BOX_S + 15, BOX_B + BOX_S, BOX_H / 2 - 6)}
                       fill={on ? "#3b2a63" : "#564a7a"}
                       className="text-[13px] font-semibold [font-variant-numeric:tabular-nums]"
                       style={{ transition: "fill .5s ease" }}
@@ -513,7 +627,7 @@ export const Lifecycle = () => {
                       {String(i + 1).padStart(2, "0")}
                     </text>
                     <text
-                      transform={onFace(s.a + BOX_S - 16, BOX_B + BOX_S, BOX_H / 2 - 5)}
+                      transform={onFace(s.a + BOX_S - 15, BOX_B + BOX_S, BOX_H / 2 - 6)}
                       textAnchor="end"
                       fill={on ? "#3b2a63" : "#564a7a"}
                       className="text-[15px]"
@@ -536,8 +650,9 @@ export const Lifecycle = () => {
                             strokeLinecap="round"
                           />
                         ))}
-                      </g>
-                    )}
+                        </g>
+                      )}
+                    </g>
                   </g>
                 </g>
               );
