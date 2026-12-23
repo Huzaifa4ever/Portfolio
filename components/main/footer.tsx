@@ -18,8 +18,8 @@ export const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative w-full overflow-hidden border-t border-violet-400/12 bg-[#06040f] text-gray-200">
-      <div className="mx-auto w-full max-w-6xl px-6 pt-16">
+    <footer className="relative w-full overflow-hidden border-t border-[#201739] bg-[#06040f] text-gray-200">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pt-16">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           {/* identity */}
           <div className="flex max-w-xs flex-col gap-5">
@@ -94,7 +94,7 @@ export const Footer = () => {
         {/* The name, oversized. Clamped so it fills the width at any size
             without ever forcing the page to scroll sideways. */}
         <div aria-hidden className="pointer-events-none mt-16 select-none text-center">
-          <span className="block bg-gradient-to-b from-violet-400/55 via-violet-500/25 to-transparent bg-clip-text font-bold leading-[0.85] tracking-[0.12em] text-transparent [font-size:clamp(2.6rem,13vw,10rem)]">
+          <span className="block font-bold text-[#8b5cf6] leading-[0.85] tracking-[0.12em] [font-size:clamp(2.6rem,13vw,10rem)]">
             HUZAIFA
           </span>
         </div>
@@ -103,8 +103,17 @@ export const Footer = () => {
           <p className="text-[13px] text-gray-500">
             &copy; {year} Huzaifa Abid. All rights reserved.
           </p>
-          <p className="text-[12.5px] text-gray-600">Built and deployed by me.</p>
+          <p className="text-[12.5px] text-gray-300/85 [text-shadow:0_1px_3px_rgba(10,4,25,0.65)]">
+            Built and deployed by me.
+          </p>
         </div>
+      </div>
+
+      {/* Last, and above the content, so the shaft crosses the wordmark
+          instead of hiding behind it. The link columns sit top-left, well
+          clear of it, so nothing that has to be read is washed out. */}
+      <div aria-hidden className="footer-light z-20">
+        <span className="footer-beam" />
       </div>
     </footer>
   );
