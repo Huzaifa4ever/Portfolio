@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useInView } from "react-intersection-observer";
 
 /**
@@ -80,17 +80,17 @@ const CHIPS: { name: string; a: number; b: number }[] = [
   { name: "Trivy", a: 450, b: 145 },
   { name: "Terraform", a: 585, b: 145 },
   { name: "Kubernetes", a: 720, b: 145 },
-  { name: "Prometheus", a: 855, b: 145 },
+  { name: "Prometheus", a: 845, b: 145 },
   { name: "Linux", a: 120, b: 228 },
   { name: "GitHub Actions", a: 250, b: 228 },
   { name: "Docker", a: 385, b: 228 },
   { name: "SonarQube", a: 515, b: 228 },
   { name: "Argo CD", a: 650, b: 228 },
   { name: "Helm", a: 785, b: 228 },
-  { name: "Grafana", a: 890, b: 228 },
+  { name: "Grafana", a: 910, b: 228 },
 ];
 
-const CHIP_A = 56; // half width along a
+const CHIP_A = 58; // half width along a, sized to the longest label
 const CHIP_B = 26; // half depth along b
 
 // Between Test and Deploy: the point a change stops being reversible cheaply.
@@ -99,6 +99,8 @@ const ZONE_SPLIT = 532;
 const TRACK_A0 = 30;
 const TRACK_A1 = 900;
 const TRACK_R = 62;
+/** Branch line, just outside the rail and still on the slab. */
+const BUS_B = 54;
 
 /** Closed racetrack outline: two straights joined by semicircular caps. */
 function racetrack(a0: number, a1: number, r: number, steps = 20) {
@@ -121,9 +123,15 @@ const SURFACE = toPath(racetrack(TRACK_A0, TRACK_A1, TRACK_R));
 const LINE = toPath(racetrack(TRACK_A0 + 6, TRACK_A1 - 6, TRACK_R - 26));
 
 export const Lifecycle = () => {
-  const { ref, inView } = useInView({ rootMargin: "-60px" });
+  // initialInView, because the cycle must not depend on the observer having
+  // fired. If that callback is late or never arrives - a backgrounded tab at
+  // load, a restore from bfcache - a false start leaves the diagram frozen on
+  // stage one with no way back. Running is the safe default; the observer only
+  // ever pauses it.
+  const { ref, inView } = useInView({ rootMargin: "-60px", initialInView: true });
   const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   const reduced = useMemo(
     () =>
@@ -132,23 +140,67 @@ export const Lifecycle = () => {
     []
   );
 
-  // Only runs while the section is actually on screen: a timer redrawing an
-  // SVG nobody is looking at is pure battery cost.
+  // A pointer that leaves during a scroll, or over a node React has just
+  // moved, never sends its leave event, and the hold would stick on forever.
+  useEffect(() => {
+    if (!inView) setHeld(false);
+  }, [inView]);
+
+  // The hold is decided by where the pointer actually is, re-checked on every
+  // move, rather than by enter/leave alone.
+  //
+  // Enter and leave are not trustworthy for this. The pointer can leave by way
+  // of another window, or over a node that re-rendered underneath it, and the
+  // matching leave never arrives - which pins `held` on and freezes the cycle
+  // on whatever stage it had reached, with nothing the visitor can do to
+  // restart it. That was the stall. Re-deciding on each move means any
+  // movement at all heals it, and blur covers leaving the window entirely.
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const el = wrapRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const inside =
+        e.clientX >= r.left &&
+        e.clientX <= r.right &&
+        e.clientY >= r.top &&
+        e.clientY <= r.bottom;
+      setHeld((h) => (h === inside ? h : inside));
+    };
+    const release = () => setHeld(false);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("blur", release);
+    document.addEventListener("visibilitychange", release);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("blur", release);
+      document.removeEventListener("visibilitychange", release);
+    };
+  }, []);
+
+  // Keyed on `active`, so each stage gets a full dwell however it was reached
+  // - an interval left a manual pick with whatever was left of the current
+  // tick, which could advance again almost immediately. Only runs while the
+  // section is on screen: a timer redrawing an SVG nobody is looking at is
+  // pure battery cost.
   useEffect(() => {
     if (!inView || held || reduced) return;
-    const t = setInterval(() => setActive((i) => (i + 1) % STAGES.length), 2600);
-    return () => clearInterval(t);
-  }, [inView, held, reduced]);
+    const t = setTimeout(() => setActive((i) => (i + 1) % STAGES.length), 2600);
+    return () => clearTimeout(t);
+  }, [active, inView, held, reduced]);
 
   const current = STAGES[active];
   const lit = new Set(current.tools);
 
-  // Painter's order: furthest up the track first, and whatever is lifted goes
-  // down last so nothing can overlap it.
-  const order = useMemo(() => {
-    const far = STAGES.map((_, i) => i).sort((p, q) => STAGES[q].a - STAGES[p].a);
-    return [...far.filter((i) => i !== active), active];
-  }, [active]);
+  // Painter's order, fixed: furthest up the track first. It used to put the
+  // active stage last as well, which re-ordered the DOM on every change and
+  // let React move nodes mid-transition - that was the hitch. The stages are
+  // 132 apart and 78 wide, so a 34px lift cannot reach the next box anyway
+  // and nothing needs to move.
+  const order = useMemo(
+    () => STAGES.map((_, i) => i).sort((p, q) => STAGES[q].a - STAGES[p].a),
+    []
+  );
 
   return (
     <section
@@ -182,11 +234,12 @@ export const Lifecycle = () => {
           render them at about 4px - legible is worth a swipe. */}
       <div
         className="-mx-6 mt-10 overflow-x-auto px-6 md:mx-auto md:w-full md:max-w-[1200px] md:overflow-visible md:px-0"
-        onMouseEnter={() => setHeld(true)}
-        onMouseLeave={() => setHeld(false)}
+        ref={wrapRef}
+        onPointerEnter={() => setHeld(true)}
+        onPointerLeave={() => setHeld(false)}
       >
         <svg
-          viewBox="20 -34 1250 686"
+          viewBox="4 -34 1266 686"
           className="w-full min-w-[900px] md:min-w-0"
           aria-hidden
           focusable="false"
@@ -208,7 +261,7 @@ export const Lifecycle = () => {
               <stop offset="100%" stopColor="#fff" stopOpacity="0" />
             </radialGradient>
             <mask id="lc-fade">
-              <rect x="20" y="-34" width="1250" height="686" fill="url(#lc-fadeg)" />
+              <rect x="4" y="-34" width="1266" height="686" fill="url(#lc-fadeg)" />
             </mask>
             {/* Materials. Flat fills make this read as a set of polygons.
                 What separates a diagram from an object is that faces at
@@ -422,38 +475,37 @@ export const Lifecycle = () => {
           {/* connectors from the track down to whatever is lit */}
           <g>
             {CHIPS.filter((c) => lit.has(c.name)).map((c) => {
-              // Out across the track, then along it: a right angle on the
-              // floor, which the projection turns into the correct elbow.
+              // Off the rail, along a shared bus, then out to the chip in its
+              // own column, stopping short of it. Every turn is a right angle
+              // on the floor, which the projection renders as a proper elbow.
               //
-              // Unless the chip already sits under the stage, in which case
-              // the elbow would land inside the chip and the run-in would
-              // cross its own label. Then it just drops straight to the near
-              // edge instead.
-              const p1 = pt(current.a, TRACK_R - 26);
-              const under = Math.abs(c.a - current.a) < CHIP_A - 8;
-              // Under the stage: come down to the top edge and land on the far
-              // corner. Landing at the stage's own `a` put the terminator on
-              // top of the chip's label, which sits left of centre.
-              const endA = under
-                ? c.a + CHIP_A - 16
-                : c.a + (c.a > current.a ? -CHIP_A : CHIP_A);
-              const endB = under ? c.b - CHIP_B : c.b;
-              const mid = ` L${pt(current.a, endB)}`;
-              const [dx, dy] = iso(endA, endB);
+              // Routing every run out at the stage's own `a` drew both of a
+              // stage's connectors down the identical line, one exactly on top
+              // of the other. Branching at the bus and turning into each
+              // chip's column keeps them apart, and the columns are clear of
+              // the row in front because the two rows are offset.
+              const GAP = 11;
+              const endB = c.b - CHIP_B - GAP;
+              const d =
+                `M${pt(current.a, TRACK_R - 26)}` +
+                ` L${pt(current.a, BUS_B)}` +
+                ` L${pt(c.a, BUS_B)}` +
+                ` L${pt(c.a, endB)}`;
+              const [dx, dy] = iso(c.a, endB);
               return (
                 <g key={`w-${c.name}`} className="lc-wire">
                   {/* A dim rail with lit dashes running down it, so the
                       connection reads as carrying something rather than as a
                       line that happens to touch both ends. */}
                   <path
-                    d={`M${p1}${mid} L${pt(endA, endB)}`}
+                    d={d}
                     fill="none"
                     stroke="#5b3f9b"
                     strokeWidth="1.6"
                     strokeLinejoin="round"
                   />
                   <path
-                    d={`M${p1}${mid} L${pt(endA, endB)}`}
+                    d={d}
                     fill="none"
                     stroke="#e9d5ff"
                     strokeWidth="1.8"
@@ -495,11 +547,11 @@ export const Lifecycle = () => {
                     style={{ transition: "fill .5s ease" }}
                   />
                   <text
-                    transform={onGround(c.a + 8, c.b)}
+                    transform={onGround(c.a + 7, c.b)}
                     textAnchor="middle"
                     dominantBaseline="middle"
                     fill={on ? "#f5f0ff" : "#5d5676"}
-                    className="text-[15px] font-medium"
+                    className="text-[13.5px] font-medium"
                     style={{ transition: "fill .5s ease" }}
                   >
                     {c.name}
