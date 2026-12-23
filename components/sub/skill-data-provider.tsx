@@ -40,7 +40,7 @@ export const SkillDataProvider = ({
       transition={{ delay: index * animationDelay }}
     >
       {/* tabIndex so the name is reachable by keyboard, not just by mouse */}
-      <span className="tip inline-flex" data-tip={name} tabIndex={0}>
+      <span className="tip tip-below inline-flex" data-tip={name} tabIndex={0}>
         <Image src={`/skills/${src}`} width={width} height={height} alt={name} />
       </span>
     </motion.div>

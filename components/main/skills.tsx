@@ -73,7 +73,11 @@ export const Skills = () => {
         </div>
       ))}
 
-      <div className="w-full h-full absolute">
+      {/* The inner video carries z-[-10], but this wrapper carried no z-index
+          and sits last in the section, so it painted over every skill row and
+          swallowed their pointer events — which is why the tiles had no hover.
+          It is decoration; it has no business in hit-testing. */}
+      <div className="w-full h-full absolute pointer-events-none">
         <LazyVideo
           src="/videos/skills-bg.webm"
           className="w-full h-full z-[-10] opacity-30 absolute flex items-center justify-center bg-cover"

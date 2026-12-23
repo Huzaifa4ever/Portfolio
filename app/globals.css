@@ -155,6 +155,13 @@ html {
 .orbit-ring { animation: orbit-spin linear infinite; }
 .orbit-tile { animation: orbit-spin linear infinite reverse; }
 
+/* Every ring wrapper is `absolute inset-0`, so all three cover the whole box
+   and the last one painted sat on top of the tiles beneath it, swallowing
+   their hover. The wrappers only exist to rotate, so they take themselves out
+   of hit-testing and the tiles opt back in. */
+.orbit-ring { pointer-events: none; }
+.orbit-tile { pointer-events: auto; }
+
 /* A ring running in reverse needs its tiles running forward to stay level. */
 .orbit-ring[style*="reverse"] .orbit-tile { animation-direction: normal; }
 
@@ -306,4 +313,18 @@ html {
   .tip::before {
     transition: none;
   }
+}
+
+/* Drop the label below instead of above, for rows whose container clips the
+   space overhead. */
+.tip-below::after {
+  bottom: auto;
+  top: calc(100% + 10px);
+}
+
+.tip-below::before {
+  bottom: auto;
+  top: calc(100% + 5px);
+  border-top-color: transparent;
+  border-bottom-color: rgba(167, 139, 250, 0.3);
 }
