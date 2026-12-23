@@ -154,8 +154,13 @@ export const PROJECTS = [
   {
     title: "ImageShrink",
     description:
-      "A Dockerfile linter, shipped as a published VS Code extension and a web workbench. 24 rules run offline with one-click fixes; a representative image goes from 900MB to 70MB.",
-    images: [PROJECT_IMAGE.project3],
+      "A Dockerfile linter, shipped as a published VS Code extension and a web workbench deployed on Azure. 24 rules run offline with one-click fixes; a representative image goes from 900MB to 70MB.",
+    images: [
+      PROJECT_IMAGE.project3,
+      PROJECT_IMAGE.shrink1,
+      PROJECT_IMAGE.shrink2,
+      PROJECT_IMAGE.shrink3,
+    ],
   },
 ] as const;
 

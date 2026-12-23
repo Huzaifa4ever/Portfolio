@@ -64,7 +64,13 @@ export const ProjectCard = ({
 
   return (
     <CardShell link={link}>
-      <div className="relative">
+      {/* A fixed frame, because the slides are not all one shape: the summary
+          cards are 16:10 and the screenshots run to 1.91, so letting each set
+          its own height made the whole card grow and shrink as you paged, and
+          everything below it jumped with it. The frame holds 16:9 and the
+          images sit inside it; any letterboxing lands on the card's own dark
+          ground and is invisible. */}
+      <div className="relative aspect-[16/9] w-full bg-[#0a0718]">
         {images.map((src, i) => (
           <Image
             key={src}
@@ -72,10 +78,10 @@ export const ProjectCard = ({
             alt={
               count > 1 ? `${title}, screen ${i + 1} of ${count}` : title
             }
-            width={1200}
-            height={750}
+            fill
+            sizes="(min-width: 768px) 33vw, 100vw"
             priority={i === 0}
-            className={`w-full object-contain ${i === index ? "" : "hidden"}`}
+            className={`object-contain ${i === index ? "" : "hidden"}`}
           />
         ))}
 
