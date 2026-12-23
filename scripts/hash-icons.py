@@ -12,6 +12,7 @@ which no cache can answer from an old entry.
 """
 import hashlib
 import pathlib
+import re
 
 SK = pathlib.Path("public/skills")
 PROJ = pathlib.Path("public/projects")
@@ -40,16 +41,17 @@ for name in WANTED:
 
 # Project art hits exactly the same trap as the icons: same filename, a week
 # of max-age, so a replaced screenshot keeps serving the old picture from
-# every browser that has already seen it.
+# every browser that has already seen it. Globbed rather than listed, so
+# adding a slide needs no edit here.
 projects = {}
-for n in (1, 2, 3):
-    src = PROJ / f"project-{n}.png"
-    if not src.exists():
-        raise SystemExit(f"missing project image: {src}")
+for src in sorted(PROJ.glob("*.png")):
+    if re.fullmatch(r"[a-z0-9-]+\.[0-9a-f]{8}", src.stem):
+        continue
     digest = hashlib.md5(src.read_bytes()).hexdigest()[:8]
-    out = PROJ / f"project-{n}.{digest}.png"
+    out = PROJ / f"{src.stem}.{digest}.png"
     out.write_bytes(src.read_bytes())
-    projects[f"project{n}"] = out.name
+    key = src.stem.replace("-", "")
+    projects[key] = out.name
 
 lines = [
     "/**",

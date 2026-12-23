@@ -39,9 +39,17 @@ export const SKILL_ICON = {
 } as const;
 
 export const PROJECT_IMAGE = {
+  plc1: "/projects/plc-1.d0593af2.png",
+  plc2: "/projects/plc-2.c3318154.png",
+  plc3: "/projects/plc-3.2d12caf5.png",
+  plc4: "/projects/plc-4.a4ad2237.png",
+  plc5: "/projects/plc-5.34ec132b.png",
   project1: "/projects/project-1.86962ab6.png",
   project2: "/projects/project-2.411fc25b.png",
   project3: "/projects/project-3.a8cfc57d.png",
+  zari1: "/projects/zari-1.1abb1675.png",
+  zari2: "/projects/zari-2.617448a0.png",
+  zari3: "/projects/zari-3.fda68444.png",
 } as const;
 
 export type SkillIcon = keyof typeof SKILL_ICON;

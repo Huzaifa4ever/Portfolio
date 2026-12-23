@@ -1,9 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import type { PropsWithChildren } from "react";
+import { useCallback, useState, type PropsWithChildren } from "react";
 
 type ProjectCardProps = {
-  src: string;
+  images: readonly string[];
   title: string;
   description: string;
   /** Omit for client work that has no public URL. */
@@ -33,21 +35,111 @@ const CardShell = ({ link, children }: PropsWithChildren<{ link?: string }>) =>
     <div className={CARD_CLASS}>{children}</div>
   );
 
+/**
+ * A project shows a summary card first and its real screens behind it.
+ *
+ * One screenshot cannot carry a system of several screens, and stacking them
+ * all down the page would bury the other projects. A slider keeps the card the
+ * same height whatever is in it.
+ *
+ * Every slide is rendered and the inactive ones hidden, rather than swapping a
+ * single `src`: that way the browser has the next image decoded before anyone
+ * presses the arrow, so paging does not flash. Only the first is `priority`;
+ * the rest stay lazy so they cost nothing until the card is reached.
+ */
 export const ProjectCard = ({
-  src,
+  images,
   title,
   description,
   link,
 }: ProjectCardProps) => {
+  const [index, setIndex] = useState(0);
+  const count = images.length;
+
+  // Wraps in both directions, so neither arrow is ever a dead control.
+  const go = useCallback(
+    (step: number) => setIndex((i) => (i + step + count) % count),
+    [count],
+  );
+
   return (
     <CardShell link={link}>
-      <Image
-        src={src}
-        alt={title}
-        width={1000}
-        height={1000}
-        className="w-full object-contain"
-      />
+      <div className="relative">
+        {images.map((src, i) => (
+          <Image
+            key={src}
+            src={src}
+            alt={
+              count > 1 ? `${title}, screen ${i + 1} of ${count}` : title
+            }
+            width={1200}
+            height={750}
+            priority={i === 0}
+            className={`w-full object-contain ${i === index ? "" : "hidden"}`}
+          />
+        ))}
+
+        {count > 1 && (
+          <>
+            <button
+              type="button"
+              aria-label="Previous screen"
+              onClick={() => go(-1)}
+              className="absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-sm transition hover:border-violet-400/70 hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden>
+                <path
+                  d="M15 5l-7 7 7 7"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              aria-label="Next screen"
+              onClick={() => go(1)}
+              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-sm transition hover:border-violet-400/70 hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden>
+                <path
+                  d="M9 5l7 7-7 7"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            {/* Dots say how far through you are; the count says how much is
+                left, which a row of dots alone does not. */}
+            <div className="absolute inset-x-0 bottom-2 flex items-center justify-center gap-1.5">
+              {images.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  aria-label={`Go to screen ${i + 1}`}
+                  aria-current={i === index}
+                  onClick={() => setIndex(i)}
+                  className={`h-1.5 rounded-full transition-all ${
+                    i === index
+                      ? "w-5 bg-violet-300"
+                      : "w-1.5 bg-white/35 hover:bg-white/60"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <span className="absolute right-2 top-2 rounded-md bg-black/55 px-2 py-0.5 font-mono text-[10.5px] tabular-nums text-violet-100 backdrop-blur-sm">
+              {index + 1}/{count}
+            </span>
+          </>
+        )}
+      </div>
 
       <div className="relative p-4">
         <h3 className="text-2xl font-semibold text-white">{title}</h3>

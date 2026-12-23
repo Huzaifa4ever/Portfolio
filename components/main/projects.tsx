@@ -14,7 +14,7 @@ export const Projects = () => {
         {PROJECTS.map((project) => (
           <ProjectCard
             key={project.title}
-            src={project.image}
+            images={project.images}
             title={project.title}
             description={project.description}
           />

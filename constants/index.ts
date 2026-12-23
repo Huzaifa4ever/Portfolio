@@ -130,19 +130,32 @@ export const PROJECTS = [
     title: "Industrial PLC platform on Azure",
     description:
       "Telemetry and anomaly detection for factory PLCs, on AKS with Azure Database behind it. Every tag carries a 30-second forecast and a health score, so an operator sees trouble forming instead of an alarm after the fact.",
-    image: PROJECT_IMAGE.project1,
+    // The summary card leads; the screens behind it are the evidence.
+    images: [
+      PROJECT_IMAGE.project1,
+      PROJECT_IMAGE.plc1,
+      PROJECT_IMAGE.plc2,
+      PROJECT_IMAGE.plc3,
+      PROJECT_IMAGE.plc4,
+      PROJECT_IMAGE.plc5,
+    ],
   },
   {
     title: "ZariKhata",
     description:
       "A trading and ledger system for an agri-chemical retailer, running on Oracle Cloud. Sales, stock, expenses and a per-company ledger, with the shop's credit rules enforced in the form itself.",
-    image: PROJECT_IMAGE.project2,
+    images: [
+      PROJECT_IMAGE.project2,
+      PROJECT_IMAGE.zari1,
+      PROJECT_IMAGE.zari2,
+      PROJECT_IMAGE.zari3,
+    ],
   },
   {
     title: "ImageShrink",
     description:
       "A Dockerfile linter, shipped as a published VS Code extension and a web workbench. 24 rules run offline with one-click fixes; a representative image goes from 900MB to 70MB.",
-    image: PROJECT_IMAGE.project3,
+    images: [PROJECT_IMAGE.project3],
   },
 ] as const;
 
