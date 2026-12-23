@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 export const siteConfig: Metadata = {
   title: "Huzaifa Abid | DevOps & Cloud Engineer",
   description:
-    "DevOps and cloud engineer. I get your app live on the cloud, cut your monthly bill, and keep it running 24/7. Freelance and contract work, remote worldwide.",
+    "DevOps and cloud engineer. I get your app live on the cloud, cut your monthly bill, and keep it running 24/7. Freelance and contract work, onsite or remote.",
   keywords: [
     "devops engineer",
     "cloud engineer",

@@ -19,7 +19,10 @@ export const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative w-full overflow-hidden border-t border-[#201739] bg-[#06040f] text-gray-200">
+    <footer
+      id="contact"
+      className="relative w-full overflow-hidden border-t border-[#201739] bg-[#06040f] text-gray-200"
+    >
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pt-16">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           {/* identity */}
@@ -61,7 +64,7 @@ export const Footer = () => {
               </Link>
 
               <span className="mt-1 text-[13px] text-gray-500">
-                Remote, worldwide
+                Available worldwide
               </span>
             </div>
 
@@ -116,14 +119,6 @@ export const Footer = () => {
           </span>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] py-6 sm:flex-row">
-          <p className="text-[13px] text-gray-500">
-            &copy; {year} Huzaifa Abid. All rights reserved.
-          </p>
-          <p className="text-[12.5px] text-gray-300/85 [text-shadow:0_1px_3px_rgba(10,4,25,0.65)]">
-            Built and deployed by me.
-          </p>
-        </div>
       </div>
 
       {/* Last, and above the content, so the shaft crosses the wordmark
@@ -131,6 +126,21 @@ export const Footer = () => {
           clear of it, so nothing that has to be read is washed out. */}
       <div aria-hidden className="footer-light z-20">
         <span className="footer-beam" />
+      </div>
+
+      {/* Above the light rather than below it, which is what makes the glass
+          worth having: backdrop-blur frosts whatever is painted behind it, so
+          sitting at z-30 means it frosts the glow instead of a flat colour.
+          Same treatment as the navbar, so the page is bracketed by the two. */}
+      <div className="relative z-30 mx-auto w-full max-w-6xl px-6 pb-8 pt-6">
+        <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-white/[0.09] bg-[#03001427] px-6 py-4 shadow-lg shadow-[#2A0E61]/40 backdrop-blur-md sm:flex-row">
+          <p className="text-[13px] text-gray-400">
+            &copy; {year} Huzaifa Abid. All rights reserved.
+          </p>
+          <p className="text-[12.5px] text-gray-300/85">
+            Built and deployed by me.
+          </p>
+        </div>
       </div>
     </footer>
   );

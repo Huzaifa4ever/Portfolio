@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 
 import { LogoMark } from "@/components/sub/logo-mark";
-import { LINKS, NAV_LINKS, SOCIALS } from "@/constants";
+import { NAV_LINKS, SOCIALS } from "@/constants";
 
 export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -44,14 +44,13 @@ export const Navbar = () => {
               </Link>
             ))}
 
-            {/* Source Code */}
+            {/* The one action on the page, so it is a chip rather than a
+                fourth plain link. -my-1 keeps the pill the same height. */}
             <Link
-              href={LINKS.sourceCode}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="cursor-pointer hover:text-[rgb(112,66,248)] transition"
+              href="#contact"
+              className="-my-1 cursor-pointer rounded-full border border-[rgba(112,66,248,0.55)] bg-[rgba(112,66,248,0.18)] px-3.5 py-1 text-violet-100 transition hover:border-[rgba(112,66,248,0.9)] hover:bg-[rgba(112,66,248,0.34)]"
             >
-              Source Code
+              Contact me
             </Link>
           </div>
         </div>
@@ -95,13 +94,11 @@ export const Navbar = () => {
               </Link>
             ))}
             <Link
-              href={LINKS.sourceCode}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="cursor-pointer hover:text-[rgb(112,66,248)] transition text-center"
+              href="#contact"
+              className="cursor-pointer rounded-full border border-[rgba(112,66,248,0.55)] bg-[rgba(112,66,248,0.18)] px-4 py-1.5 text-center text-violet-100 transition hover:bg-[rgba(112,66,248,0.34)]"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Source Code
+              Contact me
             </Link>
           </div>
 
