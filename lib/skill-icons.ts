@@ -1,17 +1,13 @@
 /**
- * Generated — do not edit by hand. Run scripts/hash-icons.py after changing
- * any file in public/skills.
+ * Generated — do not edit by hand. Run scripts/hash-icons.py after
+ * changing any file in public/skills.
  *
- * The filenames carry a hash of their own contents. Next's image optimiser
- * keys its cache on the request path, and the responses go out with a week of
- * max-age, so an icon edited in place keeps serving the old picture from both
- * the server cache and every browser that has already seen it — per width,
- * which is worse: clearing one variant leaves the others stale. A new hash is
- * a new URL, so a changed icon can never be served from an old entry.
+ * The filenames carry a hash of their own contents, so a changed icon is
+ * a new URL and can never be served from a stale cache entry.
  */
 export const SKILL_ICON = {
   azure: "azure.9a11ae42.png",
-  oracle: "oracle.233e1cd8.png",
+  oracle: "oracle.28b4f28f.png",
   aws: "aws.e928e400.png",
   digitalocean: "digitalocean.79d67bbd.png",
   jenkins: "jenkins.e694ec02.png",
