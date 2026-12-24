@@ -22,15 +22,22 @@ import {
  * so on. An unlabelled wall of logos says "I have heard of these"; the labels
  * say what each one is for.
  *
- * Laid out as panels flowing down columns, not as a grid. A grid row is as
- * tall as its tallest cell, so the one group that wrapped to a second row of
- * tiles left a block of dead space beside each of its neighbours, and eleven
- * panels across three columns left an empty twelfth. Flowing them fills both,
- * and every panel ends where its content ends.
+ * A grid, and every panel the same height, so the rows line up.
+ *
+ * This went through a column flow first, to stop one group wrapping to a
+ * second row of tiles and stretching everything beside it. That fixed the
+ * dead space and introduced a worse problem: columns pack independently, so
+ * no panel started level with the one next to it and the whole section
+ * staggered.
+ *
+ * The cause of both was tiles wrapping. Giving the tile area five fixed
+ * columns settles it: the largest group has five tools, so no group ever
+ * needs a second row, every panel is the same height, and a plain grid lines
+ * up with no dead space. The note is held to two lines for the same reason -
+ * one long note would otherwise push its own panel taller than its row.
  *
  * Numbered, because eleven boxes with no order are a pile; numbered they are
- * an index, and the numbers run down each column the way a column of text
- * does.
+ * an index.
  */
 /**
  * One hue per group. Written out in full rather than composed from a variable
@@ -103,14 +110,16 @@ export const Skills = () => {
           className="console-grid pointer-events-none absolute inset-0 -z-10"
         />
 
-        <div className="columns-1 gap-4 [column-fill:balance] sm:columns-2 lg:columns-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SKILL_GROUPS.map((group, idx) => (
             <article
               key={group.label}
               style={
                 { "--accent": ACCENT[group.accent].glow } as React.CSSProperties
               }
-              className="stack-panel cert-grain mb-4 break-inside-avoid rounded-2xl border border-white/[0.1] p-5 backdrop-blur-md backdrop-saturate-150"
+              className={`stack-panel cert-grain flex h-full flex-col rounded-2xl border border-white/[0.1] p-5 backdrop-blur-md backdrop-saturate-150 ${
+                idx === SKILL_GROUPS.length - 1 ? "lg:col-span-2" : ""
+              }`}
             >
               <span aria-hidden className="panel-edge" />
               <span aria-hidden className="panel-sheen" />
@@ -138,7 +147,7 @@ export const Skills = () => {
               {/* The label names the group; this says what it is for. A reader
                   who does not know Trivy from Terrascan still learns what the
                   group does. */}
-              <p className="relative mt-2.5 text-[12px] leading-snug text-violet-200/65">
+              <p className="relative mt-2.5 min-h-[2.1rem] text-[12px] leading-snug text-violet-200/65">
                 {group.note}
               </p>
 
@@ -147,7 +156,7 @@ export const Skills = () => {
                 aria-hidden
               />
 
-              <div className="relative flex flex-row flex-wrap items-center gap-2.5">
+              <div className="relative mt-auto grid grid-cols-5 gap-2">
                 {group.skills.map((skill, i) => (
                   <SkillDataProvider
                     key={skill.skill_name}

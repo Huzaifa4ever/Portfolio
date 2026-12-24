@@ -32,7 +32,7 @@ export const CLOUD_SKILL = [
   { skill_name: "Microsoft Azure", short: "Azure", image: SKILL_ICON.azure, ...ICON },
   { skill_name: "Oracle Cloud", short: "Oracle", image: SKILL_ICON.oracle, ...ICON },
   { skill_name: "Amazon Web Services", short: "AWS", image: SKILL_ICON.aws, ...ICON },
-  { skill_name: "DigitalOcean", image: SKILL_ICON.digitalocean, ...ICON },
+  { skill_name: "DigitalOcean", short: "Digital\u200BOcean", image: SKILL_ICON.digitalocean, ...ICON },
 ] as const;
 
 /** What builds and ships it. */

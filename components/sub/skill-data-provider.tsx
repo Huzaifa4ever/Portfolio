@@ -49,9 +49,9 @@ export const SkillDataProvider = ({
       {/* The name is printed, not only in the tooltip. A wall of marks only
           works for someone who already recognises every one of them, which is
           not the person this page has to convince. */}
-      <span className="flex w-[62px] flex-col items-center gap-1.5">
+      <span className="flex w-full flex-col items-center gap-1.5">
         <span
-          className="stack-tile grid h-[50px] w-[50px] place-items-center rounded-xl border border-white/[0.11]"
+          className="stack-tile grid aspect-square w-full max-w-[50px] place-items-center rounded-xl border border-white/[0.11]"
           tabIndex={0}
         >
           <Image
@@ -62,7 +62,7 @@ export const SkillDataProvider = ({
             className="h-auto w-auto max-h-[28px] max-w-[28px]"
           />
         </span>
-        <span className="w-full text-center text-[9.5px] leading-tight text-gray-400">
+        <span className="line-clamp-2 min-h-[1.9rem] w-full break-words text-center text-[9.5px] leading-tight text-gray-400">
           {short ?? name}
         </span>
       </span>
