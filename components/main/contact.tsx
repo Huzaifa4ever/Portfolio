@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useState } from "react";
 import {
   RxArrowRight,
@@ -252,7 +251,7 @@ export const Contact = () => {
             <div className="flex flex-col gap-3">
               {CHANNELS.map(
                 ({ name, detail, note, href, icon: Icon, accent, tile, hover }) => (
-                  <Link
+                  <a
                     key={name}
                     href={href}
                     {...(href.startsWith("http") || href.endsWith(".pdf")
@@ -281,7 +280,7 @@ export const Contact = () => {
                           open rather than a thing you look at. */}
                       <RxChevronRight className="h-4 w-4 -translate-x-1 text-violet-300/0 transition-all duration-200 group-hover:translate-x-0 group-hover:text-violet-300/80" />
                     </span>
-                  </Link>
+                  </a>
                 )
               )}
             </div>

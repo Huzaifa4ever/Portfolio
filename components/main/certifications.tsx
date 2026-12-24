@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   RxArrowTopRight,
@@ -108,7 +107,7 @@ const ProofLink = ({
   proof: { label: string; href: string };
   subtle?: boolean;
 }) => (
-  <Link
+  <a
     href={proof.href}
     target="_blank"
     rel="noreferrer noopener"
@@ -124,7 +123,7 @@ const ProofLink = ({
       <RxFileText className="h-3.5 w-3.5" />
     )}
     {proof.label}
-  </Link>
+  </a>
 );
 
 export const Certifications = () => {
