@@ -22,7 +22,7 @@ import { NextResponse } from "next/server";
 
 const FALLBACK_TO = "huzaifaabid0156@gmail.com";
 
-const MAX = { name: 100, email: 200, company: 120, message: 4000 } as const;
+const MAX = { name: 100, email: 200, subject: 160, message: 4000 } as const;
 
 /**
  * One IP cannot send more than five in fifteen minutes. In memory on purpose:
@@ -64,7 +64,7 @@ export async function POST(req: Request) {
 
   const name = clean(body.name, MAX.name);
   const email = clean(body.email, MAX.email);
-  const company = clean(body.company, MAX.company);
+  const subject = clean(body.subject, MAX.subject);
   const message = clean(body.message, MAX.message);
 
   if (!name || !email || !message) {
@@ -98,14 +98,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "unconfigured" }, { status: 501 });
   }
 
-  const text = [
-    `From:    ${name} <${email}>`,
-    company ? `Company: ${company}` : null,
-    "",
-    message,
-  ]
-    .filter((l) => l !== null)
-    .join("\n");
+  const text = [`From: ${name} <${email}>`, "", message].join("\n");
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -119,7 +112,7 @@ export async function POST(req: Request) {
         to: [process.env.CONTACT_TO || FALLBACK_TO],
         // So hitting reply in the mail client answers the sender, not the form.
         reply_to: email,
-        subject: `Portfolio enquiry from ${name}${company ? ` (${company})` : ""}`,
+        subject: subject || `Portfolio enquiry from ${name}`,
         text,
       }),
     });
