@@ -79,8 +79,8 @@ const STEPS = [
   },
   {
     n: "03",
-    title: "A call if it fits",
-    body: "Thirty minutes to walk your architecture. No charge, and no obligation either way.",
+    title: "A call or a meeting",
+    body: "10 to 15 minutes to walk your architecture. No charge, and no obligation either way.",
   },
 ] as const;
 
