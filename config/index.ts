@@ -6,9 +6,27 @@ import type { Metadata } from "next";
  * blank. Set NEXT_PUBLIC_SITE_URL in the host's environment to the real
  * domain; the fallback only keeps local development working.
  */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
-).replace(/\/$/, "");
+export const SITE_URL = (() => {
+  const strip = (u: string) => u.replace(/\/$/, "");
+
+  // Set this on the host to pin the canonical origin, including when a custom
+  // domain is added later.
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return strip(process.env.NEXT_PUBLIC_SITE_URL);
+  }
+
+  // Vercel sets this to the project's production hostname, without a scheme.
+  // It is the safety net: forget the variable above and Open Graph images and
+  // the sitemap still resolve against the real domain rather than localhost,
+  // which is the failure that makes a shared link preview blank. Only read on
+  // the server - sitemap, robots and the metadata in layout are the only
+  // consumers, and all three are server side.
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+
+  return "http://localhost:3000";
+})();
 export const siteConfig: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Huzaifa Abid | DevOps & Cloud Engineer",

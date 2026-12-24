@@ -120,21 +120,23 @@ git push -u origin main
 
 2. At [vercel.com/new](https://vercel.com/new), import the repo. Vercel
    detects Next.js; take every default.
-3. Before the first deploy, add environment variables:
+3. Environment variables, all optional:
 
-   | Name | Value |
+   | Name | When you need it |
    | --- | --- |
-   | `NEXT_PUBLIC_SITE_URL` | the final URL, e.g. `https://huzaifa.vercel.app` |
-   | `RESEND_API_KEY` | optional, see above |
-   | `CONTACT_FROM` | optional, see above |
-
-   `NEXT_PUBLIC_SITE_URL` is the one that matters even without mail: Open
-   Graph images and the sitemap need an absolute origin, and without it a
-   shared link previews blank.
+   | `NEXT_PUBLIC_SITE_URL` | Only to pin a different canonical origin, such as a custom domain. Without it the site falls back to Vercel's own `VERCEL_PROJECT_PRODUCTION_URL`, so Open Graph images and the sitemap already resolve against `https://huzaifaabid.vercel.app`. |
+   | `RESEND_API_KEY` | Live email. Without it the contact form opens the visitor's mail client instead. |
+   | `CONTACT_FROM` | With the above. |
 
 4. Deploy. Afterwards, paste the URL into
    [opengraph.xyz](https://www.opengraph.xyz) to confirm the share card
    renders.
+
+### Moving to a custom domain later
+
+Add it in Vercel under Settings > Domains, then set `NEXT_PUBLIC_SITE_URL`
+to it and redeploy, so the sitemap and the share card point at the new origin
+rather than the vercel.app one.
 
 Netlify also works but needs `@netlify/plugin-nextjs`. GitHub Pages and any
 other static host will **not** work: they cannot run the contact route.
