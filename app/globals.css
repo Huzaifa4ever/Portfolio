@@ -776,3 +776,18 @@ html {
   border-radius: 0 2px 2px 0;
   pointer-events: none;
 }
+
+/* Fine grain over the certification panels. A flat fill at this size reads
+   as plastic; a little noise under the gradient is what makes a dark surface
+   look like a material. Inline SVG so it costs no request, and very low
+   opacity so it is felt rather than seen. */
+.cert-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+

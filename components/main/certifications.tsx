@@ -16,6 +16,17 @@ import {
   type CertGroup,
   type TrackId,
 } from "@/constants/certifications";
+import { ISSUER_ICON } from "@/lib/skill-icons";
+
+/** The marks shown in the strip at the foot of the section. */
+const ISSUER_STRIP = [
+  { name: "Microsoft Learn", src: ISSUER_ICON.azure },
+  { name: "LinkedIn Learning", src: ISSUER_ICON.linkedin },
+  { name: "Udemy", src: ISSUER_ICON.udemy },
+  { name: "Anthropic", src: ISSUER_ICON.anthropic },
+  { name: "Google", src: ISSUER_ICON.google },
+  { name: "Coursera", src: ISSUER_ICON.coursera },
+] as const;
 
 /**
  * Certifications, between the stack and the work.
@@ -146,6 +157,33 @@ export const Certifications = () => {
     return m;
   }, [byTrack]);
 
+  const stats = useMemo(() => {
+    // Distinct issuing bodies, taking the part before the separator so
+    // "Google · Coursera" counts once. The ChatGPT certificate names no
+    // issuer at all, only a code, so it is not counted as one.
+    const issuers = new Set(
+      CERTIFICATIONS.map((c) => c.issuer.split("·")[0].trim()).filter(
+        (n) => !n.startsWith("Certificate")
+      )
+    );
+
+    const years = CERTIFICATIONS.map((c) => c.date.match(/\d{4}/)?.[0])
+      .filter(Boolean)
+      .map(Number)
+      .sort((a, b) => a - b);
+
+    // Only the entries that state their minutes; the rest print none, and
+    // guessing at them would make this number fiction.
+    const mins = CERTIFICATIONS.reduce((a, c) => a + (c.minutes ?? 0), 0);
+
+    return [
+      { value: String(CERTIFICATIONS.length), label: "Credentials" },
+      { value: String(issuers.size), label: "Issuers" },
+      { value: `${years[0]}-${years[years.length - 1]}`, label: "Earned" },
+      { value: duration(mins), label: "Logged" },
+    ];
+  }, []);
+
   return (
     <section
       id="certifications"
@@ -175,12 +213,31 @@ export const Certifications = () => {
           </p>
         </div>
 
+        {/* Four figures, each computed from the entries rather than typed,
+            so they cannot drift when one is added. */}
+        <dl className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-center">
+          {stats.map(({ label, value }) => (
+            <div key={label} className="flex items-baseline gap-2">
+              <dt className="sr-only">{label}</dt>
+              <dd className="font-mono text-[15px] font-semibold tabular-nums text-violet-100">
+                {value}
+              </dd>
+              <span
+                aria-hidden
+                className="text-[11.5px] uppercase tracking-[0.14em] text-gray-500"
+              >
+                {label}
+              </span>
+            </div>
+          ))}
+        </dl>
+
         {/* The three that carry real weight. */}
         <ul className="mt-12 grid gap-4 md:grid-cols-3">
           {featured.map((cert) => (
             <li
               key={cert.title}
-              className="cert-card group relative flex flex-col overflow-hidden rounded-2xl border border-violet-400/25 bg-gradient-to-b from-[#15102b] via-[#0d0920] to-[#0a0718] p-5 shadow-[0_18px_40px_-26px_rgba(0,0,0,0.9)] transition hover:border-violet-400/55 hover:shadow-[0_0_38px_-14px_rgba(167,139,250,0.8)]"
+              className="cert-card cert-grain group relative flex flex-col overflow-hidden rounded-2xl border border-violet-400/25 bg-gradient-to-b from-[#15102b] via-[#0d0920] to-[#0a0718] p-5 shadow-[0_18px_40px_-26px_rgba(0,0,0,0.9)] transition duration-300 hover:-translate-y-1 hover:border-violet-400/55 hover:shadow-[0_0_38px_-14px_rgba(167,139,250,0.8)]"
             >
               <div className="flex items-start justify-between gap-3">
                 <IssuerMark
@@ -245,7 +302,7 @@ export const Certifications = () => {
             return (
               <div
                 key={track.id}
-                className="cert-row relative overflow-hidden rounded-2xl border border-white/[0.11] bg-gradient-to-b from-[#120d24] to-[#0a0718] shadow-[0_14px_34px_-26px_rgba(0,0,0,0.9)] transition hover:border-violet-400/35"
+                className="cert-row cert-grain relative overflow-hidden rounded-2xl border border-white/[0.11] bg-gradient-to-b from-[#120d24] to-[#0a0718] shadow-[0_14px_34px_-26px_rgba(0,0,0,0.9)] transition hover:border-violet-400/35"
               >
                 <span
                   aria-hidden
@@ -331,6 +388,28 @@ export const Certifications = () => {
               </div>
             );
           })}
+        </div>
+        {/* Who issued them. Marks carry recognition that a list of names in
+            grey does not, and it closes the section on the institutions
+            rather than on a row of chevrons. */}
+        <div className="mt-12 flex flex-col items-center gap-5">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-gray-500">
+            Issued by
+          </p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-9 gap-y-6">
+            {ISSUER_STRIP.map(({ name, src }) => (
+              <li key={name} className="flex items-center gap-2.5">
+                <Image
+                  src={src}
+                  alt=""
+                  width={19}
+                  height={19}
+                  className="opacity-45"
+                />
+                <span className="text-[12.5px] text-gray-500">{name}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
