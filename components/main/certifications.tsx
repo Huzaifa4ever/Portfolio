@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { RxArrowTopRight, RxChevronDown, RxFileText } from "react-icons/rx";
@@ -38,6 +39,45 @@ const GROUP_TINT: Record<CertGroup, string> = {
 };
 
 const isExternal = (href: string) => href.startsWith("http");
+
+/** "11 h 47 m" from the minutes each certificate states. */
+const duration = (mins: number) => {
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return [h ? `${h} h` : null, m ? `${m} m` : null].filter(Boolean).join(" ");
+};
+
+/** The issuer's mark in its tile, or the group's initial where there is none. */
+const IssuerMark = ({
+  logo,
+  fallback,
+  tint,
+  size = 40,
+}: {
+  logo?: string;
+  fallback: string;
+  tint: string;
+  size?: number;
+}) => (
+  <span
+    className={`grid shrink-0 place-items-center rounded-xl border ${tint}`}
+    style={{ width: size, height: size }}
+  >
+    {logo ? (
+      <Image
+        src={logo}
+        alt=""
+        width={Math.round(size * 0.5)}
+        height={Math.round(size * 0.5)}
+        className="opacity-90"
+      />
+    ) : (
+      <span className="font-mono text-[11.5px] font-semibold tracking-tight">
+        {fallback}
+      </span>
+    )}
+  </span>
+);
 
 const ProofLink = ({
   proof,
@@ -80,6 +120,21 @@ export const Certifications = () => {
     return m;
   }, []);
 
+  // Hours of instruction, summed from what the certificates state, shown only
+  // for tracks where every entry states them - a partial total would read as
+  // the whole and understate the track.
+  const totals = useMemo(() => {
+    const m = new Map<TrackId, string>();
+    for (const t of TRACKS) {
+      const items = byTrack.get(t.id) ?? [];
+      if (items.length && items.every((c) => c.minutes)) {
+        const mins = items.reduce((a, c) => a + (c.minutes ?? 0), 0);
+        m.set(t.id, duration(mins));
+      }
+    }
+    return m;
+  }, [byTrack]);
+
   return (
     <section
       id="certifications"
@@ -111,19 +166,45 @@ export const Certifications = () => {
               key={cert.title}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-violet-400/25 bg-gradient-to-br from-white/[0.06] to-transparent p-5 transition hover:border-violet-400/50 hover:shadow-[0_0_34px_-14px_rgba(167,139,250,0.75)]"
             >
-              <span
-                className={`w-fit rounded-md border px-2 py-1 text-[10px] font-medium uppercase tracking-[0.1em] ${GROUP_TINT[cert.group]}`}
-              >
-                {cert.group}
-              </span>
+              <div className="flex items-start justify-between gap-3">
+                <IssuerMark
+                  logo={cert.logo}
+                  fallback={cert.logoText ?? cert.issuer.slice(0, 2).toUpperCase()}
+                  tint={GROUP_TINT[cert.group]}
+                  size={42}
+                />
+                <span
+                  className={`rounded-md border px-2 py-1 text-[10px] font-medium uppercase tracking-[0.1em] ${GROUP_TINT[cert.group]}`}
+                >
+                  {cert.group}
+                </span>
+              </div>
 
               <h3 className="mt-4 text-[16px] font-semibold leading-snug text-white">
                 {cert.title}
               </h3>
               <p className="mt-1.5 text-[13px] text-gray-400">{cert.issuer}</p>
-              {cert.meta && (
-                <p className="mt-3 text-[12.5px] leading-relaxed text-gray-500">
-                  {cert.meta}
+
+              {/* What it actually covers. Three or four words beat a
+                  paragraph, and it is the part a client scans for. */}
+              {cert.topics && (
+                <ul className="mt-3.5 flex flex-wrap gap-1.5">
+                  {cert.topics.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1 text-[11.5px] text-gray-300"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {(cert.meta || cert.minutes) && (
+                <p className="mt-3 font-mono text-[11.5px] text-gray-500">
+                  {[cert.meta, cert.minutes ? duration(cert.minutes) : null]
+                    .filter(Boolean)
+                    .join("  ·  ")}
                 </p>
               )}
 
@@ -157,8 +238,16 @@ export const Certifications = () => {
                   aria-controls={panelId}
                   className="flex w-full items-center gap-4 p-5 text-left"
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-violet-400/25 bg-violet-500/[0.08] font-mono text-[13px] font-semibold tabular-nums text-violet-200">
-                    {items.length}
+                  <span className="flex shrink-0 -space-x-2">
+                    {track.logos.map((l) => (
+                      <IssuerMark
+                        key={l}
+                        logo={l}
+                        fallback=""
+                        tint="border-white/12 bg-[#120d24]"
+                        size={40}
+                      />
+                    ))}
                   </span>
 
                   <span className="min-w-0 flex-1">
@@ -171,8 +260,13 @@ export const Certifications = () => {
                   </span>
 
                   <span className="hidden shrink-0 text-right sm:block">
-                    <span className="block text-[12px] text-gray-500">
-                      {track.issuer}
+                    <span className="block text-[12.5px] text-gray-300">
+                      {items.length} credentials
+                    </span>
+                    <span className="mt-0.5 block font-mono text-[11px] text-gray-500">
+                      {[track.issuer, totals.get(track.id)]
+                        .filter(Boolean)
+                        .join("  ·  ")}
                     </span>
                   </span>
 
@@ -195,9 +289,14 @@ export const Certifications = () => {
                       >
                         <span className="min-w-0 flex-1 basis-full text-[14px] text-gray-200 sm:basis-0">
                           {cert.title}
-                          {cert.meta && (
-                            <span className="mt-0.5 block text-[12px] text-gray-500">
-                              {cert.meta}
+                          {(cert.meta || cert.minutes) && (
+                            <span className="mt-0.5 block font-mono text-[11.5px] text-gray-500">
+                              {[
+                                cert.meta,
+                                cert.minutes ? duration(cert.minutes) : null,
+                              ]
+                                .filter(Boolean)
+                                .join("  ·  ")}
                             </span>
                           )}
                         </span>

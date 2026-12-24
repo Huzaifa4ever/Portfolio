@@ -16,12 +16,15 @@ import pathlib
 # Sources live outside public/ so they are not deployed: only the hashed
 # copies this writes need to ship. They are tracked, though, because without
 # them this script cannot run on a fresh clone.
+SRC_ISS = pathlib.Path("assets/issuers")
 SRC_SK = pathlib.Path("assets/skills")
 SRC_PROJ = pathlib.Path("assets/projects")
+ISS = pathlib.Path("public/issuers")
 SK = pathlib.Path("public/skills")
 PROJ = pathlib.Path("public/projects")
 SK.mkdir(parents=True, exist_ok=True)
 PROJ.mkdir(parents=True, exist_ok=True)
+ISS.mkdir(parents=True, exist_ok=True)
 WANTED = [
     "azure", "oracle", "aws", "digitalocean", "jenkins", "githubactions",
     "kubernetes", "docker", "terraform", "ansible", "prometheus", "grafana",
@@ -35,6 +38,8 @@ WANTED = [
 for stale in SK.glob("*.png"):
     stale.unlink()
 for stale in PROJ.glob("*.png"):
+    stale.unlink()
+for stale in ISS.glob("*.png"):
     stale.unlink()
 
 manifest = {}
@@ -59,6 +64,13 @@ for src in sorted(SRC_PROJ.glob("*.png")):
     key = src.stem.replace("-", "")
     projects[key] = out.name
 
+issuers = {}
+for src in sorted(SRC_ISS.glob("*.png")):
+    digest = hashlib.md5(src.read_bytes()).hexdigest()[:8]
+    out = ISS / f"{src.stem}.{digest}.png"
+    out.write_bytes(src.read_bytes())
+    issuers[src.stem] = out.name
+
 lines = [
     "/**",
     " * Generated - do not edit by hand. Run scripts/hash-icons.py after",
@@ -73,7 +85,9 @@ lines += [f'  {k}: "{v}",' for k, v in manifest.items()]
 lines += ["} as const;", ""]
 lines += ["export const PROJECT_IMAGE = {"]
 lines += [f'  {k}: "/projects/{v}",' for k, v in projects.items()]
+lines += ["} as const;", "", "export const ISSUER_ICON = {"]
+lines += [f'  {k}: "/issuers/{v}",' for k, v in issuers.items()]
 lines += ["} as const;", "", "export type SkillIcon = keyof typeof SKILL_ICON;", ""]
 pathlib.Path("lib/skill-icons.ts").write_text("\n".join(lines))
 
-print(f"hashed {len(manifest)} icons and {len(projects)} project images -> lib/skill-icons.ts")
+print(f"hashed {len(manifest)} icons, {len(issuers)} issuer marks and {len(projects)} project images -> lib/skill-icons.ts")

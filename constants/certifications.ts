@@ -9,6 +9,8 @@
  * a short list of checkable ones.
  */
 
+import { ISSUER_ICON } from "@/lib/skill-icons";
+
 export type CertGroup = "Cloud" | "CI/CD" | "Kubernetes" | "AI" | "Client";
 
 export type Certification = {
@@ -26,6 +28,16 @@ export type Certification = {
   featured?: boolean;
   /** Which collapsed track it belongs to. Featured entries have none. */
   track?: TrackId;
+  /** The issuer's mark, where there is one. */
+  logo?: string;
+  /** Shown in the tile when there is no mark. Slicing the issuer name gave
+   *  "21" for 21st Century AIC, which reads as a number, not a company. */
+  logoText?: string;
+  /** Minutes of instruction, only where the certificate states them. */
+  minutes?: number;
+  /** What the credential actually covers. Taken from the certificate or the
+   *  issuer's published syllabus, never guessed. */
+  topics?: readonly string[];
 };
 
 export type TrackId = "jenkins" | "anthropic" | "prompting";
@@ -36,6 +48,8 @@ export type Track = {
   issuer: string;
   /** One line on why a client should care, not a description of the course. */
   note: string;
+  /** Marks shown on the row. */
+  logos: readonly string[];
 };
 
 /**
@@ -52,18 +66,21 @@ export const TRACKS: readonly Track[] = [
     title: "Jenkins & CI/CD",
     issuer: "LinkedIn Learning",
     note: "Pipelines, build automation and running Jenkins on cloud infrastructure.",
+    logos: [ISSUER_ICON.linkedin],
   },
   {
     id: "anthropic",
     title: "Claude, agents & AI fluency",
     issuer: "Anthropic",
     note: "Agent skills, subagents and Claude Code, applied to automating delivery work.",
+    logos: [ISSUER_ICON.anthropic],
   },
   {
     id: "prompting",
     title: "Applied AI & prompting",
     issuer: "Google, AI SkillBridge",
     note: "Two Google specializations and an eight week national AI programme.",
+    logos: [ISSUER_ICON.google, ISSUER_ICON.coursera],
   },
 ] as const;
 
@@ -83,7 +100,9 @@ export const CERTIFICATIONS: readonly Certification[] = [
     issuer: "21st Century AIC",
     date: "November 2026",
     group: "Client",
-    meta: "DevOps Engineer · Cert. P2-2026-008",
+    meta: "Cert. P2-2026-008",
+    logoText: "AIC",
+    topics: ["DevOps Engineer", "Delivered platform", "Signed by the client"],
     proof: {
       label: "View certificate",
       href: "/certificates/client-unified-ai-industrial-platform.pdf",
@@ -97,7 +116,9 @@ export const CERTIFICATIONS: readonly Certification[] = [
     issuer: "Microsoft Learn",
     date: "October 2026",
     group: "Cloud",
-    meta: "Azure architecture learning path",
+    meta: "AZ-305 learning path",
+    logo: ISSUER_ICON.azure,
+    topics: ["Identity & governance", "Data storage", "Business continuity", "Infrastructure"],
     proof: {
       label: "Microsoft Learn profile",
       href: "https://learn.microsoft.com/en-us/users/huzaifaabid-7964/",
@@ -109,7 +130,9 @@ export const CERTIFICATIONS: readonly Certification[] = [
     issuer: "Udemy",
     date: "November 2025",
     group: "Kubernetes",
-    meta: "4.5 hours",
+    minutes: 270,
+    logo: ISSUER_ICON.udemy,
+    topics: ["Charts", "Templating", "Releases", "Repositories"],
     proof: {
       label: "Verify on Udemy",
       href: "https://ude.my/UC-ef961dec-3bf5-4fab-b1c3-6b92208b9c8e",
@@ -125,6 +148,8 @@ export const CERTIFICATIONS: readonly Certification[] = [
     meta: "Learning path · 5 h 54 m",
     proof: { label: "View certificate", href: "/certificates/jenkins-cicd-path.pdf" },
     track: "jenkins",
+    minutes: 354,
+    logo: ISSUER_ICON.linkedin,
   },
   {
     title: "Jenkins Essential Training",
@@ -137,6 +162,8 @@ export const CERTIFICATIONS: readonly Certification[] = [
       href: "/certificates/jenkins-essential-training.pdf",
     },
     track: "jenkins",
+    minutes: 155,
+    logo: ISSUER_ICON.linkedin,
   },
   {
     title: "Running Jenkins on AWS",
@@ -146,6 +173,8 @@ export const CERTIFICATIONS: readonly Certification[] = [
     meta: "Deploying and managing Jenkins on cloud infrastructure · 1 h 38 m",
     proof: { label: "View certificate", href: "/certificates/jenkins-on-aws.pdf" },
     track: "jenkins",
+    minutes: 98,
+    logo: ISSUER_ICON.linkedin,
   },
   {
     title: "Learning Jenkins: Automating Software Development and System Administration",
@@ -155,6 +184,8 @@ export const CERTIFICATIONS: readonly Certification[] = [
     meta: "1 h 40 m",
     proof: { label: "View certificate", href: "/certificates/jenkins-automating.pdf" },
     track: "jenkins",
+    minutes: 100,
+    logo: ISSUER_ICON.linkedin,
   },
 
   {
@@ -168,6 +199,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       href: "https://coursera.org/verify/specialization/D3SNAYUAZX6O",
     },
     track: "prompting",
+    logo: ISSUER_ICON.coursera,
   },
   {
     title: "Google Prompting Essentials",
@@ -180,6 +212,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       href: "https://coursera.org/verify/specialization/C9KLU7ZDY6IM",
     },
     track: "prompting",
+    logo: ISSUER_ICON.coursera,
   },
   {
     title: "ACT AI National AI Training Programme",
@@ -214,6 +247,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       href: "/certificates/anthropic-ai-fluency-framework.pdf",
     },
     track: "anthropic",
+    logo: ISSUER_ICON.anthropic,
   },
   {
     title: "AI Fluency: AI Capabilities & Limitations",
@@ -225,6 +259,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       href: "/certificates/anthropic-ai-fluency-capabilities.pdf",
     },
     track: "anthropic",
+    logo: ISSUER_ICON.anthropic,
   },
   {
     title: "Claude Code 101",
@@ -236,6 +271,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       href: "/certificates/anthropic-claude-code-101.pdf",
     },
     track: "anthropic",
+    logo: ISSUER_ICON.anthropic,
   },
   {
     title: "Introduction to agent skills",
@@ -244,6 +280,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     group: "AI",
     proof: { label: "View certificate", href: "/certificates/anthropic-agent-skills.pdf" },
     track: "anthropic",
+    logo: ISSUER_ICON.anthropic,
   },
   {
     title: "Introduction to subagents",
@@ -252,6 +289,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     group: "AI",
     proof: { label: "View certificate", href: "/certificates/anthropic-subagents.pdf" },
     track: "anthropic",
+    logo: ISSUER_ICON.anthropic,
   },
   {
     title: "Introduction to Claude Cowork",
@@ -263,6 +301,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       href: "/certificates/anthropic-claude-cowork.pdf",
     },
     track: "anthropic",
+    logo: ISSUER_ICON.anthropic,
   },
   {
     title: "AI Fluency for Small Businesses",
@@ -274,6 +313,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       href: "/certificates/anthropic-ai-fluency-small-business.pdf",
     },
     track: "anthropic",
+    logo: ISSUER_ICON.anthropic,
   },
   {
     title: "AI Fluency for educators",
@@ -285,6 +325,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       href: "/certificates/anthropic-ai-fluency-educators.pdf",
     },
     track: "anthropic",
+    logo: ISSUER_ICON.anthropic,
   },
   {
     title: "AI Fluency for students",
@@ -296,5 +337,6 @@ export const CERTIFICATIONS: readonly Certification[] = [
       href: "/certificates/anthropic-ai-fluency-students.pdf",
     },
     track: "anthropic",
+    logo: ISSUER_ICON.anthropic,
   },
 ] as const;
