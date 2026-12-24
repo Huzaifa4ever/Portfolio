@@ -143,9 +143,16 @@ export const SOCIALS = [
  */
 export const PROJECTS = [
   {
-    title: "Industrial PLC platform on Azure",
+    title: "Industrial PLC Platform",
+    // The platform is a badge on the card now, so the title no longer has to
+    // carry "on Azure" and repeat it.
+    platform: { name: "Microsoft Azure", icon: SKILL_ICON.azure },
     description:
       "Telemetry and anomaly detection for factory PLCs, on AKS with Azure Database behind it. Every tag carries a 30-second forecast and a health score, so an operator sees trouble forming instead of an alarm after the fact.",
+    // Every tag is a phrase from the description above. Nothing here is a
+    // capability I have not already claimed in a sentence I can defend.
+    tags: ["AKS", "Azure Database", "Anomaly detection"],
+    client: true,
     // The summary card leads; the screens behind it are the evidence.
     images: [
       PROJECT_IMAGE.project1,
@@ -158,8 +165,11 @@ export const PROJECTS = [
   },
   {
     title: "ZariKhata",
+    platform: { name: "Oracle Cloud", icon: SKILL_ICON.oracle },
     description:
       "A trading and ledger system for an agri-chemical retailer, running on Oracle Cloud. Sales, stock, expenses and a per-company ledger, with the shop's credit rules enforced in the form itself.",
+    tags: ["Company ledger", "Stock & sales", "Credit rules"],
+    client: true,
     images: [
       PROJECT_IMAGE.project2,
       PROJECT_IMAGE.zari1,
@@ -169,8 +179,11 @@ export const PROJECTS = [
   },
   {
     title: "ImageShrink",
+    platform: { name: "Microsoft Azure", icon: SKILL_ICON.azure },
     description:
       "A Dockerfile linter, shipped as a published VS Code extension and a web workbench deployed on Azure. 24 rules run offline with one-click fixes; a representative image goes from 900MB to 70MB.",
+    tags: ["VS Code extension", "24 lint rules", "900MB to 70MB"],
+    client: false,
     images: [
       PROJECT_IMAGE.project3,
       PROJECT_IMAGE.shrink1,

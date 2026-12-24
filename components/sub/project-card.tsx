@@ -8,12 +8,23 @@ type ProjectCardProps = {
   images: readonly string[];
   title: string;
   description: string;
+  /** Where it runs. Shown as a badge over the screenshot. */
+  platform: { name: string; icon: string };
+  /** Phrases taken from the description, never new claims. */
+  tags: readonly string[];
+  /** Client work, so the deployment is private and there is no link. */
+  client: boolean;
+  /** Position in the section, printed on the card. */
+  position: number;
   /** Omit for client work that has no public URL. */
   link?: string;
 };
 
+// No h-full here. A flex item only stretches when its cross size is `auto`,
+// and `height: 100%` is a percentage, not auto, so adding it silently turns
+// stretch off and every card falls back to its own content height.
 const CARD_CLASS =
-  "relative overflow-hidden rounded-lg shadow-lg border border-[#2A0E61] flex-1";
+  "stack-panel cert-grain group/card relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-white/[0.1] backdrop-blur-md backdrop-saturate-150";
 
 /**
  * Most of this work is deployed privately for clients, so a card usually has
@@ -58,6 +69,10 @@ export const ProjectCard = ({
   images,
   title,
   description,
+  platform,
+  tags,
+  client,
+  position,
   link,
 }: ProjectCardProps) => {
   const [index, setIndex] = useState(0);
@@ -77,6 +92,9 @@ export const ProjectCard = ({
           everything below it jumped with it. The frame holds 16:9 and the
           images sit inside it; any letterboxing lands on the card's own dark
           ground and is invisible. */}
+      <span aria-hidden className="panel-edge" />
+      <span aria-hidden className="panel-sheen" />
+
       <div className="relative aspect-[16/9] w-full bg-[#0a0718]">
         {images.map((src, i) => (
           <Image
@@ -163,11 +181,62 @@ export const ProjectCard = ({
             </span>
           </>
         )}
+        {/* Index and platform sit over the shot rather than under the title:
+            the first thing worth knowing about a deployment is where it runs,
+            and over the image it costs no vertical space. */}
+        <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-lg border border-white/15 bg-black/55 px-2 py-1 font-mono text-[10.5px] tabular-nums text-violet-100 backdrop-blur-sm">
+          {String(position + 1).padStart(2, "0")}
+        </span>
+
+        <span className="pointer-events-none absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/55 py-1 pl-1.5 pr-2.5 backdrop-blur-sm">
+          <Image
+            src={`/skills/${platform.icon}`}
+            alt=""
+            width={14}
+            height={14}
+            className="h-3.5 w-3.5"
+          />
+          <span className="text-[10.5px] font-medium text-gray-200">
+            {platform.name}
+          </span>
+        </span>
+
+        {/* Keeps the caption legible where a screenshot runs pale at the
+            bottom edge. */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0a0718] to-transparent"
+        />
       </div>
 
-      <div className="relative p-4">
-        <h3 className="text-2xl font-semibold text-white">{title}</h3>
-        <p className="mt-2 text-gray-300">{description}</p>
+      <div className="relative flex flex-1 flex-col p-5">
+        <h3 className="text-[20px] font-semibold leading-snug text-white">
+          {title}
+        </h3>
+        <p className="mt-2.5 text-[14px] leading-relaxed text-gray-400">
+          {description}
+        </p>
+
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {tags.map((t) => (
+            <li
+              key={t}
+              className="rounded-md border border-violet-400/20 bg-violet-500/[0.09] px-2 py-1 text-[11.5px] text-violet-100"
+            >
+              {t}
+            </li>
+          ))}
+        </ul>
+
+        {client && (
+          <p className="mt-auto flex items-center gap-2 pt-4 text-[11.5px] text-gray-500">
+            <span
+              aria-hidden
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400/70"
+            />
+            Deployed privately for a client, so there is no public link.
+          </p>
+        )}
       </div>
     </CardShell>
   );
