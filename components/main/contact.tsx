@@ -269,12 +269,12 @@ export const Contact = () => {
                       <span className="block text-[14.5px] font-semibold text-white">
                         {name}
                       </span>
-                      <span className="block truncate text-[13px] text-gray-400">
+                      <span className="block break-words text-[12.5px] leading-snug text-gray-400 sm:text-[13px]">
                         {detail}
                       </span>
                     </span>
                     <span className="flex shrink-0 items-center gap-1.5">
-                      <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 text-[10.5px] font-medium uppercase tracking-[0.1em] text-gray-300">
+                      <span className="hidden rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 text-[10.5px] font-medium uppercase tracking-[0.1em] text-gray-300 sm:inline-block">
                         {note}
                       </span>
                       {/* Slides in on hover, so the card reads as a thing you

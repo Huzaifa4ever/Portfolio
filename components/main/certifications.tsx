@@ -112,7 +112,7 @@ const ProofLink = ({
     href={proof.href}
     target="_blank"
     rel="noreferrer noopener"
-    className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-[12px] transition ${
+    className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-[12px] transition ${
       subtle
         ? "border-transparent text-gray-500 hover:border-violet-400/40 hover:text-violet-200"
         : "border-white/10 bg-white/[0.04] text-gray-300 hover:border-violet-400/50 hover:text-violet-100"

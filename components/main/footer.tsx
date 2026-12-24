@@ -46,7 +46,7 @@ export const Footer = () => {
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={name}
-                  className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-gray-300 transition hover:border-violet-400/50 hover:text-violet-200"
+                  className="grid h-11 w-11 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-gray-300 transition hover:border-violet-400/50 hover:text-violet-200"
                 >
                   <Icon />
                 </Link>
@@ -70,7 +70,7 @@ export const Footer = () => {
                       {...(external
                         ? { target: "_blank", rel: "noreferrer noopener" }
                         : {})}
-                      className="w-fit py-2 text-[14.5px] text-gray-400 transition hover:text-violet-200"
+                      className="flex min-h-[44px] w-fit items-center py-2 text-[14.5px] text-gray-400 transition hover:text-violet-200"
                     >
                       {name}
                     </Link>

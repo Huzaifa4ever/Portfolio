@@ -119,7 +119,7 @@ export const ProjectCard = ({
               type="button"
               aria-label="Previous screen"
               onClick={() => go(-1)}
-              className="absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-sm transition hover:border-violet-400/70 hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+              className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-sm transition hover:border-violet-400/70 hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
             >
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden>
                 <path
@@ -136,7 +136,7 @@ export const ProjectCard = ({
               type="button"
               aria-label="Next screen"
               onClick={() => go(1)}
-              className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-sm transition hover:border-violet-400/70 hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+              className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-sm transition hover:border-violet-400/70 hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
             >
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden>
                 <path
@@ -163,7 +163,7 @@ export const ProjectCard = ({
                   aria-label={`Go to screen ${i + 1}`}
                   aria-current={i === index}
                   onClick={() => setIndex(i)}
-                  className="grid h-9 w-6 place-items-center"
+                  className="grid h-11 w-11 place-items-center"
                 >
                   <span
                     className={`h-1.5 rounded-full transition-all ${
