@@ -15,6 +15,12 @@ import { PROJECT_IMAGE, SKILL_ICON } from "@/lib/skill-icons";
 const ICON = { width: 70, height: 70 } as const;
 
 /**
+ * `short` is what the tile prints. The full `skill_name` stays on the image's
+ * alt text and in the tooltip, so nothing is lost: it only stops "Amazon Web
+ * Services" being clipped to "Amazon We..." in a 62px caption.
+ */
+
+/**
  * Every mark is pre-normalised in public/skills: trimmed to its own ink, then
  * scaled so each carries roughly the same optical weight rather than the same
  * bounding box - a filled disc and an outlined glyph at identical box sizes do
@@ -23,9 +29,9 @@ const ICON = { width: 70, height: 70 } as const;
 
 /** Where it runs. */
 export const CLOUD_SKILL = [
-  { skill_name: "Microsoft Azure", image: SKILL_ICON.azure, ...ICON },
-  { skill_name: "Oracle Cloud", image: SKILL_ICON.oracle, ...ICON },
-  { skill_name: "Amazon Web Services", image: SKILL_ICON.aws, ...ICON },
+  { skill_name: "Microsoft Azure", short: "Azure", image: SKILL_ICON.azure, ...ICON },
+  { skill_name: "Oracle Cloud", short: "Oracle", image: SKILL_ICON.oracle, ...ICON },
+  { skill_name: "Amazon Web Services", short: "AWS", image: SKILL_ICON.aws, ...ICON },
   { skill_name: "DigitalOcean", image: SKILL_ICON.digitalocean, ...ICON },
 ] as const;
 
@@ -35,7 +41,7 @@ export const CICD_SKILL = [
   { skill_name: "GitHub Actions", image: SKILL_ICON.githubactions, ...ICON },
   { skill_name: "Maven", image: SKILL_ICON.maven, ...ICON },
   { skill_name: "Argo CD", image: SKILL_ICON.argocd, ...ICON },
-  { skill_name: "Sonatype Nexus", image: SKILL_ICON.nexus, ...ICON },
+  { skill_name: "Sonatype Nexus", short: "Nexus", image: SKILL_ICON.nexus, ...ICON },
 ] as const;
 
 /** What it runs in. */
@@ -74,7 +80,7 @@ export const OS_SKILL = [
 export const EDGE_SKILL = [
   { skill_name: "Cloudflare", image: SKILL_ICON.cloudflare, ...ICON },
   { skill_name: "Nginx", image: SKILL_ICON.nginx, ...ICON },
-  { skill_name: "Apache HTTP Server", image: SKILL_ICON.apache, ...ICON },
+  { skill_name: "Apache HTTP Server", short: "Apache", image: SKILL_ICON.apache, ...ICON },
 ] as const;
 
 /** Where the data sits. */

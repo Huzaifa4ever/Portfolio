@@ -7,6 +7,8 @@ import { useInView } from "react-intersection-observer";
 type SkillDataProviderProps = {
   src: string;
   name: string;
+  /** What the caption prints when the full name will not fit. */
+  short?: string;
   width: number;
   height: number;
   index: number;
@@ -15,6 +17,7 @@ type SkillDataProviderProps = {
 export const SkillDataProvider = ({
   src,
   name,
+  short,
   width,
   height,
   index,
@@ -43,18 +46,25 @@ export const SkillDataProvider = ({
           panel rather than floating on the panel's own fill. The marks are
           pre-normalised by ink, so one plate size genuinely suits all of them.
           tabIndex so the name is reachable by keyboard, not just by mouse. */}
-      <span
-        className="stack-tile tip tip-below grid h-[52px] w-[52px] place-items-center rounded-xl border border-white/[0.11]"
-        data-tip={name}
-        tabIndex={0}
-      >
-        <Image
-          src={`/skills/${src}`}
-          width={width}
-          height={height}
-          alt={name}
-          className="h-auto w-auto max-h-[30px] max-w-[30px]"
-        />
+      {/* The name is printed, not only in the tooltip. A wall of marks only
+          works for someone who already recognises every one of them, which is
+          not the person this page has to convince. */}
+      <span className="flex w-[62px] flex-col items-center gap-1.5">
+        <span
+          className="stack-tile grid h-[50px] w-[50px] place-items-center rounded-xl border border-white/[0.11]"
+          tabIndex={0}
+        >
+          <Image
+            src={`/skills/${src}`}
+            width={width}
+            height={height}
+            alt={name}
+            className="h-auto w-auto max-h-[28px] max-w-[28px]"
+          />
+        </span>
+        <span className="w-full text-center text-[9.5px] leading-tight text-gray-400">
+          {short ?? name}
+        </span>
       </span>
     </motion.div>
   );

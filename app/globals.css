@@ -802,13 +802,44 @@ html {
    --------------------------------------------------------------------------- */
 .stack-panel {
   position: relative;
-  background:
-    linear-gradient(180deg, rgba(139, 92, 246, 0.1), rgba(10, 6, 26, 0.72) 55%),
-    rgba(8, 5, 20, 0.75);
+  /* Glass, not paint. The old fill was 75% opaque over a 72% gradient, which
+     is a wall: the starfield and the section's own light stopped at the panel
+     edge and every group sat on a flat slab. At this alpha the background
+     carries straight through, and the blur is what keeps the text legible on
+     top of it. */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.012) 60%,
+    rgba(124, 95, 214, 0.05)
+  );
+  /* The blur is a Tailwind utility on the element, not a declaration here:
+     written in this file the minifier collapsed the pair down to the -webkit-
+     property alone and the standard one never reached the browser. */
+  overflow: hidden;
   transition:
     border-color 240ms ease,
     transform 240ms ease,
     box-shadow 240ms ease;
+}
+
+/* A sheen that crosses the panel once on hover. It is the thing that makes
+   glass read as glass rather than as a translucent rectangle. */
+.stack-panel > .panel-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.07) 48%,
+    transparent 62%
+  );
+  translate: -100% 0;
+  transition: translate 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stack-panel:hover > .panel-sheen {
+  translate: 100% 0;
 }
 
 /* Bevel along the top edge, brightest in the middle. */
@@ -855,13 +886,15 @@ html {
 }
 .stack-panel:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0 40px -16px rgba(167, 139, 250, 0.8);
+  /* Each group sets --accent, so a panel glows in its own colour. */
+  box-shadow: 0 0 44px -16px var(--accent, rgba(167, 139, 250, 0.8));
+  border-color: var(--accent, rgba(167, 139, 250, 0.5));
 }
 .stack-panel:hover::before,
 .stack-panel:hover::after {
   width: 19px;
   height: 19px;
-  border-color: rgba(103, 232, 249, 0.85);
+  border-color: var(--accent, rgba(103, 232, 249, 0.85));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -869,11 +902,16 @@ html {
   .stack-panel:hover {
     transform: none;
   }
+  .stack-panel > .panel-sheen,
+  .stack-panel:hover > .panel-sheen {
+    transition: none;
+    translate: -100% 0;
+  }
 }
 
 /* The plate under each mark. */
 .stack-tile {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
   transition:
     border-color 200ms ease,
     transform 200ms ease,
@@ -881,6 +919,6 @@ html {
 }
 .stack-tile:hover {
   transform: translateY(-2px);
-  border-color: rgba(167, 139, 250, 0.55);
-  box-shadow: 0 0 22px -8px rgba(167, 139, 250, 0.9);
+  border-color: var(--accent, rgba(167, 139, 250, 0.55));
+  box-shadow: 0 0 22px -8px var(--accent, rgba(167, 139, 250, 0.9));
 }

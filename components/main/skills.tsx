@@ -32,38 +32,60 @@ import {
  * an index, and the numbers run down each column the way a column of text
  * does.
  */
+/**
+ * One hue per group. Written out in full rather than composed from a variable
+ * because Tailwind only emits classes it can see in the source, and a name
+ * assembled at runtime is a name it never sees.
+ *
+ * `glow` is handed to CSS as --accent, so the panel's hover shadow, its border
+ * and its corner ticks all take the group's colour without eleven more rules.
+ */
+const ACCENT = {
+  sky: { chip: "border-sky-300/30 bg-sky-400/10 text-sky-200", rule: "via-sky-300/50", glow: "rgba(125,211,252,0.75)" },
+  amber: { chip: "border-amber-300/30 bg-amber-400/10 text-amber-200", rule: "via-amber-300/50", glow: "rgba(252,211,77,0.75)" },
+  blue: { chip: "border-blue-300/30 bg-blue-400/10 text-blue-200", rule: "via-blue-300/50", glow: "rgba(147,197,253,0.75)" },
+  violet: { chip: "border-violet-300/30 bg-violet-400/10 text-violet-200", rule: "via-violet-300/50", glow: "rgba(196,181,253,0.75)" },
+  rose: { chip: "border-rose-300/30 bg-rose-400/10 text-rose-200", rule: "via-rose-300/50", glow: "rgba(253,164,175,0.75)" },
+  orange: { chip: "border-orange-300/30 bg-orange-400/10 text-orange-200", rule: "via-orange-300/50", glow: "rgba(253,186,116,0.75)" },
+  emerald: { chip: "border-emerald-300/30 bg-emerald-400/10 text-emerald-200", rule: "via-emerald-300/50", glow: "rgba(110,231,183,0.75)" },
+  cyan: { chip: "border-cyan-300/30 bg-cyan-400/10 text-cyan-200", rule: "via-cyan-300/50", glow: "rgba(103,232,249,0.75)" },
+  yellow: { chip: "border-yellow-300/30 bg-yellow-400/10 text-yellow-200", rule: "via-yellow-300/50", glow: "rgba(253,224,71,0.75)" },
+  indigo: { chip: "border-indigo-300/30 bg-indigo-400/10 text-indigo-200", rule: "via-indigo-300/50", glow: "rgba(165,180,252,0.75)" },
+  fuchsia: { chip: "border-fuchsia-300/30 bg-fuchsia-400/10 text-fuchsia-200", rule: "via-fuchsia-300/50", glow: "rgba(240,171,252,0.75)" },
+} as const;
+
 const SKILL_GROUPS = [
-  { label: "Cloud", note: "Where it runs", skills: CLOUD_SKILL },
-  { label: "CI/CD", note: "What builds and ships it", skills: CICD_SKILL },
-  { label: "Containers", note: "What it runs inside", skills: CONTAINER_SKILL },
+  { label: "Cloud", note: "Where it runs", skills: CLOUD_SKILL, accent: "sky" },
+  { label: "CI/CD", note: "What builds and ships it", skills: CICD_SKILL, accent: "amber" },
+  { label: "Containers", note: "What it runs inside", skills: CONTAINER_SKILL, accent: "blue" },
   {
     label: "Infrastructure as code",
     note: "How the estate is declared",
     skills: IAC_SKILL,
-  },
+    accent: "violet", },
   {
     label: "Security",
     note: "What catches it before release",
     skills: SECURITY_SKILL,
-  },
+    accent: "rose", },
   {
     label: "Monitoring",
     note: "What watches it in production",
     skills: MONITORING_SKILL,
-  },
-  { label: "Databases", note: "Where the data sits", skills: DATABASE_SKILL },
+    accent: "orange", },
+  { label: "Databases", note: "Where the data sits", skills: DATABASE_SKILL, accent: "emerald" },
   {
     label: "Languages & frameworks",
     note: "What the automation and the apps are written in",
     skills: LANGUAGE_SKILL,
-  },
-  { label: "Operating systems", note: "What it runs on", skills: OS_SKILL },
-  { label: "Edge & CDN", note: "What sits in front of it", skills: EDGE_SKILL },
+    accent: "cyan", },
+  { label: "Operating systems", note: "What it runs on", skills: OS_SKILL, accent: "yellow" },
+  { label: "Edge & CDN", note: "What sits in front of it", skills: EDGE_SKILL, accent: "indigo" },
   {
     label: "Version control",
     note: "Where the source lives",
     skills: VCS_SKILL,
-  },
+    accent: "fuchsia", },
 ] as const;
 
 export const Skills = () => {
@@ -85,14 +107,20 @@ export const Skills = () => {
           {SKILL_GROUPS.map((group, idx) => (
             <article
               key={group.label}
-              className="stack-panel cert-grain mb-4 break-inside-avoid rounded-2xl border border-white/[0.1] p-5"
+              style={
+                { "--accent": ACCENT[group.accent].glow } as React.CSSProperties
+              }
+              className="stack-panel cert-grain mb-4 break-inside-avoid rounded-2xl border border-white/[0.1] p-5 backdrop-blur-md backdrop-saturate-150"
             >
               <span aria-hidden className="panel-edge" />
+              <span aria-hidden className="panel-sheen" />
 
               <div className="relative flex items-center gap-3">
                 {/* The index is what turns eleven panels into a numbered
                     instrument rather than eleven unrelated boxes. */}
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-cyan-300/25 bg-cyan-400/[0.07] font-mono text-[10.5px] tabular-nums text-cyan-200">
+                <span
+                  className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border font-mono text-[10.5px] tabular-nums ${ACCENT[group.accent].chip}`}
+                >
                   {String(idx + 1).padStart(2, "0")}
                 </span>
 
@@ -100,7 +128,9 @@ export const Skills = () => {
                   {group.label}
                 </h3>
 
-                <span className="shrink-0 rounded-md border border-violet-400/20 bg-violet-500/[0.1] px-1.5 py-0.5 font-mono text-[10.5px] tabular-nums text-violet-200/90">
+                <span
+                  className={`shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[10.5px] tabular-nums ${ACCENT[group.accent].chip}`}
+                >
                   {group.skills.length}
                 </span>
               </div>
@@ -112,7 +142,10 @@ export const Skills = () => {
                 {group.note}
               </p>
 
-              <div className="hud-rule relative my-4" aria-hidden />
+              <div
+                className={`relative my-4 h-px bg-gradient-to-r from-transparent to-transparent ${ACCENT[group.accent].rule}`}
+                aria-hidden
+              />
 
               <div className="relative flex flex-row flex-wrap items-center gap-2.5">
                 {group.skills.map((skill, i) => (
@@ -120,6 +153,7 @@ export const Skills = () => {
                     key={skill.skill_name}
                     src={skill.image}
                     name={skill.skill_name}
+                    short={"short" in skill ? skill.short : undefined}
                     width={skill.width}
                     height={skill.height}
                     index={i}
