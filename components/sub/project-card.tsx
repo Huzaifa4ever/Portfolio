@@ -213,7 +213,11 @@ export const ProjectCard = ({
         <h3 className="text-[20px] font-semibold leading-snug text-white">
           {title}
         </h3>
-        <p className="mt-2.5 text-[14px] leading-relaxed text-gray-400">
+        {/* Justified, so the three descriptions share a right edge instead of
+            each ending somewhere different. hyphens-auto comes with it: in a
+            column this narrow, justifying without hyphenation stretches the
+            word gaps until rivers open up down the paragraph. */}
+        <p className="mt-2.5 hyphens-auto text-justify text-[14px] leading-relaxed text-gray-400">
           {description}
         </p>
 
