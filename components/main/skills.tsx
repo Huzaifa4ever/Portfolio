@@ -49,8 +49,8 @@ const SKILL_GROUPS = [
   },
   { label: "Databases", note: "Where the data sits", skills: DATABASE_SKILL },
   {
-    label: "Languages",
-    note: "What the automation is written in",
+    label: "Languages & frameworks",
+    note: "What the automation and the apps are written in",
     skills: LANGUAGE_SKILL,
   },
   { label: "Operating systems", note: "What it runs on", skills: OS_SKILL },

@@ -36,6 +36,9 @@ export const SKILL_ICON = {
   redis: "redis.e707b7c9.png",
   python: "python.05ec38cb.png",
   nexus: "nexus.0f878bec.png",
+  bash: "bash.c0509077.png",
+  yaml: "yaml.1132c83b.png",
+  react: "react.b9b8cbf3.png",
 } as const;
 
 export const PROJECT_IMAGE = {

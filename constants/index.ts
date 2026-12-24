@@ -84,9 +84,12 @@ export const DATABASE_SKILL = [
   { skill_name: "Redis", image: SKILL_ICON.redis, ...ICON },
 ] as const;
 
-/** What the automation is written in. */
+/** What the automation and the apps are written in. */
 export const LANGUAGE_SKILL = [
   { skill_name: "Python", image: SKILL_ICON.python, ...ICON },
+  { skill_name: "Bash", image: SKILL_ICON.bash, ...ICON },
+  { skill_name: "YAML", image: SKILL_ICON.yaml, ...ICON },
+  { skill_name: "React", image: SKILL_ICON.react, ...ICON },
 ] as const;
 
 /** Where the source lives. */
