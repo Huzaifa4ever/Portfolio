@@ -48,7 +48,7 @@ export const Navbar = () => {
                 fourth plain link. -my-1 keeps the pill the same height. */}
             <Link
               href="#contact"
-              className="-my-1 cursor-pointer rounded-full border border-[rgba(112,66,248,0.55)] bg-[rgba(112,66,248,0.18)] px-3.5 py-1 text-violet-100 transition hover:border-[rgba(112,66,248,0.9)] hover:bg-[rgba(112,66,248,0.34)]"
+              className="-my-1.5 cursor-pointer rounded-full border border-[rgba(112,66,248,0.55)] bg-[rgba(112,66,248,0.18)] px-4 py-1.5 text-violet-100 transition hover:border-[rgba(112,66,248,0.9)] hover:bg-[rgba(112,66,248,0.34)]"
             >
               Contact me
             </Link>
