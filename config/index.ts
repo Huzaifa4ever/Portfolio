@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 
 /**
+ * The CV, served straight out of `public`. Kept here rather than beside the
+ * contact form so the hero can link to it without importing that component's
+ * whole client bundle, and so the path is stated once: the filename is what
+ * a browser saves the file as, which is why it is a person's name and role
+ * and not "cv.pdf".
+ */
+export const CV_HREF = "/cv/Huzaifa_Abid_DevOps_Engineer.pdf";
+
+/**
  * The deployed origin. Open Graph and sitemap URLs have to be absolute, and
  * without a base they resolve against localhost, so a shared link previews
  * blank. Set NEXT_PUBLIC_SITE_URL in the host's environment to the real

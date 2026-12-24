@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { RxArrowRight } from "react-icons/rx";
+import { RxArrowRight, RxDownload } from "react-icons/rx";
 
 import { StackOrbit } from "@/components/sub/stack-orbit";
+import { CV_HREF } from "@/config";
 import {
   slideInFromLeft,
   slideInFromRight,
@@ -92,6 +93,27 @@ export const HeroContent = () => {
               aria-hidden
               className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
             />
+          </a>
+        </motion.div>
+
+        {/* Deliberately a link and not a third button: anyone after the CV is
+            already looking for it, and a third filled rectangle here would
+            compete with the one thing on this screen that has to win. */}
+        <motion.div variants={slideInFromLeft(1.15)} className="mt-1">
+          <a
+            href={CV_HREF}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="group -my-3 inline-flex items-center gap-2 py-3 text-[14px] text-gray-400 transition-colors hover:text-violet-200"
+          >
+            <RxDownload
+              aria-hidden
+              className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+            />
+            <span className="underline-offset-4 group-hover:underline">
+              Download CV
+            </span>
+            <span className="text-[12.5px] text-gray-500">One page, PDF</span>
           </a>
         </motion.div>
       </div>

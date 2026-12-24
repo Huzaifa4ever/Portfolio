@@ -7,12 +7,15 @@ import {
   RxChatBubble,
   RxChevronRight,
   RxEnvelopeClosed,
+  RxFileText,
   RxLinkedinLogo,
   RxLockClosed,
   RxPencil1,
   RxPerson,
 } from "react-icons/rx";
 import { SiGmail, SiWhatsapp } from "react-icons/si";
+
+import { CV_HREF } from "@/config";
 
 /**
  * The contact section, at the end of the work.
@@ -78,6 +81,17 @@ const CHANNELS = [
     tile: "border-sky-300/25 bg-sky-300/[0.07]",
     hover:
       "hover:border-sky-300/45 hover:shadow-[0_0_28px_-12px_rgba(125,211,252,0.6)]",
+  },
+  {
+    name: "CV",
+    detail: "One page, PDF",
+    note: "Open",
+    href: CV_HREF,
+    icon: RxFileText,
+    accent: "text-violet-300",
+    tile: "border-violet-300/25 bg-violet-300/[0.07]",
+    hover:
+      "hover:border-violet-300/45 hover:shadow-[0_0_28px_-12px_rgba(196,181,253,0.6)]",
   },
 ] as const;
 
@@ -241,7 +255,7 @@ export const Contact = () => {
                   <Link
                     key={name}
                     href={href}
-                    {...(href.startsWith("http")
+                    {...(href.startsWith("http") || href.endsWith(".pdf")
                       ? { target: "_blank", rel: "noreferrer noopener" }
                       : {})}
                     className={`group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-br from-white/[0.05] to-transparent p-4 transition ${hover}`}
