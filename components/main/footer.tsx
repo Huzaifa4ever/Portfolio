@@ -15,7 +15,12 @@ import { FOOTER_DATA, SOCIALS } from "@/constants";
  * time.
  */
 export const Footer = () => {
-  const year = new Date().getFullYear();
+  // Shown as a range from the year the site went up, so it never reads as
+  // stale the moment the calendar turns over. The max() keeps the second year
+  // ahead of the first today and still correct in any later year.
+  const SINCE = 2026;
+  const year = Math.max(new Date().getFullYear(), SINCE + 1);
+  const copyrightYears = `${SINCE}-${String(year).slice(2)}`;
 
   return (
     <footer
@@ -105,7 +110,7 @@ export const Footer = () => {
       <div className="relative z-30 mx-auto w-full max-w-6xl px-6 pb-8 pt-6">
         <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-white/[0.09] bg-[#03001427] px-6 py-4 shadow-lg shadow-[#2A0E61]/40 backdrop-blur-md sm:flex-row">
           <p className="text-[13px] text-gray-400">
-            &copy; {year} Huzaifa Abid. All rights reserved.
+            &copy; {copyrightYears} Huzaifa Abid. All rights reserved.
           </p>
           <p className="text-[12.5px] text-gray-300/85">
             Built and deployed by me.
