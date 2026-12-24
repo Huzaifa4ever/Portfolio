@@ -42,10 +42,17 @@ const CardShell = ({ link, children }: PropsWithChildren<{ link?: string }>) =>
  * all down the page would bury the other projects. A slider keeps the card the
  * same height whatever is in it.
  *
- * Every slide is rendered and the inactive ones hidden, rather than swapping a
- * single `src`: that way the browser has the next image decoded before anyone
- * presses the arrow, so paging does not flash. Only the first is `priority`;
- * the rest stay lazy so they cost nothing until the card is reached.
+ * Every slide is rendered and the inactive ones faded out, rather than swapping
+ * a single `src`, so the browser has the next image decoded before anyone
+ * presses the arrow and paging does not flash.
+ *
+ * Faded rather than `hidden`, which is the part that was wrong: a lazy image
+ * inside display:none is never in the viewport, so the browser declines to
+ * fetch it and the preloading this is built around never happened - the first
+ * press of the arrow showed an empty frame while the image was still being
+ * requested. At zero opacity they are laid out, so they load with the card and
+ * the swap is instant. Only the first is `priority`; the rest stay lazy, so a
+ * card still costs nothing until it is scrolled to.
  */
 export const ProjectCard = ({
   images,
@@ -81,7 +88,10 @@ export const ProjectCard = ({
             fill
             sizes="(min-width: 768px) 33vw, 100vw"
             priority={i === 0}
-            className={`object-contain ${i === index ? "" : "hidden"}`}
+            aria-hidden={i !== index}
+            className={`object-contain transition-opacity duration-200 ${
+              i === index ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
           />
         ))}
 

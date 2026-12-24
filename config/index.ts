@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 
 /**
- * If this site ever gets a public domain, add `metadataBase` here - without
- * it, Open Graph image paths resolve against localhost and link previews come
- * out blank when the URL is shared.
+ * The deployed origin. Open Graph and sitemap URLs have to be absolute, and
+ * without a base they resolve against localhost, so a shared link previews
+ * blank. Set NEXT_PUBLIC_SITE_URL in the host's environment to the real
+ * domain; the fallback only keeps local development working.
  */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+).replace(/\/$/, "");
 export const siteConfig: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Huzaifa Abid | DevOps & Cloud Engineer",
   description:
     "DevOps and cloud engineer. I get your app live on the cloud, cut your monthly bill, and keep it running 24/7. Freelance and contract work, onsite or remote.",
@@ -45,6 +50,10 @@ export const siteConfig: Metadata = {
     description:
       "I deploy your application properly, cut what you pay to run it, and keep it up. DevOps and cloud engineering, freelance and contract.",
     siteName: "Huzaifa Abid",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
   twitter: {
     card: "summary_large_image",
