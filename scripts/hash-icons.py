@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Content-hash the skill icons and regenerate lib/skill-icons.ts.
 
-Run after changing anything in public/skills.
+Run after changing anything in assets/skills or assets/projects.
 
 Why this exists: Next's image optimiser keys its cache on the request path,
 and responses carry a week of max-age. An icon edited in place therefore keeps
@@ -12,10 +12,16 @@ which no cache can answer from an old entry.
 """
 import hashlib
 import pathlib
-import re
 
+# Sources live outside public/ so they are not deployed: only the hashed
+# copies this writes need to ship. They are tracked, though, because without
+# them this script cannot run on a fresh clone.
+SRC_SK = pathlib.Path("assets/skills")
+SRC_PROJ = pathlib.Path("assets/projects")
 SK = pathlib.Path("public/skills")
 PROJ = pathlib.Path("public/projects")
+SK.mkdir(parents=True, exist_ok=True)
+PROJ.mkdir(parents=True, exist_ok=True)
 WANTED = [
     "azure", "oracle", "aws", "digitalocean", "jenkins", "githubactions",
     "kubernetes", "docker", "terraform", "ansible", "prometheus", "grafana",
@@ -24,14 +30,15 @@ WANTED = [
     "mongodb", "mysql", "redis", "python", "nexus",
 ]
 
-for stale in SK.glob("*.*.png"):
+# public/ holds only generated output, so it is safe to clear entirely.
+for stale in SK.glob("*.png"):
     stale.unlink()
-for stale in PROJ.glob("*.*.png"):
+for stale in PROJ.glob("*.png"):
     stale.unlink()
 
 manifest = {}
 for name in WANTED:
-    src = SK / f"{name}.png"
+    src = SRC_SK / f"{name}.png"
     if not src.exists():
         raise SystemExit(f"missing source icon: {src}")
     digest = hashlib.md5(src.read_bytes()).hexdigest()[:8]
@@ -44,9 +51,7 @@ for name in WANTED:
 # every browser that has already seen it. Globbed rather than listed, so
 # adding a slide needs no edit here.
 projects = {}
-for src in sorted(PROJ.glob("*.png")):
-    if re.fullmatch(r"[a-z0-9-]+\.[0-9a-f]{8}", src.stem):
-        continue
+for src in sorted(SRC_PROJ.glob("*.png")):
     digest = hashlib.md5(src.read_bytes()).hexdigest()[:8]
     out = PROJ / f"{src.stem}.{digest}.png"
     out.write_bytes(src.read_bytes())

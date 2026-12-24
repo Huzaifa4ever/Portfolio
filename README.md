@@ -34,14 +34,28 @@ and run on Node 20 but that combination is unsupported.)
 | --- | --- |
 | `config/index.ts` | Page title, description, keywords, Open Graph tags |
 | `constants/index.ts` | Skill groups, projects, socials, nav and footer links |
-| `public/skills/` | Tool icons, 256px PNGs |
-| `public/projects/` | Project screenshots |
+| `assets/skills/` | Tool icon **sources**, 256px PNGs |
+| `assets/projects/` | Project screenshot **sources** |
+| `public/skills/`, `public/projects/` | Generated. Do not edit by hand |
 | `public/videos/` | Background videos |
 
-Project screenshots are real. Filenames are content-hashed, so replacing one
-means regenerating `lib/skill-icons.ts` with `python3 scripts/hash-icons.py`
-rather than overwriting the file in place - the hash is what stops a browser
-serving yesterday's picture from cache.
+Edit images in `assets/`, never in `public/`. `public/skills` and
+`public/projects` are wiped and rebuilt by:
+
+```bash
+python3 scripts/hash-icons.py
+```
+
+which content-hashes every file and regenerates `lib/skill-icons.ts`. The
+hash in the filename is what stops a browser, or Next's own image cache,
+serving yesterday's picture after you replace one. Sources live outside
+`public/` so they are not deployed, but they are tracked, because without
+them the script cannot run on a fresh clone.
+
+The ZariKhata screenshots are redacted: the shop owner's name, a supplier's
+name and that supplier's phone number are blurred in `assets/projects/zari-*`.
+They are a real client's records and this site is public. If you ever replace
+those files, redact them again before running the script.
 
 ## Performance notes
 

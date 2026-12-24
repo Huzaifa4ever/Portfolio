@@ -50,9 +50,9 @@ export const PROJECT_IMAGE = {
   shrink1: "/projects/shrink-1.b8a5a7a8.png",
   shrink2: "/projects/shrink-2.31c7b323.png",
   shrink3: "/projects/shrink-3.2868d980.png",
-  zari1: "/projects/zari-1.1abb1675.png",
-  zari2: "/projects/zari-2.617448a0.png",
-  zari3: "/projects/zari-3.fda68444.png",
+  zari1: "/projects/zari-1.e3e4ec87.png",
+  zari2: "/projects/zari-2.8fb341ae.png",
+  zari3: "/projects/zari-3.38c0e495.png",
 } as const;
 
 export type SkillIcon = keyof typeof SKILL_ICON;
