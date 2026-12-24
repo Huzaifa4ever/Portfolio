@@ -722,3 +722,57 @@ html {
   caret-color: #f3f4f6;
   transition: background-color 9999s ease-in-out 0s;
 }
+
+/* ---------------------------------------------------------------------------
+   Certifications
+
+   The section read as flat black: a starfield behind three panels that were
+   each one dark fill and a hairline. These give it a ground to sit on and an
+   edge to catch light, which is the difference between a panel and a hole.
+   --------------------------------------------------------------------------- */
+
+/* Light pooled under the featured row, so the cards sit in something. */
+.cert-glow {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(110%, 1100px);
+  height: 420px;
+  translate: -50% 0;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 40%,
+    rgba(124, 95, 214, 0.17),
+    rgba(124, 95, 214, 0.05) 45%,
+    transparent 72%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+/* A hairline along the top edge only, brightest in the middle, the way a
+   bevel catches light. Without it a rounded dark rectangle has no top. */
+.cert-card::after,
+.cert-row::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 181, 253, 0.45) 35%,
+    rgba(196, 181, 253, 0.45) 65%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* The coloured rail down the left of a track row. */
+.cert-rail {
+  position: absolute;
+  inset: 14px auto 14px 0;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  pointer-events: none;
+}

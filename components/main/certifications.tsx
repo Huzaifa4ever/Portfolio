@@ -3,7 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { RxArrowTopRight, RxChevronDown, RxFileText } from "react-icons/rx";
+import {
+  RxArrowTopRight,
+  RxChevronDown,
+  RxFileText,
+  RxStarFilled,
+} from "react-icons/rx";
 
 import {
   CERTIFICATIONS,
@@ -36,6 +41,12 @@ const GROUP_TINT: Record<CertGroup, string> = {
   Kubernetes: "border-blue-400/25 bg-blue-400/[0.07] text-blue-200",
   AI: "border-violet-400/25 bg-violet-400/[0.07] text-violet-200",
   Client: "border-emerald-400/25 bg-emerald-400/[0.07] text-emerald-200",
+};
+
+const TRACK_RAIL: Record<TrackId, string> = {
+  jenkins: "bg-gradient-to-b from-amber-300/70 to-amber-300/0",
+  anthropic: "bg-gradient-to-b from-orange-300/70 to-orange-300/0",
+  prompting: "bg-gradient-to-b from-sky-300/70 to-sky-300/0",
 };
 
 const isExternal = (href: string) => href.startsWith("http");
@@ -139,13 +150,18 @@ export const Certifications = () => {
     <section
       id="certifications"
       aria-labelledby="certifications-heading"
-      className="relative w-full px-6 py-20"
+      className="relative w-full overflow-x-clip px-6 py-20"
     >
-      <div className="mx-auto max-w-5xl">
+      <span aria-hidden className="cert-glow" />
+
+      <div className="relative mx-auto max-w-5xl">
         <div className="flex flex-col items-center text-center">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-cyan-300/70">
-            Certifications
-          </p>
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/[0.08] px-4 py-1.5">
+            <RxStarFilled className="h-3 w-3 text-cyan-300" />
+            <span className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-cyan-200">
+              Certifications
+            </span>
+          </span>
           <h2
             id="certifications-heading"
             className="mx-auto mt-4 max-w-2xl text-[1.9rem] font-bold leading-[1.15] tracking-tight text-white sm:text-[2.4rem]"
@@ -164,7 +180,7 @@ export const Certifications = () => {
           {featured.map((cert) => (
             <li
               key={cert.title}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-violet-400/25 bg-gradient-to-br from-white/[0.06] to-transparent p-5 transition hover:border-violet-400/50 hover:shadow-[0_0_34px_-14px_rgba(167,139,250,0.75)]"
+              className="cert-card group relative flex flex-col overflow-hidden rounded-2xl border border-violet-400/25 bg-gradient-to-b from-[#15102b] via-[#0d0920] to-[#0a0718] p-5 shadow-[0_18px_40px_-26px_rgba(0,0,0,0.9)] transition hover:border-violet-400/55 hover:shadow-[0_0_38px_-14px_rgba(167,139,250,0.8)]"
             >
               <div className="flex items-start justify-between gap-3">
                 <IssuerMark
@@ -229,14 +245,18 @@ export const Certifications = () => {
             return (
               <div
                 key={track.id}
-                className="overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.02] transition hover:border-violet-400/30"
+                className="cert-row relative overflow-hidden rounded-2xl border border-white/[0.11] bg-gradient-to-b from-[#120d24] to-[#0a0718] shadow-[0_14px_34px_-26px_rgba(0,0,0,0.9)] transition hover:border-violet-400/35"
               >
+                <span
+                  aria-hidden
+                  className={`cert-rail ${TRACK_RAIL[track.id]}`}
+                />
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : track.id)}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  className="flex w-full items-center gap-4 p-5 text-left"
+                  className="relative flex w-full items-center gap-4 p-5 pl-6 text-left"
                 >
                   <span className="flex shrink-0 -space-x-2">
                     {track.logos.map((l) => (
@@ -280,7 +300,7 @@ export const Certifications = () => {
                 {isOpen && (
                   <ul
                     id={panelId}
-                    className="border-t border-white/[0.07] px-5 py-2"
+                    className="border-t border-white/[0.07] bg-black/25 px-6 py-2"
                   >
                     {items.map((cert) => (
                       <li
