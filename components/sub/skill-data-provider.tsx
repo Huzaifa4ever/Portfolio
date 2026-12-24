@@ -44,7 +44,7 @@ export const SkillDataProvider = ({
           pre-normalised by ink, so one plate size genuinely suits all of them.
           tabIndex so the name is reachable by keyboard, not just by mouse. */}
       <span
-        className="tip tip-below grid h-14 w-14 place-items-center rounded-xl border border-white/10 bg-[#140f2e]/80 transition-colors duration-200 hover:border-violet-400/50 hover:bg-[#1a1338]/90"
+        className="stack-tile tip tip-below grid h-[52px] w-[52px] place-items-center rounded-xl border border-white/[0.11]"
         data-tip={name}
         tabIndex={0}
       >
@@ -53,7 +53,7 @@ export const SkillDataProvider = ({
           width={width}
           height={height}
           alt={name}
-          className="h-auto w-auto max-h-8 max-w-8"
+          className="h-auto w-auto max-h-[30px] max-w-[30px]"
         />
       </span>
     </motion.div>

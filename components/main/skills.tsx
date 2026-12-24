@@ -22,11 +22,15 @@ import {
  * so on. An unlabelled wall of logos says "I have heard of these"; the labels
  * say what each one is for.
  *
- * Laid out as a grid of panels rather than nine centred rows stacked down the
- * page. Stacked rows gave every group the same full-width band and the same
- * centred label, so the eye had no edges to hold on to and the whole section
- * read as one long list. Panels give each group a boundary, let three sit
- * side by side, and cut the section's height by roughly two thirds.
+ * Laid out as panels flowing down columns, not as a grid. A grid row is as
+ * tall as its tallest cell, so the one group that wrapped to a second row of
+ * tiles left a block of dead space beside each of its neighbours, and eleven
+ * panels across three columns left an empty twelfth. Flowing them fills both,
+ * and every panel ends where its content ends.
+ *
+ * Numbered, because eleven boxes with no order are a pile; numbered they are
+ * an index, and the numbers run down each column the way a column of text
+ * does.
  */
 const SKILL_GROUPS = [
   { label: "Cloud", note: "Where it runs", skills: CLOUD_SKILL },
@@ -77,36 +81,40 @@ export const Skills = () => {
           className="console-grid pointer-events-none absolute inset-0 -z-10"
         />
 
-        <div className="grid grid-cols-1 gap-px overflow-hidden sm:grid-cols-2 lg:grid-cols-3">
+        <div className="columns-1 gap-4 [column-fill:balance] sm:columns-2 lg:columns-3">
           {SKILL_GROUPS.map((group, idx) => (
-            <div key={group.label} className="hud flex flex-col gap-4 p-6">
-              <div className="flex items-start gap-3">
+            <article
+              key={group.label}
+              className="stack-panel cert-grain mb-4 break-inside-avoid rounded-2xl border border-white/[0.1] p-5"
+            >
+              <span aria-hidden className="panel-edge" />
+
+              <div className="relative flex items-center gap-3">
                 {/* The index is what turns eleven panels into a numbered
                     instrument rather than eleven unrelated boxes. */}
-                <span className="mt-[1px] font-mono text-[11px] tabular-nums text-cyan-300/70">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-cyan-300/25 bg-cyan-400/[0.07] font-mono text-[10.5px] tabular-nums text-cyan-200">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
 
-                <div className="flex min-w-0 flex-col gap-1">
-                  <h3 className="font-mono text-[11.5px] font-medium uppercase tracking-[0.18em] text-violet-50">
-                    {group.label}
-                  </h3>
-                  {/* The label names the group; this says what it is for. A
-                      reader who does not know Trivy from Terrascan still
-                      learns what the row does. */}
-                  <p className="text-[11.5px] leading-snug text-violet-200/55">
-                    {group.note}
-                  </p>
-                </div>
+                <h3 className="min-w-0 flex-1 font-mono text-[11.5px] font-semibold uppercase tracking-[0.17em] text-violet-50">
+                  {group.label}
+                </h3>
 
-                <span className="ml-auto shrink-0 font-mono text-[10.5px] tabular-nums text-violet-300/40">
-                  &times;{group.skills.length}
+                <span className="shrink-0 rounded-md border border-violet-400/20 bg-violet-500/[0.1] px-1.5 py-0.5 font-mono text-[10.5px] tabular-nums text-violet-200/90">
+                  {group.skills.length}
                 </span>
               </div>
 
-              <div className="hud-rule" aria-hidden />
+              {/* The label names the group; this says what it is for. A reader
+                  who does not know Trivy from Terrascan still learns what the
+                  group does. */}
+              <p className="relative mt-2.5 text-[12px] leading-snug text-violet-200/65">
+                {group.note}
+              </p>
 
-              <div className="flex flex-row flex-wrap items-center gap-2.5">
+              <div className="hud-rule relative my-4" aria-hidden />
+
+              <div className="relative flex flex-row flex-wrap items-center gap-2.5">
                 {group.skills.map((skill, i) => (
                   <SkillDataProvider
                     key={skill.skill_name}
@@ -118,7 +126,7 @@ export const Skills = () => {
                   />
                 ))}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
@@ -130,7 +138,7 @@ export const Skills = () => {
       <div className="w-full h-full absolute pointer-events-none">
         <LazyVideo
           src="/videos/skills-bg.webm"
-          className="w-full h-full z-[-10] opacity-30 absolute flex items-center justify-center bg-cover"
+          className="w-full h-full z-[-10] opacity-[0.18] absolute flex items-center justify-center bg-cover"
         />
       </div>
     </section>
