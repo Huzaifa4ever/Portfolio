@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { RxArrowRight } from "react-icons/rx";
 
 import { StackOrbit } from "@/components/sub/stack-orbit";
 import {
@@ -71,17 +72,26 @@ export const HeroContent = () => {
           variants={slideInFromLeft(1)}
           className="flex flex-wrap items-center gap-4"
         >
+          {/* Secondary. Unchanged but for the height, which only exists so
+              the two sit on the same baseline now that the primary is a
+              taller, solid object. */}
           <a
             href="#projects"
-            className="w-[200px] py-2 button-primary text-center text-white cursor-pointer rounded-lg"
+            className="button-primary flex h-12 w-[200px] cursor-pointer items-center justify-center rounded-lg text-white"
           >
             See my work
           </a>
+          {/* The one thing a visitor has to find without looking for it. */}
           <a
             href="#contact"
-            className="w-[200px] py-2 button-primary text-center text-white cursor-pointer rounded-lg"
+            aria-label="Contact me"
+            className="cta-primary group flex h-12 w-[200px] cursor-pointer items-center justify-center gap-2 rounded-lg text-[15px] font-semibold text-white"
           >
-            Contact me
+            <span>Contact me</span>
+            <RxArrowRight
+              aria-hidden
+              className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+            />
           </a>
         </motion.div>
       </div>

@@ -922,3 +922,134 @@ html {
   border-color: var(--accent, rgba(167, 139, 250, 0.55));
   box-shadow: 0 0 22px -8px var(--accent, rgba(167, 139, 250, 0.9));
 }
+
+/* ── Primary call to action ───────────────────────────────────────────────
+   The hero carried two buttons in the same `button-primary` glass, so
+   neither led and the eye had nothing to land on. This is the one thing a
+   visitor has to find without looking for it, so it is the only solid, lit
+   object in the column: a filled violet face with a light catch along its
+   top edge, seated low on its own glow.
+
+   Note what is NOT here. There is no stacking context on the element: the
+   halo is a ::before at z-index -1, and `isolation: isolate` would trap it
+   inside the button and paint it over the face instead of behind it.
+
+   Everything that moves is a transform or an opacity, so none of it costs a
+   layout or a paint.
+*/
+.cta-primary {
+  position: relative;
+  background: linear-gradient(176deg, #9061f9 0%, #7c3aed 46%, #5b21b6 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(23, 6, 54, 0.55),
+    0 1px 2px rgba(10, 4, 26, 0.55),
+    0 10px 24px -12px rgba(139, 92, 246, 0.9),
+    0 20px 55px -28px rgba(168, 85, 247, 0.85);
+  transition:
+    transform 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+/* The halo, behind the face. A button that only has a coloured fill reads as
+   a shape; one that spills a little light reads as lit, and that is the
+   whole difference here. It breathes slowly so it draws the eye on a page
+   that is otherwise still, without ever blinking at anybody. */
+.cta-primary::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    closest-side,
+    rgba(167, 139, 250, 0.5),
+    rgba(124, 58, 237, 0.2) 58%,
+    transparent 78%
+  );
+  opacity: 0.45;
+  animation: cta-breathe 3.6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes cta-breathe {
+  from {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 0.82;
+    transform: scale(1.05);
+  }
+}
+
+/* A sheen that crosses the face on hover, the cue that says the surface is
+   polished rather than painted. */
+.cta-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: linear-gradient(
+    100deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 64%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.65s cubic-bezier(0.3, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.cta-primary:hover::after {
+  transform: translateX(125%);
+}
+
+.cta-primary:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(23, 6, 54, 0.55),
+    0 2px 4px rgba(10, 4, 26, 0.5),
+    0 16px 32px -12px rgba(139, 92, 246, 1),
+    0 28px 70px -28px rgba(168, 85, 247, 0.95);
+}
+
+/* Seated, not merely dimmed: the lift goes and the glow tucks under. */
+.cta-primary:active {
+  transform: translateY(0);
+  box-shadow:
+    inset 0 2px 5px rgba(23, 6, 54, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 6px 16px -10px rgba(139, 92, 246, 0.8);
+}
+
+.cta-primary:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+/* Label and arrow ride above the halo and the sheen. */
+.cta-primary > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-primary,
+  .cta-primary::before,
+  .cta-primary::after {
+    animation: none;
+    transition: none;
+  }
+  .cta-primary::before {
+    opacity: 0.6;
+    transform: none;
+  }
+  .cta-primary:hover {
+    transform: none;
+  }
+}
