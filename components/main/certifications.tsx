@@ -389,27 +389,49 @@ export const Certifications = () => {
             );
           })}
         </div>
-        {/* Who issued them. Marks carry recognition that a list of names in
-            grey does not, and it closes the section on the institutions
-            rather than on a row of chevrons. */}
-        <div className="mt-12 flex flex-col items-center gap-5">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-gray-500">
-            Issued by
-          </p>
-          <ul className="flex flex-wrap items-center justify-center gap-x-9 gap-y-6">
-            {ISSUER_STRIP.map(({ name, src }) => (
-              <li key={name} className="flex items-center gap-2.5">
-                <Image
-                  src={src}
-                  alt=""
-                  width={19}
-                  height={19}
-                  className="opacity-45"
-                />
-                <span className="text-[12.5px] text-gray-500">{name}</span>
-              </li>
-            ))}
-          </ul>
+        {/* Who issued them.
+
+            This was a row of 45% marks beside grey names, which on this
+            ground amounted to nothing: the recognition a client gets from
+            seeing Microsoft and Google is the entire reason the strip is
+            here, and it only works if the marks are legible. Each is a lit
+            chip now, over its own pool of light, with a rule above to close
+            the section rather than let it trail off. */}
+        <div className="relative mt-14">
+          <span
+            aria-hidden
+            className="absolute inset-x-0 -top-2 h-px bg-gradient-to-r from-transparent via-violet-400/35 to-transparent"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-2 h-44 w-[min(90%,720px)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_50%_50%_at_50%_50%,rgba(124,95,214,0.16),transparent_70%)] blur-2xl"
+          />
+
+          <div className="relative flex flex-col items-center gap-6 pt-8">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-violet-200/80">
+              Issued by
+            </p>
+            <ul className="flex flex-wrap items-center justify-center gap-3">
+              {ISSUER_STRIP.map(({ name, src }) => (
+                <li key={name}>
+                  <span className="group flex items-center gap-2.5 rounded-xl border border-white/[0.11] bg-gradient-to-b from-white/[0.07] to-white/[0.02] py-2.5 pl-2.5 pr-4 transition duration-300 hover:border-violet-400/45 hover:shadow-[0_0_26px_-10px_rgba(167,139,250,0.8)]">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-black/45">
+                      <Image
+                        src={src}
+                        alt=""
+                        width={17}
+                        height={17}
+                        className="opacity-95"
+                      />
+                    </span>
+                    <span className="text-[13px] font-medium text-gray-200">
+                      {name}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
