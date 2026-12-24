@@ -22,9 +22,50 @@ export type Certification = {
   meta?: string;
   /** Where it can be checked. */
   proof: { label: string; href: string };
-  /** Pinned to the top row. */
+  /** Pinned to the top row, shown as a full card. */
   featured?: boolean;
+  /** Which collapsed track it belongs to. Featured entries have none. */
+  track?: TrackId;
 };
+
+export type TrackId = "jenkins" | "anthropic" | "prompting";
+
+export type Track = {
+  id: TrackId;
+  title: string;
+  issuer: string;
+  /** One line on why a client should care, not a description of the course. */
+  note: string;
+};
+
+/**
+ * The long tail, collapsed.
+ *
+ * Nineteen cards side by side asks a visitor to read nineteen things to learn
+ * one, and a client reading a DevOps portfolio does not want a list of course
+ * completions. Three summary rows say the same thing in a glance, and open
+ * for anyone who wants the detail.
+ */
+export const TRACKS: readonly Track[] = [
+  {
+    id: "jenkins",
+    title: "Jenkins & CI/CD",
+    issuer: "LinkedIn Learning",
+    note: "Pipelines, build automation and running Jenkins on cloud infrastructure.",
+  },
+  {
+    id: "anthropic",
+    title: "Claude, agents & AI fluency",
+    issuer: "Anthropic",
+    note: "Agent skills, subagents and Claude Code, applied to automating delivery work.",
+  },
+  {
+    id: "prompting",
+    title: "Applied AI & prompting",
+    issuer: "Google, AI SkillBridge",
+    note: "Two Google specializations and an eight week national AI programme.",
+  },
+] as const;
 
 export const CERT_GROUPS: readonly CertGroup[] = [
   "Cloud",
@@ -83,6 +124,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     group: "CI/CD",
     meta: "Learning path · 5 h 54 m",
     proof: { label: "View certificate", href: "/certificates/jenkins-cicd-path.pdf" },
+    track: "jenkins",
   },
   {
     title: "Jenkins Essential Training",
@@ -94,6 +136,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       label: "View certificate",
       href: "/certificates/jenkins-essential-training.pdf",
     },
+    track: "jenkins",
   },
   {
     title: "Running Jenkins on AWS",
@@ -102,6 +145,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     group: "CI/CD",
     meta: "Deploying and managing Jenkins on cloud infrastructure · 1 h 38 m",
     proof: { label: "View certificate", href: "/certificates/jenkins-on-aws.pdf" },
+    track: "jenkins",
   },
   {
     title: "Learning Jenkins: Automating Software Development and System Administration",
@@ -110,6 +154,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     group: "CI/CD",
     meta: "1 h 40 m",
     proof: { label: "View certificate", href: "/certificates/jenkins-automating.pdf" },
+    track: "jenkins",
   },
 
   {
@@ -122,6 +167,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       label: "Verify on Coursera",
       href: "https://coursera.org/verify/specialization/D3SNAYUAZX6O",
     },
+    track: "prompting",
   },
   {
     title: "Google Prompting Essentials",
@@ -133,6 +179,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       label: "Verify on Coursera",
       href: "https://coursera.org/verify/specialization/C9KLU7ZDY6IM",
     },
+    track: "prompting",
   },
   {
     title: "ACT AI National AI Training Programme",
@@ -144,6 +191,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       label: "View certificate",
       href: "/certificates/act-ai-national-programme.pdf",
     },
+    track: "prompting",
   },
   {
     title: "Prompt Engineering with ChatGPT",
@@ -154,6 +202,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       label: "View certificate",
       href: "/certificates/prompt-engineering-chatgpt.pdf",
     },
+    track: "prompting",
   },
   {
     title: "AI Fluency: Framework & Foundations",
@@ -164,6 +213,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       label: "View certificate",
       href: "/certificates/anthropic-ai-fluency-framework.pdf",
     },
+    track: "anthropic",
   },
   {
     title: "AI Fluency: AI Capabilities & Limitations",
@@ -174,6 +224,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       label: "View certificate",
       href: "/certificates/anthropic-ai-fluency-capabilities.pdf",
     },
+    track: "anthropic",
   },
   {
     title: "Claude Code 101",
@@ -184,6 +235,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       label: "View certificate",
       href: "/certificates/anthropic-claude-code-101.pdf",
     },
+    track: "anthropic",
   },
   {
     title: "Introduction to agent skills",
@@ -191,6 +243,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     date: "May 2026",
     group: "AI",
     proof: { label: "View certificate", href: "/certificates/anthropic-agent-skills.pdf" },
+    track: "anthropic",
   },
   {
     title: "Introduction to subagents",
@@ -198,6 +251,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     date: "May 2026",
     group: "AI",
     proof: { label: "View certificate", href: "/certificates/anthropic-subagents.pdf" },
+    track: "anthropic",
   },
   {
     title: "Introduction to Claude Cowork",
@@ -208,6 +262,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       label: "View certificate",
       href: "/certificates/anthropic-claude-cowork.pdf",
     },
+    track: "anthropic",
   },
   {
     title: "AI Fluency for Small Businesses",
@@ -218,6 +273,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       label: "View certificate",
       href: "/certificates/anthropic-ai-fluency-small-business.pdf",
     },
+    track: "anthropic",
   },
   {
     title: "AI Fluency for educators",
@@ -228,6 +284,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
       label: "View certificate",
       href: "/certificates/anthropic-ai-fluency-educators.pdf",
     },
+    track: "anthropic",
   },
   {
     title: "AI Fluency for students",
@@ -238,5 +295,6 @@ export const CERTIFICATIONS: readonly Certification[] = [
       label: "View certificate",
       href: "/certificates/anthropic-ai-fluency-students.pdf",
     },
+    track: "anthropic",
   },
 ] as const;

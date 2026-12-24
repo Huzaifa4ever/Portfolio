@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { RxArrowTopRight, RxCheck, RxFileText } from "react-icons/rx";
+import { RxArrowTopRight, RxChevronDown, RxFileText } from "react-icons/rx";
 
 import {
   CERTIFICATIONS,
-  CERT_GROUPS,
+  TRACKS,
   type CertGroup,
+  type TrackId,
 } from "@/constants/certifications";
 
 /**
@@ -15,33 +16,18 @@ import {
  *
  * The order is the argument: the stack claims a set of tools, this is the
  * third-party evidence for the claim, and the projects that follow are the
- * evidence that the tools were actually used. Claim, proof, result.
+ * evidence that the tools were used. Claim, proof, result.
  *
- * Twenty of them is too many to read as a flat list, so they are filtered by
- * area and the three strongest are pinned above the filter. The client
- * certificate leads because it is the only one awarded for delivered work
- * rather than for completing a course, which makes it worth more than the
- * rest put together.
+ * Three cards, then three closed rows. It was twenty cards and a filter,
+ * which asked a visitor to read twenty things to learn one. A client hiring
+ * a DevOps engineer does not want a reading list; they want to know the work
+ * is backed, and then to get on. So the three that carry real weight are
+ * shown in full, and the rest are summarised a line at a time and open only
+ * if someone actually wants them.
  *
- * Every card ends in a link to something checkable: the issuer's own verify
- * page where one exists, the certificate itself where it does not. A
- * credential nobody can check is just a sentence.
+ * Every entry still ends at something checkable: the issuer's own verify page
+ * where one exists, the certificate itself where it does not.
  */
-
-type Filter = "All" | CertGroup;
-
-const FILTERS: readonly Filter[] = ["All", ...CERT_GROUPS] as const;
-
-/** Issuer initials, for the tile where a brand mark would otherwise go. */
-const monogram = (issuer: string) =>
-  issuer
-    .replace(/·.*$/, "")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
 
 const GROUP_TINT: Record<CertGroup, string> = {
   Cloud: "border-sky-400/25 bg-sky-400/[0.07] text-sky-200",
@@ -53,82 +39,46 @@ const GROUP_TINT: Record<CertGroup, string> = {
 
 const isExternal = (href: string) => href.startsWith("http");
 
-const CertCard = ({
-  cert,
-  featured = false,
+const ProofLink = ({
+  proof,
+  subtle = false,
 }: {
-  cert: (typeof CERTIFICATIONS)[number];
-  featured?: boolean;
+  proof: { label: string; href: string };
+  subtle?: boolean;
 }) => (
-  <li
-    className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-gradient-to-br from-white/[0.05] to-transparent p-5 transition hover:border-violet-400/40 hover:shadow-[0_0_34px_-14px_rgba(167,139,250,0.75)] ${
-      featured ? "border-violet-400/25" : "border-white/[0.09]"
+  <Link
+    href={proof.href}
+    target="_blank"
+    rel="noreferrer noopener"
+    className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-[12px] transition ${
+      subtle
+        ? "border-transparent text-gray-500 hover:border-violet-400/40 hover:text-violet-200"
+        : "border-white/10 bg-white/[0.04] text-gray-300 hover:border-violet-400/50 hover:text-violet-100"
     }`}
   >
-    <div className="flex items-start gap-3.5">
-      <span
-        className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border font-mono text-[12.5px] font-semibold ${GROUP_TINT[cert.group]}`}
-      >
-        {monogram(cert.issuer)}
-      </span>
-      <div className="min-w-0 flex-1">
-        <h3 className="text-[15px] font-semibold leading-snug text-white">
-          {cert.title}
-        </h3>
-        <p className="mt-1 text-[13px] text-gray-400">{cert.issuer}</p>
-      </div>
-      <span
-        className={`shrink-0 rounded-md border px-2 py-1 text-[10px] font-medium uppercase tracking-[0.1em] ${GROUP_TINT[cert.group]}`}
-      >
-        {cert.group}
-      </span>
-    </div>
-
-    {cert.meta && (
-      <p className="mt-3.5 text-[12.5px] leading-relaxed text-gray-500">
-        {cert.meta}
-      </p>
+    {isExternal(proof.href) ? (
+      <RxArrowTopRight className="h-3.5 w-3.5" />
+    ) : (
+      <RxFileText className="h-3.5 w-3.5" />
     )}
-
-    <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-      <span className="font-mono text-[11.5px] tabular-nums text-gray-500">
-        {cert.date}
-      </span>
-      <Link
-        href={cert.proof.href}
-        target="_blank"
-        rel="noreferrer noopener"
-        className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-[12px] text-gray-300 transition hover:border-violet-400/50 hover:text-violet-100"
-      >
-        {isExternal(cert.proof.href) ? (
-          <RxArrowTopRight className="h-3.5 w-3.5" />
-        ) : (
-          <RxFileText className="h-3.5 w-3.5" />
-        )}
-        {cert.proof.label}
-      </Link>
-    </div>
-  </li>
+    {proof.label}
+  </Link>
 );
 
 export const Certifications = () => {
-  const [filter, setFilter] = useState<Filter>("All");
+  const [open, setOpen] = useState<TrackId | null>(null);
 
   const featured = useMemo(() => CERTIFICATIONS.filter((c) => c.featured), []);
-  const rest = useMemo(() => CERTIFICATIONS.filter((c) => !c.featured), []);
-
-  const shown = useMemo(
-    () => (filter === "All" ? rest : rest.filter((c) => c.group === filter)),
-    [filter, rest]
-  );
-
-  const counts = useMemo(() => {
-    const m = new Map<Filter, number>([["All", rest.length]]);
-    for (const g of CERT_GROUPS) {
-      m.set(g, rest.filter((c) => c.group === g).length);
+  const byTrack = useMemo(() => {
+    const m = new Map<TrackId, typeof CERTIFICATIONS>();
+    for (const t of TRACKS) {
+      m.set(
+        t.id,
+        CERTIFICATIONS.filter((c) => c.track === t.id) as typeof CERTIFICATIONS
+      );
     }
     return m;
-  }, [rest]);
+  }, []);
 
   return (
     <section
@@ -136,67 +86,133 @@ export const Certifications = () => {
       aria-labelledby="certifications-heading"
       className="relative w-full px-6 py-20"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-5xl">
         <div className="flex flex-col items-center text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/[0.08] px-3.5 py-1.5">
-            <RxCheck className="h-3.5 w-3.5 text-violet-300" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-200">
-              {CERTIFICATIONS.length} credentials
-            </span>
-          </span>
-
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-cyan-300/70">
+            Certifications
+          </p>
           <h2
             id="certifications-heading"
-            className="mx-auto mt-6 max-w-2xl text-[1.9rem] font-bold leading-[1.15] tracking-tight text-white sm:text-[2.4rem]"
+            className="mx-auto mt-4 max-w-2xl text-[1.9rem] font-bold leading-[1.15] tracking-tight text-white sm:text-[2.4rem]"
           >
-            Certified, and{" "}
-            <span className="text-gray-500">checkable.</span>
+            Backed by more than my word.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-gray-400">
-            Every one links to the issuer&apos;s own verification page, or to
-            the certificate itself. Nothing here is a claim you have to take on
-            trust.
+          <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-gray-400">
+            Three that matter most, and {CERTIFICATIONS.length - featured.length}{" "}
+            more behind them. Every one opens its certificate or the
+            issuer&apos;s own verification page.
           </p>
         </div>
 
-        {/* the three that carry the most weight */}
+        {/* The three that carry real weight. */}
         <ul className="mt-12 grid gap-4 md:grid-cols-3">
           {featured.map((cert) => (
-            <CertCard key={cert.title} cert={cert} featured />
+            <li
+              key={cert.title}
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-violet-400/25 bg-gradient-to-br from-white/[0.06] to-transparent p-5 transition hover:border-violet-400/50 hover:shadow-[0_0_34px_-14px_rgba(167,139,250,0.75)]"
+            >
+              <span
+                className={`w-fit rounded-md border px-2 py-1 text-[10px] font-medium uppercase tracking-[0.1em] ${GROUP_TINT[cert.group]}`}
+              >
+                {cert.group}
+              </span>
+
+              <h3 className="mt-4 text-[16px] font-semibold leading-snug text-white">
+                {cert.title}
+              </h3>
+              <p className="mt-1.5 text-[13px] text-gray-400">{cert.issuer}</p>
+              {cert.meta && (
+                <p className="mt-3 text-[12.5px] leading-relaxed text-gray-500">
+                  {cert.meta}
+                </p>
+              )}
+
+              <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                <span className="font-mono text-[11.5px] tabular-nums text-gray-500">
+                  {cert.date}
+                </span>
+                <ProofLink proof={cert.proof} />
+              </div>
+            </li>
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
-          {FILTERS.map((f) => {
-            const n = counts.get(f) ?? 0;
-            if (n === 0) return null;
-            const on = filter === f;
+        {/* The rest, a line each until asked for. */}
+        <div className="mt-4 flex flex-col gap-3">
+          {TRACKS.map((track) => {
+            const items = byTrack.get(track.id) ?? [];
+            if (items.length === 0) return null;
+            const isOpen = open === track.id;
+            const panelId = `track-${track.id}`;
+
             return (
-              <button
-                key={f}
-                type="button"
-                onClick={() => setFilter(f)}
-                aria-pressed={on}
-                className={`rounded-full border px-4 py-2 text-[12.5px] transition ${
-                  on
-                    ? "border-violet-400/70 bg-violet-500/20 text-violet-50"
-                    : "border-white/10 bg-white/[0.02] text-gray-400 hover:border-violet-400/40 hover:text-gray-200"
-                }`}
+              <div
+                key={track.id}
+                className="overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.02] transition hover:border-violet-400/30"
               >
-                {f}
-                <span className="ml-1.5 font-mono text-[11px] tabular-nums opacity-60">
-                  {n}
-                </span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : track.id)}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  className="flex w-full items-center gap-4 p-5 text-left"
+                >
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-violet-400/25 bg-violet-500/[0.08] font-mono text-[13px] font-semibold tabular-nums text-violet-200">
+                    {items.length}
+                  </span>
+
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-semibold text-white">
+                      {track.title}
+                    </span>
+                    <span className="mt-0.5 block text-[13px] leading-relaxed text-gray-400">
+                      {track.note}
+                    </span>
+                  </span>
+
+                  <span className="hidden shrink-0 text-right sm:block">
+                    <span className="block text-[12px] text-gray-500">
+                      {track.issuer}
+                    </span>
+                  </span>
+
+                  <RxChevronDown
+                    className={`h-4 w-4 shrink-0 text-violet-300/70 transition-transform duration-200 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {isOpen && (
+                  <ul
+                    id={panelId}
+                    className="border-t border-white/[0.07] px-5 py-2"
+                  >
+                    {items.map((cert) => (
+                      <li
+                        key={cert.title}
+                        className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-white/[0.04] py-3 last:border-b-0"
+                      >
+                        <span className="min-w-0 flex-1 basis-full text-[14px] text-gray-200 sm:basis-0">
+                          {cert.title}
+                          {cert.meta && (
+                            <span className="mt-0.5 block text-[12px] text-gray-500">
+                              {cert.meta}
+                            </span>
+                          )}
+                        </span>
+                        <span className="shrink-0 font-mono text-[11.5px] tabular-nums text-gray-500">
+                          {cert.date}
+                        </span>
+                        <ProofLink proof={cert.proof} subtle />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             );
           })}
         </div>
-
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((cert) => (
-            <CertCard key={cert.title} cert={cert} />
-          ))}
-        </ul>
       </div>
     </section>
   );
