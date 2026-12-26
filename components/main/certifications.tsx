@@ -126,6 +126,28 @@ const ProofLink = ({
   </a>
 );
 
+/**
+ * Title tints, one per card.
+ *
+ * All six titles in one colour made the section read as a single block of
+ * text; a different hue per card gives each one an edge of its own. Each
+ * starts at white so it still reads as a heading, and lands on the colour of
+ * whoever issued it - Azure blue, Udemy purple, Anthropic clay, and gold for
+ * the one a client signed.
+ */
+const ACCENT: Record<string, string> = {
+  amber: "from-white via-amber-100 to-amber-400",
+  sky: "from-white via-sky-100 to-sky-400",
+  fuchsia: "from-white via-fuchsia-100 to-fuchsia-400",
+  cyan: "from-white via-cyan-100 to-cyan-400",
+  orange: "from-white via-orange-100 to-orange-400",
+  emerald: "from-white via-emerald-100 to-emerald-400",
+};
+const tint = (a?: string) =>
+  `bg-gradient-to-br bg-clip-text text-transparent ${
+    ACCENT[a ?? ""] ?? "from-white via-violet-200 to-violet-400"
+  }`;
+
 export const Certifications = () => {
   const [open, setOpen] = useState<TrackId | null>(null);
 
@@ -252,7 +274,9 @@ export const Certifications = () => {
                 </span>
               </div>
 
-              <h3 className="mt-4 bg-gradient-to-br from-white via-violet-200 to-violet-400 bg-clip-text text-[16px] font-semibold leading-snug text-transparent">
+              <h3
+                className={`mt-4 text-[16px] font-semibold leading-snug ${tint(cert.accent)}`}
+              >
                 {cert.title}
               </h3>
               <p className="mt-1.5 text-[13px] text-gray-400">{cert.issuer}</p>
@@ -327,7 +351,9 @@ export const Certifications = () => {
                   </span>
 
                   <span className="min-w-0 flex-1">
-                    <span className="block bg-gradient-to-br from-white via-violet-200 to-violet-400 bg-clip-text text-[15px] font-semibold text-transparent">
+                    <span
+                        className={`block text-[15px] font-semibold ${tint(track.accent)}`}
+                      >
                       {track.title}
                     </span>
                     <span className="mt-0.5 block text-[13px] leading-relaxed text-gray-400">

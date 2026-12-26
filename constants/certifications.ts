@@ -35,10 +35,23 @@ export type Certification = {
   logoText?: string;
   /** Minutes of instruction, only where the certificate states them. */
   minutes?: number;
+  /** Which of ACCENT in the component tints this card's title. Keyed rather
+   *  than written as classes here, because Tailwind only ships the class
+   *  names it can see in the source and a built-up string is invisible to it. */
+  accent?: AccentId;
   /** What the credential actually covers. Taken from the certificate or the
    *  issuer's published syllabus, never guessed. */
   topics?: readonly string[];
 };
+
+/** Title tints. One per card, so the row does not read as one long block. */
+export type AccentId =
+  | "amber"
+  | "sky"
+  | "fuchsia"
+  | "cyan"
+  | "orange"
+  | "emerald";
 
 export type TrackId = "jenkins" | "anthropic" | "prompting";
 
@@ -50,6 +63,7 @@ export type Track = {
   note: string;
   /** Marks shown on the row. */
   logos: readonly string[];
+  accent: AccentId;
 };
 
 /**
@@ -67,6 +81,7 @@ export const TRACKS: readonly Track[] = [
     issuer: "LinkedIn Learning",
     note: "Pipelines, build automation and running Jenkins on cloud infrastructure.",
     logos: [ISSUER_ICON.linkedin],
+    accent: "cyan",
   },
   {
     id: "anthropic",
@@ -74,6 +89,7 @@ export const TRACKS: readonly Track[] = [
     issuer: "Anthropic",
     note: "Agent skills, subagents and Claude Code, applied to automating delivery work.",
     logos: [ISSUER_ICON.anthropic],
+    accent: "orange",
   },
   {
     id: "prompting",
@@ -81,6 +97,7 @@ export const TRACKS: readonly Track[] = [
     issuer: "Google, AI SkillBridge",
     note: "Two Google specializations and an eight week national AI programme.",
     logos: [ISSUER_ICON.google, ISSUER_ICON.coursera],
+    accent: "emerald",
   },
 ] as const;
 
@@ -102,6 +119,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     group: "Client",
     meta: "Cert. P2-2026-008",
     logoText: "AIC",
+    accent: "amber",
     topics: ["DevOps Engineer", "Delivered platform", "Signed by the client"],
     proof: {
       label: "View certificate",
@@ -118,6 +136,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     group: "Cloud",
     meta: "AZ-305 learning path",
     logo: ISSUER_ICON.azure,
+    accent: "sky",
     topics: ["Identity & governance", "Data storage", "Business continuity", "Infrastructure"],
     proof: {
       label: "Microsoft Learn profile",
@@ -132,6 +151,7 @@ export const CERTIFICATIONS: readonly Certification[] = [
     group: "Kubernetes",
     minutes: 270,
     logo: ISSUER_ICON.udemy,
+    accent: "fuchsia",
     topics: ["Charts", "Templating", "Releases", "Repositories"],
     proof: {
       label: "Verify on Udemy",

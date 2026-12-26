@@ -59,12 +59,12 @@ export const PROJECT_IMAGE = {
 } as const;
 
 export const ISSUER_ICON = {
-  anthropic: "/issuers/anthropic.1ca42eb8.png",
-  azure: "/issuers/azure.9038e83c.png",
-  coursera: "/issuers/coursera.5818fe2c.png",
-  google: "/issuers/google.689e926e.png",
-  linkedin: "/issuers/linkedin.2b1355b9.png",
-  udemy: "/issuers/udemy.a2ccda91.png",
+  anthropic: "/issuers/anthropic.58513f59.png",
+  azure: "/issuers/azure.9b9021b8.png",
+  coursera: "/issuers/coursera.d4409dc1.png",
+  google: "/issuers/google.bbd69201.png",
+  linkedin: "/issuers/linkedin.d4e78443.png",
+  udemy: "/issuers/udemy.6bde7ea1.png",
 } as const;
 
 export type SkillIcon = keyof typeof SKILL_ICON;

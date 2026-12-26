@@ -211,8 +211,8 @@ export const ProjectCard = ({
 
       <div className="relative flex flex-1 flex-col p-5">
         <h3 className="min-h-[3.44rem] text-[20px] font-semibold leading-snug text-white">
-          {title}{" "}
-          <span className="whitespace-nowrap text-[15px] font-normal text-violet-200/70">
+          {title}
+          <span className="block text-[15px] font-normal text-violet-200/70">
             on {platform.name}
           </span>
         </h3>
