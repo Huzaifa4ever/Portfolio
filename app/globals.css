@@ -1,11 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 .cursive {
-  font-family: "Cedarville Cursive", cursive;
+  /* Set by next/font in the layout; the literal name is kept as the fallback
+     so the rule still means something if the variable ever goes missing. */
+  font-family: var(--font-cursive), "Cedarville Cursive", cursive;
 }
 .Welcome-text {
   background: linear-gradient(

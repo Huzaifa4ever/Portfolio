@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Cedarville_Cursive, Inter, Space_Grotesk } from "next/font/google";
 import type { PropsWithChildren } from "react";
 
 import { Footer } from "@/components/main/footer";
@@ -25,6 +25,24 @@ const display = Space_Grotesk({
   variable: "--font-display",
 });
 
+/**
+ * The script face, for two decorative lines.
+ *
+ * It used to arrive by `@import url(fonts.googleapis.com/...)` on line 1 of
+ * globals.css, which is about the most expensive way to load a font: the
+ * browser cannot discover it until the main stylesheet has downloaded and
+ * parsed, and it then needs a fresh DNS lookup and TLS handshake to another
+ * origin before it can paint - all of it render-blocking. Through next/font
+ * the file is fetched at build time, served from this domain, and preloaded
+ * from the HTML instead.
+ */
+const cursive = Cedarville_Cursive({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-cursive",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   themeColor: "#030014",
 };
@@ -38,7 +56,8 @@ export default function RootLayout({ children }: PropsWithChildren) {
         className={cn(
           "bg-[#030014] overflow-y-scroll overflow-x-hidden",
           inter.className,
-          display.variable
+          display.variable,
+          cursive.variable
         )}
       >
         <StarsCanvas />
