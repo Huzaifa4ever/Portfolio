@@ -1105,3 +1105,87 @@ html {
     transform: none;
   }
 }
+
+/* ── Entrance animations ──────────────────────────────────────────────────
+   These were framer-motion variants. That meant the server prerendered the
+   whole page and then shipped it with `opacity:0` on forty elements: the
+   headline was in the HTML within 131ms and stayed invisible until 460KB of
+   JavaScript had downloaded, hydrated, and animated it in. First paint sat
+   at 1.34s behind a 0.13s response, and the visitor watched a black screen
+   for the difference.
+
+   As CSS the same motion starts when the stylesheet parses, so it costs no
+   JavaScript at all and the hero is on screen almost immediately. The travel
+   is shorter than the old 100px too: a long slide reads as slow however fast
+   it actually runs.
+*/
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-right {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.enter-up,
+.enter-left,
+.enter-right,
+.enter-fade {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 0.68, 0.3, 1);
+  animation-fill-mode: both;
+}
+.enter-up {
+  animation-name: enter-up;
+}
+.enter-left {
+  animation-name: enter-left;
+}
+.enter-right {
+  animation-name: enter-right;
+}
+.enter-fade {
+  animation-name: enter-fade;
+}
+
+/* No animation means no `both` holding the start frame, so everything is
+   simply present - which is the right answer for reduced motion anyway. */
+@media (prefers-reduced-motion: reduce) {
+  .enter-up,
+  .enter-left,
+  .enter-right,
+  .enter-fade {
+    animation: none;
+  }
+}

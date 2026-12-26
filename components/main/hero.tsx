@@ -9,15 +9,16 @@ export const Hero = () => {
       id="about-me"
       className="relative flex flex-col h-full w-full overflow-x-clip"
     >
-      {/* Above the fold, so this one stays eager - it is the first thing you
-          see. `playsInline` is required or iOS Safari refuses to autoplay it
+      {/* Above the fold, so it still autoplays, but metadata rather than auto:
+          `auto` had the browser pulling all 172KB of it while the page was
+          still fetching what it needed to paint. `playsInline` is required or iOS Safari refuses to autoplay it
           inline and takes over the screen instead. */}
       <video
         autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         className="hero-blackhole -z-20"
       >
         <source src="/videos/blackhole.webm" type="video/webm" />

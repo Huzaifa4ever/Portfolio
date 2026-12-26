@@ -1,10 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 
 import { LazyVideo } from "@/components/sub/lazy-video";
-import { slideInFromTop } from "@/lib/motion";
 
 /**
  * Performance and security.
@@ -22,16 +20,15 @@ import { slideInFromTop } from "@/lib/motion";
 export const Encryption = () => {
   return (
     <div className="relative -z-20 flex w-full flex-col items-center justify-center gap-7 py-16 md:h-full md:min-h-screen md:flex-row md:gap-0 md:py-0">
-      <motion.div
-        variants={slideInFromTop}
-        className="px-6 text-center text-[26px] font-medium text-gray-200 sm:text-[32px] md:absolute md:top-0 md:z-[5] md:w-full md:px-0 md:text-[40px]"
+      <div
+        className="enter-up px-6 text-center text-[26px] font-medium text-gray-200 sm:text-[32px] md:absolute md:top-0 md:z-[5] md:w-full md:px-0 md:text-[40px]"
       >
         Performance{" "}
         <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
           &
         </span>{" "}
         security.
-      </motion.div>
+      </div>
 
       <div className="z-[20] flex h-auto w-auto flex-col items-center justify-center md:absolute md:translate-y-[-50px]">
         <div className="flex flex-col items-center group cursor-pointer w-auto h-auto">

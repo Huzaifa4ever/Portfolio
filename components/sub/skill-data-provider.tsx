@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import { useInView } from "react-intersection-observer";
 
@@ -26,21 +25,11 @@ export const SkillDataProvider = ({
     triggerOnce: true,
   });
 
-  const imageVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1 },
-  };
-
-  const animationDelay = 0.1;
-
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial="hidden"
-      variants={imageVariants}
-      animate={inView ? "visible" : "hidden"}
-      custom={index}
-      transition={{ delay: index * animationDelay }}
+      className={inView ? "enter-fade" : "opacity-0"}
+      style={inView ? { animationDelay: `${index * 40}ms` } : undefined}
     >
       {/* A plate under each mark, so the logos sit on a surface inside their
           panel rather than floating on the panel's own fill. The marks are
@@ -66,6 +55,6 @@ export const SkillDataProvider = ({
           {short ?? name}
         </span>
       </span>
-    </motion.div>
+    </div>
   );
 };
