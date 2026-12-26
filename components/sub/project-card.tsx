@@ -210,8 +210,11 @@ export const ProjectCard = ({
       </div>
 
       <div className="relative flex flex-1 flex-col p-5">
-        <h3 className="text-[20px] font-semibold leading-snug text-white">
-          {title}
+        <h3 className="min-h-[3.44rem] text-[20px] font-semibold leading-snug text-white">
+          {title}{" "}
+          <span className="whitespace-nowrap text-[15px] font-normal text-violet-200/70">
+            on {platform.name}
+          </span>
         </h3>
         {/* Justified, so the three descriptions share a right edge instead of
             each ending somewhere different. hyphens-auto comes with it: in a

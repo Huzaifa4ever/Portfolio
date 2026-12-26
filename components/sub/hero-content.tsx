@@ -73,26 +73,34 @@ export const HeroContent = () => {
           variants={slideInFromLeft(1)}
           className="flex flex-wrap items-center gap-4"
         >
+          {/* First in the row as well as first in weight. Reading order and
+              visual order now agree, and on a phone, where these stack, the
+              one that matters is the one under your thumb. */}
+          {/* The glow is a sibling, not a child: the face clips its own
+              contents now, which is what keeps the hover sheen from sliding
+              out and washing across the button next to it. */}
+          <span className="relative inline-flex">
+            <span className="cta-glow" aria-hidden />
+            <a
+              href="#contact"
+              aria-label="Contact me"
+              className="cta-primary group flex h-12 w-[200px] cursor-pointer items-center justify-center gap-2 rounded-lg text-[15px] font-semibold tracking-[0.01em] text-white"
+            >
+              <span className="cta-gloss" aria-hidden />
+              <span>Contact me</span>
+              <RxArrowRight
+                aria-hidden
+                className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+              />
+            </a>
+          </span>
           {/* Secondary. Unchanged but for the height, which only exists so
-              the two sit on the same baseline now that the primary is a
-              taller, solid object. */}
+              the two sit on the same baseline. */}
           <a
             href="#projects"
             className="button-primary flex h-12 w-[200px] cursor-pointer items-center justify-center rounded-lg text-white"
           >
             See my work
-          </a>
-          {/* The one thing a visitor has to find without looking for it. */}
-          <a
-            href="#contact"
-            aria-label="Contact me"
-            className="cta-primary group flex h-12 w-[200px] cursor-pointer items-center justify-center gap-2 rounded-lg text-[15px] font-semibold text-white"
-          >
-            <span>Contact me</span>
-            <RxArrowRight
-              aria-hidden
-              className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-            />
           </a>
         </motion.div>
 

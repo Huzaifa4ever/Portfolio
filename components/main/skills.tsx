@@ -133,7 +133,7 @@ export const Skills = () => {
                   {String(idx + 1).padStart(2, "0")}
                 </span>
 
-                <h3 className="min-w-0 flex-1 font-mono text-[11.5px] font-semibold uppercase tracking-[0.17em] text-violet-50">
+                <h3 className="min-w-0 flex-1 font-mono text-[13.5px] font-semibold uppercase tracking-[0.13em] text-violet-50">
                   {group.label}
                 </h3>
 

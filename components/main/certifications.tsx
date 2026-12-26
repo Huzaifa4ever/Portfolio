@@ -252,7 +252,7 @@ export const Certifications = () => {
                 </span>
               </div>
 
-              <h3 className="mt-4 text-[16px] font-semibold leading-snug text-white">
+              <h3 className="mt-4 bg-gradient-to-br from-white via-violet-200 to-violet-400 bg-clip-text text-[16px] font-semibold leading-snug text-transparent">
                 {cert.title}
               </h3>
               <p className="mt-1.5 text-[13px] text-gray-400">{cert.issuer}</p>
@@ -327,7 +327,7 @@ export const Certifications = () => {
                   </span>
 
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[15px] font-semibold text-white">
+                    <span className="block bg-gradient-to-br from-white via-violet-200 to-violet-400 bg-clip-text text-[15px] font-semibold text-transparent">
                       {track.title}
                     </span>
                     <span className="mt-0.5 block text-[13px] leading-relaxed text-gray-400">
